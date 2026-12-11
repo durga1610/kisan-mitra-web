@@ -49,5 +49,21 @@ void main() {
     expect(prices.length, 2);
     expect(prices.first.cropName, 'Green Chilli');
     expect(prices.first.isAiEstimate, isFalse);
+
+    final secondaryPrices = repo.parseLiveMarketRecords([
+      {
+        'State': 'Tamil Nadu',
+        'District': 'Tiruvallur',
+        'Market': 'Ponneri RM',
+        'Commodity': 'Tomato',
+        'Min_Price': '1800',
+        'Max_Price': '2400',
+        'Modal_Price': '2100',
+        'Arrival_Date': '11/12/2026',
+      },
+    ]);
+    expect(secondaryPrices.length, 1);
+    expect(secondaryPrices.first.cropName, 'Tomato');
+    expect(secondaryPrices.first.modalPrice, 2100);
   });
 }

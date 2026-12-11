@@ -91,22 +91,20 @@ class MarketRepository {
           response = await _sendLiveMarketRequest(
             uri,
             forceRefreshToken: attempt > 0,
-            timeout: Duration(seconds: attempt == 0 ? 55 : 35),
+            timeout: Duration(seconds: attempt == 0 ? 18 : 20),
           );
           if (response.statusCode == 200) break;
           if (response.statusCode == 401 && FirebaseAuth.instance.currentUser != null && attempt == 0) {
             debugPrint('[MarketRepository] HTTP 401 on live market prices; refreshing Firebase token and retrying.');
             continue;
           }
-          if ((response.statusCode == 502 || response.statusCode == 503 || response.statusCode == 504) && attempt == 0) {
-            debugPrint('[MarketRepository] HTTP ${response.statusCode} on live market prices; retrying after wake-up delay.');
-            await Future.delayed(const Duration(seconds: 2));
+          break;
+        } on TimeoutException catch (te) {
+          debugPrint('[MarketRepository] Timeout on Render proxy (${attempt + 1}): $te');
+          if (attempt == 0 && (ApiConfig.mandiApiKey.isEmpty || ApiConfig.mandiApiKey == 'YOUR_MANDI_API_KEY')) {
             continue;
           }
           break;
-        } on TimeoutException catch (te) {
-          debugPrint('[MarketRepository] Timeout on live market prices attempt ${attempt + 1}: $te');
-          if (attempt == 1) rethrow;
         }
       }
       if (response != null && response.statusCode == 200) {
@@ -194,32 +192,56 @@ class MarketRepository {
           'https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24';
       final List<Map<String, String>> queries = [];
       final stateTrim = preferredState?.trim() ?? '';
+      final districtTrim = preferredDistrict?.trim() ?? '';
+      if (districtTrim.isNotEmpty) {
+        queries.add({
+          'filters[district]': districtTrim,
+          if (stateTrim.isNotEmpty) 'filters[state.keyword]': stateTrim,
+        });
+      }
       if (stateTrim.isNotEmpty) {
         queries.add({'filters[state.keyword]': stateTrim});
       }
+      if (preferredCrops != null) {
+        for (final crop in preferredCrops.take(2)) {
+          final norm = normalizeCrop(crop);
+          if (norm.isNotEmpty) {
+            queries.add({
+              'filters[commodity]': norm,
+              if (stateTrim.isNotEmpty) 'filters[state.keyword]': stateTrim,
+            });
+          }
+        }
+      }
       queries.add({});
+
+      Future<List<dynamic>> queryEndpoint(String baseUrl, Map<String, String> q) async {
+        try {
+          final uri = Uri.parse(baseUrl).replace(queryParameters: {
+            'api-key': apiKey,
+            'format': 'json',
+            'limit': '25',
+            ...q,
+          });
+          final resp = await http.get(uri, headers: headers).timeout(const Duration(seconds: 16));
+          if (resp.statusCode == 200) {
+            final data = jsonDecode(resp.body);
+            final recs = data['records'];
+            if (recs is List && recs.isNotEmpty) {
+              return recs;
+            }
+          }
+        } catch (e) {
+          debugPrint('[MarketRepository] Direct OGD query failed ($baseUrl): $e');
+        }
+        return const [];
+      }
 
       final List<dynamic> combined = [];
       for (final baseUrl in [ApiConfig.mandiApiBaseUrl, secondaryUrl]) {
-        for (final q in queries) {
-          try {
-            final uri = Uri.parse(baseUrl).replace(queryParameters: {
-              'api-key': apiKey,
-              'format': 'json',
-              'limit': '25',
-              ...q,
-            });
-            final resp = await http.get(uri, headers: headers).timeout(const Duration(seconds: 22));
-            if (resp.statusCode == 200) {
-              final data = jsonDecode(resp.body);
-              final recs = data['records'];
-              if (recs is List && recs.isNotEmpty) {
-                combined.addAll(recs);
-              }
-            }
-          } catch (e) {
-            debugPrint('[MarketRepository] Direct OGD query failed ($baseUrl): $e');
-          }
+        final batches = await Future.wait(queries.map((q) => queryEndpoint(baseUrl, q)));
+        for (final batch in batches) {
+          combined.addAll(batch);
         }
         if (combined.isNotEmpty) break;
       }
@@ -251,16 +273,16 @@ class MarketRepository {
     final List<MarketPrice> fetchedPrices = [];
     for (final record in records) {
       if (record is! Map) continue;
-      final commodity = record['commodity']?.toString() ?? 'Unknown';
-      final market = record['market']?.toString() ?? 'Unknown Market';
-      final district = record['district']?.toString() ?? '';
-      final state = record['state']?.toString() ?? '';
+      final commodity = (record['commodity'] ?? record['Commodity'])?.toString() ?? 'Unknown';
+      final market = (record['market'] ?? record['Market'])?.toString() ?? 'Unknown Market';
+      final district = (record['district'] ?? record['District'])?.toString() ?? '';
+      final state = (record['state'] ?? record['State'])?.toString() ?? '';
       final dedupKey = '${commodity.toLowerCase()}|${market.toLowerCase()}|${district.toLowerCase()}';
       if (!seen.add(dedupKey)) continue;
 
-      final double modalPrice = double.tryParse(record['modal_price'].toString()) ?? 0.0;
-      final double minPrice = double.tryParse(record['min_price'].toString()) ?? 0.0;
-      final double maxPrice = double.tryParse(record['max_price'].toString()) ?? 0.0;
+      final double modalPrice = double.tryParse((record['modal_price'] ?? record['Modal_Price']).toString()) ?? 0.0;
+      final double minPrice = double.tryParse((record['min_price'] ?? record['Min_Price']).toString()) ?? 0.0;
+      final double maxPrice = double.tryParse((record['max_price'] ?? record['Max_Price']).toString()) ?? 0.0;
       if (modalPrice <= 0 && minPrice <= 0 && maxPrice <= 0) continue;
 
       final rawHistory = record['historical_prices'];
@@ -278,7 +300,7 @@ class MarketRepository {
         maxPrice: maxPrice,
         trendPercentage: (modalPrice - minPrice) / (minPrice == 0 ? 1 : minPrice) * 10,
         distance: double.tryParse((record['distance'] ?? record['distance_km'] ?? 0).toString()) ?? 0.0,
-        updatedTime: _parseArrivalDate(record['arrival_date']?.toString()) ?? DateTime.now(),
+        updatedTime: _parseArrivalDate((record['arrival_date'] ?? record['Arrival_Date'])?.toString()) ?? DateTime.now(),
         category: _inferCategory(commodity),
         cropIcon: _inferIcon(commodity),
         aiAdvice: record['ai_advice']?.toString() ?? 'Live AGMARKNET mandi pricing near your farm location.',
