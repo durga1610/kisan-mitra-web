@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "Kisan Mitra",
+    "slug": "kisan-mitra",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/app_icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kisanmitra.kisanMitra"
+    },
+    "android": {
+      "package": "com.kisanmitra.kisan_mitra",
+      "adaptiveIcon": {
+        "backgroundColor": "#E8F5E9",
+        "foregroundImage": "./assets/app_icon.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/app_icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#1B5E20"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Kisan Mitra to detect your farm's district and local weather."
+        }
+      ]
+    ],
+    "extra": {
+      "backendUrl": "https://kisan-mitra-backend-v2.onrender.com"
+    }
+  }
+}
