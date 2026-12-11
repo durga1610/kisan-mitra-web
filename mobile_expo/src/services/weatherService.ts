@@ -1,4 +1,9 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { WeatherModel, ForecastModel } from '../types/models';
+import { fetchWithTimeout } from './apiClient';
+
+const CACHE_TTL_MS = 30 * 60 * 1000;
+const _inMemoryWeatherCache = new Map<string, { data: WeatherModel; cachedAt: number }>();
 
 export function inferSeason(month: number = new Date().getMonth() + 1): string {
   if (month >= 3 && month <= 5) return 'Zaid';
@@ -9,17 +14,58 @@ export function inferSeason(month: number = new Date().getMonth() + 1): string {
 function wmoToCondition(code: number): { condition: string; icon: string; description: string } {
   if (code === 0) return { condition: 'Clear', icon: '01d', description: 'clear sky' };
   if (code === 1 || code === 2) return { condition: 'Clouds', icon: '02d', description: 'partly cloudy' };
-  if (code === 3) return { condition: 'Clouds', icon: '03d', description: 'overcast clouds' };
-  if (code === 45 || code === 48) return { condition: 'Mist', icon: '50d', description: 'foggy mist' };
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-    return { condition: 'Rain', icon: '10d', description: 'rain showers' };
+  if (code === 3) return { condition: 'Clouds', icon: '04d', description: 'overcast clouds' };
+  if (code === 45 || code === 48) return { condition: 'Mist', icon: '50d', description: 'fog' };
+  if (code >= 51 && code <= 57) return { condition: 'Drizzle', icon: '09d', description: 'light drizzle' };
+  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) {
+    return { condition: 'Rain', icon: '10d', description: 'rain' };
   }
-  if (code >= 71 && code <= 77) return { condition: 'Snow', icon: '13d', description: 'snow' };
-  if (code >= 95) return { condition: 'Thunderstorm', icon: '11d', description: 'thunderstorm' };
-  return { condition: 'Clear', icon: '01d', description: 'clear sky' };
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+    return { condition: 'Snow', icon: '13d', description: 'snow' };
+  }
+  if (code >= 95 && code <= 99) {
+    return { condition: 'Thunderstorm', icon: '11d', description: 'thunderstorm' };
+  }
+  return { condition: 'Clouds', icon: '03d', description: 'scattered clouds' };
 }
 
-export function parseBackendWeather(payload: any, fallbackName = 'My Field'): WeatherModel {
+export function getWeatherCacheKey(lat: number, lon: number): string {
+  return `cached_weather_${lat.toFixed(2)}_${lon.toFixed(2)}`;
+}
+
+export async function getFreshCachedWeather(lat: number, lon: number): Promise<WeatherModel | null> {
+  const key = getWeatherCacheKey(lat, lon);
+  const mem = _inMemoryWeatherCache.get(key);
+  if (mem && Date.now() - mem.cachedAt < CACHE_TTL_MS) {
+    return mem.data;
+  }
+  try {
+    const raw = await AsyncStorage.getItem(key);
+    if (raw) {
+      const parsed = JSON.parse(raw) as { cachedAt: number; data: WeatherModel };
+      if (parsed?.data && Date.now() - Number(parsed.cachedAt ?? 0) < CACHE_TTL_MS) {
+        _inMemoryWeatherCache.set(key, { data: parsed.data, cachedAt: parsed.cachedAt });
+        return parsed.data;
+      }
+    }
+  } catch {
+    // ignore storage read errors
+  }
+  return null;
+}
+
+export async function saveCachedWeather(lat: number, lon: number, data: WeatherModel): Promise<void> {
+  const key = getWeatherCacheKey(lat, lon);
+  const cachedAt = Date.now();
+  _inMemoryWeatherCache.set(key, { data, cachedAt });
+  try {
+    await AsyncStorage.setItem(key, JSON.stringify({ cachedAt, data }));
+  } catch {
+    // ignore storage write errors
+  }
+}
+
+export function parseBackendWeather(payload: any, fallbackName = 'Unknown Location'): WeatherModel {
   const main = payload?.main ?? {};
   const wind = payload?.wind ?? {};
   const wx = payload?.weather?.[0] ?? {};
@@ -97,7 +143,7 @@ export async function fetchOpenMeteoWeather(
     '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,' +
     'relative_humidity_2m_mean,wind_speed_10m_max&wind_speed_unit=kmh&timezone=auto&forecast_days=7';
 
-  const resp = await fetch(url);
+  const resp = await fetchWithTimeout(url, {}, 12000);
   if (!resp.ok) {
     throw new Error(`Open-Meteo returned HTTP ${resp.status}`);
   }
@@ -147,7 +193,7 @@ export async function fetchOpenMeteoWeather(
     description: currMeta.description,
     forecast,
     season: inferSeason(),
-    cityName: farmName?.trim() || `${lat.toFixed(2)}, ${lon.toFixed(2)}`,
+    cityName: farmName?.trim() || 'Unknown Location',
   };
 }
 
@@ -164,9 +210,10 @@ export async function geocodeLocationAddress(
   for (const q of queries) {
     if (!q.trim()) continue;
     try {
-      const resp = await fetch(
+      const resp = await fetchWithTimeout(
         `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1`,
-        { headers: { 'User-Agent': 'KisanMitraMobile/1.0' } },
+        { headers: { 'User-Agent': 'KisanMitraApp/1.0' } },
+        5000,
       );
       if (resp.ok) {
         const list = await resp.json();
@@ -190,17 +237,18 @@ export async function reverseGeocodeNominatim(
   lon: number,
 ): Promise<{ state: string; district: string; village: string }> {
   try {
-    const resp = await fetch(
-      `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`,
-      { headers: { 'User-Agent': 'KisanMitraMobile/1.0' } },
+    const resp = await fetchWithTimeout(
+      `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json&zoom=18&addressdetails=1`,
+      { headers: { 'User-Agent': 'KisanMitraApp/1.0' } },
+      5000,
     );
     if (resp.ok) {
       const data = await resp.json();
       const addr = data?.address ?? {};
       return {
         state: String(addr.state ?? ''),
-        district: String(addr.state_district ?? addr.county ?? addr.city ?? ''),
-        village: String(addr.village ?? addr.town ?? addr.suburb ?? addr.hamlet ?? ''),
+        district: String(addr.state_district ?? addr.county ?? addr.city_district ?? addr.city ?? ''),
+        village: String(addr.village ?? addr.suburb ?? addr.town ?? addr.city ?? ''),
       };
     }
   } catch {

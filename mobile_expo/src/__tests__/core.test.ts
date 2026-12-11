@@ -14,6 +14,14 @@ import {
   normalizeCropName,
   parseLiveMarketRecords,
 } from '../services/marketParser';
+import {
+  DISTRICTS_BY_STATE,
+  INDIAN_STATES,
+  POPULAR_CROPS,
+  SOIL_TYPES,
+  WATER_AVAILABILITY_OPTIONS,
+} from '../data/indianFarmData';
+import { SUPPORTED_LANGUAGES, translateText } from '../localization/translations';
 import type { FarmModel } from '../types/models';
 
 function makeFarm(overrides: Partial<FarmModel> = {}): FarmModel {
@@ -116,4 +124,14 @@ test('marketParser deduplicates live AGMARKNET records, prioritizes farm locatio
   assert.equal(parsed[0].isBestPrice, true);
   assert.equal(parsed[0].isAiEstimate, false);
   assert.equal(parsed[1].isBestPrice, false);
+});
+
+test('indianFarmData and translations match web datasets cleanly', () => {
+  assert.equal(INDIAN_STATES.length, 35);
+  assert.equal(DISTRICTS_BY_STATE['Uttar Pradesh']?.length, 75);
+  assert.equal(SOIL_TYPES.length, 8);
+  assert.equal(POPULAR_CROPS.length, 18);
+  assert.equal(WATER_AVAILABILITY_OPTIONS.length, 3);
+  assert.equal(SUPPORTED_LANGUAGES.length, 17);
+  assert.equal(translateText('en', 'Market Price'), 'Market Price');
 });

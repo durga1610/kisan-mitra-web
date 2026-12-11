@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Modal,
   StyleSheet,
   Text,
@@ -12,10 +13,11 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Colors } from '../config/theme';
 import { FarmModel } from '../types/models';
 import {
+  AREA_EPSILON,
   formatArea,
   getRemainingArea,
   getUsedLandArea,
-  isLandFull,
+  hasPlantedCrop,
   validateCropAreaInput,
 } from '../utils/farmArea';
 
@@ -40,135 +42,196 @@ export const PlantCropAreaModal: React.FC<PlantCropAreaModalProps> = ({
 }) => {
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
+  const [saving, setSaving] = useState(false);
 
-  const excluding = isEditing ? cropName : undefined;
-  const available = farm ? getRemainingArea(farm, excluding) : 0;
+  const excludingCrop = isEditing ? cropName : undefined;
+  const available = farm ? getRemainingArea(farm, excludingCrop) : 0;
   const used = farm ? getUsedLandArea(farm) : 0;
-  const full = !farm || (!isEditing && isLandFull(farm));
+  const total = farm?.landArea ?? 0;
+
+  const isFieldFull = farm ? available <= AREA_EPSILON : false;
+  const isUnsetLand = farm ? total <= AREA_EPSILON : false;
+  const isDuplicate = farm && !isEditing ? hasPlantedCrop(farm, cropName) : false;
 
   useEffect(() => {
-    if (!visible || !farm) return;
-    if (isEditing && initialArea != null && initialArea > 0) {
-      setInput(formatArea(initialArea));
-    } else if (!full && available > 0) {
-      setInput(formatArea(available));
-    } else {
-      setInput('');
+    if (visible && farm) {
+      if (isEditing && initialArea != null && initialArea > 0) {
+        setInput(formatArea(initialArea));
+      } else {
+        setInput('');
+      }
+      setError(null);
+      setSaving(false);
     }
-    setError(null);
-    setSubmitting(false);
-  }, [visible, farm?.id, cropName, isEditing, initialArea]);
+  }, [visible, farm?.id, cropName, initialArea, isEditing]);
 
-  const handleSubmit = async () => {
-    if (!farm) return;
-    const validationErr = validateCropAreaInput(farm, input, excluding);
-    if (validationErr) {
-      setError(validationErr);
+  if (!farm) return null;
+
+  const remainingText = formatArea(available);
+  const usedText = formatArea(used);
+  const totalText = formatArea(total);
+
+  const handleConfirm = async () => {
+    const err = validateCropAreaInput(farm, input, excludingCrop);
+    if (err) {
+      setError(err);
       return;
     }
-    const parsed = Number(input.trim());
-    setSubmitting(true);
+    const parsed = Math.min(Number(input.trim()), available);
+    setSaving(true);
+    setError(null);
     try {
       await onConfirm(parsed);
       onClose();
+      if (!isEditing) {
+        const afterRemaining = Math.max(0, available - parsed);
+        const message =
+          afterRemaining <= AREA_EPSILON
+            ? `✅ ${cropName} planted (${formatArea(parsed)} Acres). Field is now full (${totalText}/${totalText} Acres used)!`
+            : `✅ ${cropName} planted (${formatArea(parsed)} Acres). Remaining area: ${formatArea(afterRemaining)} Acres.`;
+        Alert.alert('Crop Planted', message);
+      }
     } catch (e: any) {
-      setError(e?.message || 'Failed to save crop area.');
+      setError(e?.message || `Failed to save crop: ${cropName}`);
     } finally {
-      setSubmitting(false);
+      setSaving(false);
     }
   };
+
+  if (isUnsetLand) {
+    return (
+      <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+        <View style={styles.backdrop}>
+          <View style={styles.card}>
+            <Text style={styles.title}>Field Area Missing</Text>
+            <Text style={styles.fullMsg}>
+              Field area is not set. Please update your field area in Profile before planting.
+            </Text>
+            <TouchableOpacity style={styles.confirmBtn} onPress={onClose}>
+              <Text style={styles.confirmText}>OK</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+    );
+  }
+
+  if (isDuplicate) {
+    return (
+      <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+        <View style={styles.backdrop}>
+          <View style={styles.card}>
+            <Text style={styles.title}>Already Planted</Text>
+            <Text style={styles.fullMsg}>
+              {cropName} is already planted in your field!
+            </Text>
+            <TouchableOpacity style={styles.confirmBtn} onPress={onClose}>
+              <Text style={styles.confirmText}>OK</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+    );
+  }
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.backdrop}>
         <View style={styles.card}>
           <View style={styles.headerRow}>
-            <View style={styles.iconCircle}>
+            <View style={styles.headerLeft}>
               <MaterialCommunityIcons
-                name={full ? 'alert-circle-outline' : 'sprout'}
-                size={24}
-                color={full ? Colors.warning : Colors.primary}
+                name={isFieldFull ? 'lock-outline' : 'sprout'}
+                size={22}
+                color={isFieldFull ? '#EA580C' : Colors.primary}
               />
-            </View>
-            <View style={{ flex: 1 }}>
               <Text style={styles.title}>
-                {full ? 'Field Area Full' : `${isEditing ? 'Update' : 'Plant'} ${cropName}`}
+                {isFieldFull
+                  ? 'Field Area Full'
+                  : isEditing
+                  ? 'Edit Land Area'
+                  : `Plant ${cropName}`}
               </Text>
-              {farm && (
-                <Text style={styles.subtitle}>
-                  Field: {farm.name} ({formatArea(farm.landArea)} Acres total)
-                </Text>
-              )}
             </View>
           </View>
 
-          {farm && (
-            <View style={styles.summaryBox}>
-              <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Used area</Text>
-                <Text style={styles.summaryValue}>
-                  {formatArea(used)} / {formatArea(farm.landArea)} Ac
-                </Text>
-              </View>
-              <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Available to allocate</Text>
-                <Text
-                  style={[
-                    styles.summaryValue,
-                    { color: available > 0 ? Colors.primary : Colors.error },
-                  ]}
-                >
-                  {formatArea(available)} Ac
-                </Text>
-              </View>
-            </View>
-          )}
-
-          {full ? (
-            <Text style={styles.fullMessage}>
-              All {farm ? formatArea(farm.landArea) : '0'} Acres of this field are already
-              allocated to existing crops. No other crops are allowed unless you edit or remove an
-              existing crop from the Crops tab.
-            </Text>
-          ) : (
-            <View>
-              <Text style={styles.inputLabel}>Enter area to allocate (Acres)</Text>
-              <TextInput
-                value={input}
-                onChangeText={(txt) => {
-                  setInput(txt);
-                  if (error) setError(null);
-                }}
-                keyboardType="decimal-pad"
-                placeholder={`Max ${formatArea(available)} Acres`}
-                placeholderTextColor={Colors.textHint}
-                style={[styles.input, error ? styles.inputError : null]}
-              />
-              {error && <Text style={styles.errorText}>{error}</Text>}
-            </View>
-          )}
-
-          <View style={styles.actions}>
-            <TouchableOpacity style={styles.cancelBtn} onPress={onClose} disabled={submitting}>
-              <Text style={styles.cancelText}>{full ? 'Close' : 'Cancel'}</Text>
-            </TouchableOpacity>
-            {!full && (
-              <TouchableOpacity
-                style={styles.confirmBtn}
-                onPress={handleSubmit}
-                disabled={submitting}
-              >
-                {submitting ? (
-                  <ActivityIndicator color={Colors.white} size="small" />
-                ) : (
-                  <Text style={styles.confirmText}>
-                    {isEditing ? 'Save Area' : 'Confirm Planting'}
-                  </Text>
-                )}
+          {isFieldFull ? (
+            <View style={styles.fullBox}>
+              <Text style={styles.fullMsg}>
+                All {usedText} of {totalText} Acres in &ldquo;{farm.name}&rdquo; are already
+                allocated to planted crops. No other crops are allowed unless you reduce or remove
+                an existing crop in Crops Management.
+              </Text>
+              <TouchableOpacity style={styles.confirmBtn} onPress={onClose}>
+                <Text style={styles.confirmText}>OK</Text>
               </TouchableOpacity>
-            )}
-          </View>
+            </View>
+          ) : (
+            <>
+              <View style={styles.summaryBox}>
+                <Text style={styles.fieldTitle}>{farm.name}</Text>
+                <View style={styles.statRow}>
+                  <Text style={styles.statLabel}>Field Area: {totalText} Ac</Text>
+                  <Text style={styles.statLabel}>Used: {usedText} Ac</Text>
+                </View>
+                <Text style={styles.availableLine}>Available: {remainingText} Acres</Text>
+              </View>
+
+              <Text style={styles.inputLabel}>
+                {isEditing
+                  ? `Max available for ${cropName}: ${remainingText} Acres`
+                  : 'Area to Plant (Acres)'}
+              </Text>
+              <View style={styles.inputRow}>
+                <TextInput
+                  value={input}
+                  onChangeText={(txt) => {
+                    setInput(txt);
+                    if (error) setError(null);
+                  }}
+                  keyboardType="decimal-pad"
+                  placeholder={`Max ${remainingText} Acres`}
+                  placeholderTextColor={Colors.textHint}
+                  style={styles.input}
+                />
+                <Text style={styles.suffix}>Acres</Text>
+              </View>
+
+              {!isEditing && (
+                <TouchableOpacity
+                  style={styles.chipBtn}
+                  onPress={() => {
+                    setInput(remainingText);
+                    setError(null);
+                  }}
+                >
+                  <MaterialCommunityIcons name="check-all" size={15} color={Colors.primary} />
+                  <Text style={styles.chipBtnText}>Use remaining ({remainingText} Ac)</Text>
+                </TouchableOpacity>
+              )}
+
+              {error && <Text style={styles.errorText}>{error}</Text>}
+
+              <View style={styles.btnRow}>
+                <TouchableOpacity style={styles.cancelBtn} onPress={onClose} disabled={saving}>
+                  <Text style={styles.cancelText}>Cancel</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[styles.confirmBtn, saving && { opacity: 0.7 }]}
+                  onPress={handleConfirm}
+                  disabled={saving}
+                >
+                  {saving ? (
+                    <ActivityIndicator size="small" color={Colors.white} />
+                  ) : (
+                    <Text style={styles.confirmText}>
+                      {isEditing ? 'Save' : 'Confirm Plant'}
+                    </Text>
+                  )}
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
         </View>
       </View>
     </Modal>
@@ -183,111 +246,80 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   card: {
-    backgroundColor: Colors.surface,
-    borderRadius: 22,
+    backgroundColor: Colors.white,
+    borderRadius: 20,
     padding: 20,
   },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    marginBottom: 14,
+    justifyContent: 'space-between',
+    marginBottom: 12,
   },
-  iconCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: Colors.primaryContainer,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: Colors.textPrimary,
-  },
-  subtitle: {
-    fontSize: 12,
-    color: Colors.textSecondary,
-    marginTop: 2,
-  },
+  headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  title: { fontSize: 18, fontWeight: '700', color: Colors.textPrimary },
   summaryBox: {
-    backgroundColor: Colors.background,
-    borderRadius: 14,
+    backgroundColor: Colors.primaryContainer,
+    borderRadius: 12,
     padding: 12,
     marginBottom: 14,
-    gap: 6,
   },
-  summaryRow: {
+  fieldTitle: { fontSize: 13, fontWeight: '700', color: Colors.textPrimary, marginBottom: 4 },
+  statRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
+  statLabel: { fontSize: 12, color: Colors.textSecondary },
+  availableLine: { fontSize: 13, fontWeight: '700', color: Colors.primaryDark },
+  inputLabel: { fontSize: 13, fontWeight: '600', color: Colors.textPrimary, marginBottom: 6 },
+  inputRow: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  summaryLabel: {
-    fontSize: 13,
-    color: Colors.textSecondary,
-  },
-  summaryValue: {
-    fontSize: 13,
-    fontWeight: '700',
-    color: Colors.textPrimary,
-  },
-  fullMessage: {
-    fontSize: 13,
-    lineHeight: 20,
-    color: Colors.textSecondary,
-    marginBottom: 16,
-  },
-  inputLabel: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: Colors.textPrimary,
-    marginBottom: 6,
-  },
-  input: {
-    borderWidth: 1.5,
+    alignItems: 'center',
+    borderWidth: 1,
     borderColor: Colors.divider,
     borderRadius: 12,
+    backgroundColor: Colors.surfaceVariant,
+    paddingRight: 12,
+    marginBottom: 8,
+  },
+  input: {
+    flex: 1,
     paddingHorizontal: 14,
     paddingVertical: 11,
-    fontSize: 15,
-    color: Colors.textPrimary,
-    backgroundColor: Colors.white,
-  },
-  inputError: {
-    borderColor: Colors.error,
-  },
-  errorText: {
-    marginTop: 6,
-    color: Colors.error,
-    fontSize: 12,
-    fontWeight: '500',
-  },
-  actions: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    gap: 10,
-    marginTop: 18,
-  },
-  cancelBtn: {
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: 12,
-    backgroundColor: Colors.surfaceVariant,
-  },
-  cancelText: {
-    color: Colors.textSecondary,
+    fontSize: 16,
     fontWeight: '600',
+    color: Colors.textPrimary,
   },
-  confirmBtn: {
-    paddingHorizontal: 18,
-    paddingVertical: 10,
+  suffix: { fontSize: 13, color: Colors.textSecondary, fontWeight: '600' },
+  chipBtn: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginBottom: 6,
+  },
+  chipBtnText: { fontSize: 12, fontWeight: '600', color: Colors.primary },
+  errorText: { fontSize: 12.5, color: Colors.error, fontWeight: '500', marginBottom: 8 },
+  fullBox: { gap: 14 },
+  fullMsg: { fontSize: 14, color: Colors.textSecondary, lineHeight: 20, marginBottom: 12 },
+  btnRow: { flexDirection: 'row', gap: 10, marginTop: 10 },
+  cancelBtn: {
+    flex: 1,
+    paddingVertical: 13,
     borderRadius: 12,
-    backgroundColor: Colors.primary,
-    minWidth: 120,
+    borderWidth: 1,
+    borderColor: Colors.divider,
     alignItems: 'center',
   },
-  confirmText: {
-    color: Colors.white,
-    fontWeight: '700',
+  cancelText: { fontSize: 14, fontWeight: '600', color: Colors.textSecondary },
+  confirmBtn: {
+    flex: 1,
+    paddingVertical: 13,
+    borderRadius: 12,
+    backgroundColor: Colors.primary,
+    alignItems: 'center',
   },
+  confirmText: { fontSize: 14, fontWeight: '700', color: Colors.white },
 });

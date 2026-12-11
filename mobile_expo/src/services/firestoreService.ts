@@ -4,6 +4,7 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  getDocs,
   onSnapshot,
   orderBy,
   query,
@@ -15,6 +16,7 @@ import {
 import { getFirebaseDb } from './firebaseClient';
 import {
   CropProfit,
+  CropRecommendation,
   ExpenseModel,
   FarmModel,
   PlantedCropModel,
@@ -98,9 +100,9 @@ export function subscribeUserProfile(
       const created: UserModel = {
         uid,
         name: defaults.displayName || 'Kisan Farmer',
-        phone: defaults.phoneNumber || '',
-        email: defaults.email || '',
-        location: 'India',
+        phone: defaults.phoneNumber || '+91 18001234567',
+        email: defaults.email || 'farmer@example.com',
+        location: 'Local Farm',
         setupCompleted: false,
         profileImageUrl: defaults.photoURL || null,
         updatedAt: new Date().toISOString(),
@@ -152,6 +154,22 @@ export async function createFarmDoc(
   return docRef.id;
 }
 
+export async function updateFarmDoc(
+  farmId: string,
+  patch: Partial<Omit<FarmModel, 'id'>>,
+): Promise<void> {
+  const db = getFirebaseDb();
+  await updateDoc(doc(db, 'farms', farmId), {
+    ...patch,
+    updatedAt: new Date().toISOString(),
+  });
+}
+
+export async function deleteFarmDoc(farmId: string): Promise<void> {
+  const db = getFirebaseDb();
+  await deleteDoc(doc(db, 'farms', farmId));
+}
+
 export async function updateFarmCoords(farmId: string, latitude: number, longitude: number) {
   const db = getFirebaseDb();
   await updateDoc(doc(db, 'farms', farmId), { latitude, longitude });
@@ -168,6 +186,64 @@ export async function saveFarmPlantedCrops(
     preferredCrops,
     updatedAt: new Date().toISOString(),
   });
+}
+
+export async function getCachedCropRecommendations(
+  uid: string,
+  farmId: string,
+): Promise<CropRecommendation[] | null> {
+  try {
+    const db = getFirebaseDb();
+    const q = query(
+      collection(db, 'crop_recommendations'),
+      where('uid', '==', uid),
+      where('farmId', '==', farmId),
+    );
+    const snap = await getDocs(q);
+    if (snap.empty) return null;
+    const data = snap.docs[0].data() as Record<string, any>;
+    const ts = Date.parse(String(data.timestamp ?? ''));
+    if (Number.isNaN(ts) || Date.now() - ts >= 12 * 60 * 60 * 1000) {
+      return null;
+    }
+    if (!Array.isArray(data.recommendations) || data.recommendations.length === 0) {
+      return null;
+    }
+    return data.recommendations as CropRecommendation[];
+  } catch {
+    return null;
+  }
+}
+
+export async function saveCachedCropRecommendations(
+  uid: string,
+  farmId: string,
+  recommendations: CropRecommendation[],
+  reason = 'Updated AI recommendations',
+): Promise<void> {
+  try {
+    const db = getFirebaseDb();
+    const q = query(
+      collection(db, 'crop_recommendations'),
+      where('uid', '==', uid),
+      where('farmId', '==', farmId),
+    );
+    const snap = await getDocs(q);
+    const payload = {
+      uid,
+      farmId,
+      recommendations,
+      timestamp: new Date().toISOString(),
+      reason,
+    };
+    if (snap.empty) {
+      await addDoc(collection(db, 'crop_recommendations'), payload);
+    } else {
+      await updateDoc(doc(db, 'crop_recommendations', snap.docs[0].id), payload);
+    }
+  } catch {
+    // non-fatal cache write
+  }
 }
 
 export function subscribeProfitRecords(
@@ -196,8 +272,8 @@ export function subscribeProfitRecords(
       return {
         id: d.id,
         cropName: String(data.cropName ?? ''),
-        season: String(data.season ?? 'Rabi'),
-        landArea: Number(data.landArea ?? 1),
+        season: String(data.season ?? 'Kharif'),
+        landArea: Number(data.landArea ?? 0),
         expenses,
         yieldAmount: Number(data.yieldAmount ?? 0),
         pricePerQuintal: Number(data.pricePerQuintal ?? 0),
@@ -222,6 +298,22 @@ export async function addProfitRecord(
 export async function removeProfitRecord(uid: string, recordId: string): Promise<void> {
   const db = getFirebaseDb();
   await deleteDoc(doc(db, 'users', uid, 'profit_records', recordId));
+}
+
+export async function deleteAllUserData(uid: string): Promise<void> {
+  const db = getFirebaseDb();
+  const profitsSnap = await getDocs(collection(db, 'users', uid, 'profit_records'));
+  await Promise.all(profitsSnap.docs.map((d) => deleteDoc(d.ref)));
+
+  const farmsSnap = await getDocs(query(collection(db, 'farms'), where('ownerId', '==', uid)));
+  await Promise.all(farmsSnap.docs.map((d) => deleteDoc(d.ref)));
+
+  const recsSnap = await getDocs(
+    query(collection(db, 'crop_recommendations'), where('uid', '==', uid)),
+  );
+  await Promise.all(recsSnap.docs.map((d) => deleteDoc(d.ref)));
+
+  await deleteDoc(doc(db, 'users', uid));
 }
 
 export function formatCropAuditSummary(cropName: string, area: number): string {

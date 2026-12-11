@@ -14,4 +14,10 @@ export type RootStackParamList = {
   CropRecommendation: undefined;
   Fertilizer: undefined;
   ProfitAnalyzer: undefined;
+  ManageFarms: undefined;
+  EditFarm: { farmId?: string } | undefined;
+  EditProfile: undefined;
+  Settings: undefined;
+  HelpSupport: undefined;
+  PrivacyPolicy: undefined;
 };

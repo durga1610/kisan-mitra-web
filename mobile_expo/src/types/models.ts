@@ -102,8 +102,16 @@ export interface CustomCropAnalysis {
   verdict: string;
 }
 
+export interface PlantingValidationResult {
+  suitable: boolean;
+  score: number;
+  reasons: string[];
+  alternatives: string[];
+}
+
 export interface FertilizerScheduleStep {
   day: string;
+  stage: string;
   fertilizer: string;
   dosage: string;
   notes?: string;
@@ -116,7 +124,6 @@ export interface FertilizerRecommendation {
   recommendation: string;
   dosage: string;
   schedule: FertilizerScheduleStep[];
-  pestGuidelines?: string;
 }
 
 export interface ExpenseModel {

@@ -18,47 +18,79 @@ import { MarketScreen } from '../screens/MarketScreen';
 import { CropRecommendationScreen } from '../screens/CropRecommendationScreen';
 import { FertilizerScreen } from '../screens/FertilizerScreen';
 import { ProfitAnalyzerScreen } from '../screens/ProfitAnalyzerScreen';
+import { ManageFarmsScreen } from '../screens/ManageFarmsScreen';
+import { EditFarmScreen } from '../screens/EditFarmScreen';
+import { EditProfileScreen } from '../screens/EditProfileScreen';
+import { SettingsScreen } from '../screens/SettingsScreen';
+import { HelpSupportScreen } from '../screens/HelpSupportScreen';
+import { PrivacyPolicyScreen } from '../screens/PrivacyPolicyScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
-const MainTabs: React.FC = () => (
-  <Tab.Navigator
-    screenOptions={({ route }) => ({
-      headerShown: route.name !== 'Home',
-      headerStyle: { backgroundColor: Colors.primary },
-      headerTintColor: Colors.white,
-      tabBarActiveTintColor: Colors.primary,
-      tabBarInactiveTintColor: Colors.textSecondary,
-      tabBarIcon: ({ color, size }) => {
-        const iconName =
-          route.name === 'Home'
-            ? 'home-outline'
-            : route.name === 'Crops'
-            ? 'sprout-outline'
-            : 'account-outline';
-        return <MaterialCommunityIcons name={iconName} size={size} color={color} />;
-      },
-    })}
-  >
-    <Tab.Screen name="Home" component={HomeScreen} />
-    <Tab.Screen name="Crops" component={CropsScreen} options={{ title: 'Farm Management' }} />
-    <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Profile' }} />
-  </Tab.Navigator>
-);
+const MainTabs: React.FC = () => {
+  const { t } = useApp();
+
+  return (
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: route.name !== 'Home',
+        headerStyle: { backgroundColor: Colors.primary },
+        headerTintColor: Colors.white,
+        headerTitleStyle: { fontWeight: '700' },
+        tabBarActiveTintColor: Colors.primary,
+        tabBarInactiveTintColor: Colors.textSecondary,
+        tabBarIcon: ({ color, size }) => {
+          const iconName =
+            route.name === 'Home'
+              ? 'home-outline'
+              : route.name === 'Crops'
+              ? 'sprout-outline'
+              : 'account-outline';
+          return <MaterialCommunityIcons name={iconName} size={size} color={color} />;
+        },
+      })}
+    >
+      <Tab.Screen
+        name="Home"
+        component={HomeScreen}
+        options={{ tabBarLabel: t('Home') }}
+      />
+      <Tab.Screen
+        name="Crops"
+        component={CropsScreen}
+        options={{ tabBarLabel: t('Crops'), title: t('Farm Management') }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={ProfileScreen}
+        options={{ tabBarLabel: t('Profile'), title: t('Profile') }}
+      />
+    </Tab.Navigator>
+  );
+};
 
 export const RootNavigator: React.FC = () => {
-  const { user, authLoading, farms, farmsLoading, userProfile } = useApp();
+  const { user, authLoading, farms, farmsLoading, userProfile, t } = useApp();
 
   if (authLoading || (user && farmsLoading && !userProfile)) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: Colors.background }}>
+      <View
+        style={{
+          flex: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          backgroundColor: Colors.background,
+        }}
+      >
         <ActivityIndicator size="large" color={Colors.primary} />
       </View>
     );
   }
 
-  const needsSetup = Boolean(user && !farmsLoading && farms.length === 0 && !userProfile?.setupCompleted);
+  const needsSetup = Boolean(
+    user && !farmsLoading && farms.length === 0 && !userProfile?.setupCompleted,
+  );
 
   return (
     <NavigationContainer>
@@ -75,22 +107,76 @@ export const RootNavigator: React.FC = () => {
           <Stack.Screen
             name="ProfileSetup"
             component={ProfileSetupScreen}
-            options={{ title: 'Farm Setup' }}
+            options={{ title: t('Farmer Profile') }}
           />
         ) : (
           <>
             <Stack.Screen name="MainTabs" component={MainTabs} options={{ headerShown: false }} />
-            <Stack.Screen name="Weather" component={WeatherScreen} options={{ title: 'Live Weather' }} />
-            <Stack.Screen name="WeeklyForecast" component={WeeklyForecastScreen} options={{ title: 'Weekly Forecast' }} />
-            <Stack.Screen name="Market" component={MarketScreen} options={{ title: 'Market Prices' }} />
+            <Stack.Screen
+              name="Weather"
+              component={WeatherScreen}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="WeeklyForecast"
+              component={WeeklyForecastScreen}
+              options={{ title: t('Weekly Forecast') }}
+            />
+            <Stack.Screen
+              name="Market"
+              component={MarketScreen}
+              options={{ title: t('Market Prices') }}
+            />
             <Stack.Screen
               name="CropRecommendation"
               component={CropRecommendationScreen}
               options={{ title: 'Crop Recommendations' }}
             />
-            <Stack.Screen name="Fertilizer" component={FertilizerScreen} options={{ title: 'Fertilizer Advice' }} />
-            <Stack.Screen name="ProfitAnalyzer" component={ProfitAnalyzerScreen} options={{ title: 'Profit Analyzer' }} />
-            <Stack.Screen name="ProfileSetup" component={ProfileSetupScreen} options={{ title: 'Add Farm Field' }} />
+            <Stack.Screen
+              name="Fertilizer"
+              component={FertilizerScreen}
+              options={{ title: 'Fertilizer Advice' }}
+            />
+            <Stack.Screen
+              name="ProfitAnalyzer"
+              component={ProfitAnalyzerScreen}
+              options={{ title: t('Profit Analyzer') }}
+            />
+            <Stack.Screen
+              name="ProfileSetup"
+              component={ProfileSetupScreen}
+              options={{ title: t('Manage Fields') }}
+            />
+            <Stack.Screen
+              name="ManageFarms"
+              component={ManageFarmsScreen}
+              options={{ title: t('Manage Fields') }}
+            />
+            <Stack.Screen
+              name="EditFarm"
+              component={EditFarmScreen}
+              options={{ title: 'Edit Field' }}
+            />
+            <Stack.Screen
+              name="EditProfile"
+              component={EditProfileScreen}
+              options={{ title: t('Edit Profile') }}
+            />
+            <Stack.Screen
+              name="Settings"
+              component={SettingsScreen}
+              options={{ title: t('Settings') }}
+            />
+            <Stack.Screen
+              name="HelpSupport"
+              component={HelpSupportScreen}
+              options={{ title: t('Help & Support') }}
+            />
+            <Stack.Screen
+              name="PrivacyPolicy"
+              component={PrivacyPolicyScreen}
+              options={{ title: t('Privacy Policy') }}
+            />
           </>
         )}
       </Stack.Navigator>

@@ -1,133 +1,189 @@
-import React from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useLayoutEffect, useState } from 'react';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Colors } from '../config/theme';
 import { useApp } from '../context/AppContext';
 import { RootStackParamList } from '../navigation/types';
+import { LanguageSelectorModal } from '../components/LanguageSelectorModal';
 import { formatArea } from '../utils/farmArea';
 
 type NavProp = NativeStackNavigationProp<RootStackParamList>;
 
 export const ProfileScreen: React.FC = () => {
   const navigation = useNavigation<NavProp>();
-  const { user, userProfile, farms, selectedFarm, selectFarm, signOutUser } = useApp();
+  const { user, userProfile, selectedFarm, signOutUser, t } = useApp();
+  const [langModalVisible, setLangModalVisible] = useState(false);
 
-  const handleSignOut = () => {
-    Alert.alert('Sign Out', 'Are you sure you want to sign out of Kisan Mitra?', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Sign Out', style: 'destructive', onPress: () => signOutUser() },
-    ]);
-  };
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity
+          onPress={() => navigation.navigate('Settings')}
+          style={{ paddingHorizontal: 10 }}
+        >
+          <MaterialCommunityIcons name="cog-outline" size={24} color={Colors.white} />
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation]);
+
+  const name = userProfile?.name || 'Farmer';
+  const contactLine = userProfile?.phone?.trim() || user?.email || userProfile?.email || '';
+  const state = selectedFarm?.state ?? 'India';
+  const district = selectedFarm?.district ?? '';
+  const village = selectedFarm?.village ?? '';
+  const locationBadge = village
+    ? `${village}, ${district}, ${state}`
+    : district
+    ? `${district}, ${state}`
+    : state;
+
+  const landArea = selectedFarm ? formatArea(selectedFarm.landArea) : '0';
+  const preferredCount = String(selectedFarm?.preferredCrops.length ?? 0);
+  const soilShort = selectedFarm?.soilType.split(' ')[0] || 'Alluvial';
 
   return (
     <ScrollView style={styles.root} contentContainerStyle={styles.content}>
-      <View style={styles.profileCard}>
+      <View style={styles.profileHeader}>
         <View style={styles.avatar}>
-          <MaterialCommunityIcons name="account" size={38} color={Colors.primary} />
+          {userProfile?.profileImageUrl ? (
+            <Image source={{ uri: userProfile.profileImageUrl }} style={styles.avatarImg} />
+          ) : (
+            <MaterialCommunityIcons name="account" size={48} color={Colors.white} />
+          )}
         </View>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.name}>{userProfile?.name || user?.displayName || 'Kisan Farmer'}</Text>
-          <Text style={styles.meta}>{user?.email || userProfile?.email || ''}</Text>
-          {!!userProfile?.phone && <Text style={styles.meta}>{userProfile.phone}</Text>}
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.contact}>{contactLine}</Text>
+        <View style={styles.locPill}>
+          <Text style={styles.locPillText}>{locationBadge}</Text>
         </View>
       </View>
 
-      <View style={styles.sectionHeader}>
-        <Text style={styles.sectionTitle}>My Farm Fields ({farms.length})</Text>
-        <TouchableOpacity
-          style={styles.addBtn}
-          onPress={() => navigation.navigate('ProfileSetup', { addFieldMode: true })}
-        >
-          <Text style={styles.addBtnText}>+ Add Field</Text>
-        </TouchableOpacity>
+      {/* Stats Row matching ProfileScreen in Flutter */}
+      <View style={styles.statsRow}>
+        <View style={styles.statCard}>
+          <MaterialCommunityIcons name="terrain" size={22} color={Colors.primary} />
+          <Text style={styles.statVal}>{landArea}</Text>
+          <Text style={styles.statLabel}>{t('Acres')}</Text>
+        </View>
+        <View style={styles.statCard}>
+          <MaterialCommunityIcons name="grass" size={22} color={Colors.primary} />
+          <Text style={styles.statVal}>{preferredCount}</Text>
+          <Text style={styles.statLabel}>{t('Crops')}</Text>
+        </View>
+        <View style={styles.statCard}>
+          <MaterialCommunityIcons name="layers-outline" size={22} color={Colors.primary} />
+          <Text style={styles.statVal} numberOfLines={1}>
+            {soilShort}
+          </Text>
+          <Text style={styles.statLabel}>{t('Soil')}</Text>
+        </View>
       </View>
 
-      {farms.map((farm) => {
-        const isCurrent = selectedFarm?.id === farm.id;
-        return (
-          <TouchableOpacity
-            key={farm.id}
-            style={[styles.farmCard, isCurrent && styles.farmCardActive]}
-            onPress={() => selectFarm(farm.id)}
-          >
-            <View style={{ flex: 1 }}>
-              <Text style={styles.farmName}>{farm.name}</Text>
-              <Text style={styles.farmDetails}>
-                {farm.village ? `${farm.village}, ` : ''}
-                {farm.district}, {farm.state}
-              </Text>
-              <Text style={styles.farmMeta}>
-                {formatArea(farm.landArea)} Ac • {farm.soilType} • {farm.waterAvailability}
-              </Text>
-            </View>
-            {isCurrent && (
-              <MaterialCommunityIcons name="check-circle" size={22} color={Colors.primary} />
-            )}
-          </TouchableOpacity>
-        );
-      })}
-
-      <TouchableOpacity style={styles.logoutBtn} onPress={handleSignOut}>
-        <MaterialCommunityIcons name="logout" size={20} color={Colors.error} />
-        <Text style={styles.logoutText}>Sign Out</Text>
+      {/* Menu Items matching ProfileScreen */}
+      <TouchableOpacity
+        style={styles.menuCard}
+        onPress={() => navigation.navigate('EditProfile')}
+      >
+        <MaterialCommunityIcons name="account-outline" size={22} color={Colors.primary} />
+        <Text style={styles.menuText}>{t('Personal Info')}</Text>
+        <MaterialCommunityIcons name="chevron-right" size={20} color={Colors.textHint} />
       </TouchableOpacity>
+
+      <TouchableOpacity
+        style={styles.menuCard}
+        onPress={() => navigation.navigate('ManageFarms')}
+      >
+        <MaterialCommunityIcons name="tractor" size={22} color={Colors.primary} />
+        <Text style={styles.menuText}>{t('Manage Fields')}</Text>
+        <MaterialCommunityIcons name="chevron-right" size={20} color={Colors.textHint} />
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.menuCard} onPress={() => setLangModalVisible(true)}>
+        <MaterialCommunityIcons name="translate" size={22} color={Colors.primary} />
+        <Text style={styles.menuText}>{t('Language')}</Text>
+        <MaterialCommunityIcons name="chevron-right" size={20} color={Colors.textHint} />
+      </TouchableOpacity>
+
+      <TouchableOpacity style={styles.logoutCard} onPress={() => signOutUser()}>
+        <MaterialCommunityIcons name="logout" size={22} color={Colors.error} />
+        <Text style={styles.logoutText}>{t('Logout')}</Text>
+      </TouchableOpacity>
+
+      <LanguageSelectorModal
+        visible={langModalVisible}
+        onClose={() => setLangModalVisible(false)}
+      />
     </ScrollView>
   );
 };
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: 16, paddingBottom: 36 },
-  profileCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-    backgroundColor: Colors.white,
-    borderRadius: 20,
-    padding: 18,
-    marginBottom: 20,
-    borderWidth: 1,
-    borderColor: Colors.divider,
-  },
+  content: { padding: 16, paddingBottom: 32 },
+  profileHeader: { alignItems: 'center', marginTop: 12, marginBottom: 24 },
   avatar: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: Colors.primaryContainer,
+    width: 96,
+    height: 96,
+    borderRadius: 48,
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+    marginBottom: 14,
   },
-  name: { fontSize: 18, fontWeight: '800', color: Colors.textPrimary },
-  meta: { fontSize: 13, color: Colors.textSecondary, marginTop: 2 },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  sectionTitle: { fontSize: 16.5, fontWeight: '800', color: Colors.textPrimary },
-  addBtn: { backgroundColor: Colors.primaryContainer, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10 },
-  addBtnText: { color: Colors.primaryDark, fontWeight: '700', fontSize: 13 },
-  farmCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  avatarImg: { width: 96, height: 96 },
+  name: { fontSize: 22, fontWeight: '700', color: Colors.textPrimary },
+  contact: { fontSize: 14, color: Colors.textSecondary, marginTop: 4 },
+  locPill: {
+    backgroundColor: Colors.primaryContainer,
+    borderRadius: 20,
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    marginTop: 8,
+  },
+  locPillText: { fontSize: 12, fontWeight: '500', color: Colors.primary },
+  statsRow: { flexDirection: 'row', gap: 10, marginBottom: 22 },
+  statCard: {
+    flex: 1,
     backgroundColor: Colors.white,
-    borderRadius: 18,
-    padding: 16,
-    marginBottom: 10,
+    borderRadius: 16,
+    padding: 14,
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.divider,
   },
-  farmCardActive: { borderColor: Colors.primary, backgroundColor: Colors.primaryContainer },
-  farmName: { fontSize: 15.5, fontWeight: '700', color: Colors.textPrimary },
-  farmDetails: { fontSize: 12.5, color: Colors.textSecondary, marginTop: 2 },
-  farmMeta: { fontSize: 12, color: Colors.primaryDark, fontWeight: '600', marginTop: 4 },
-  logoutBtn: {
+  statVal: { fontSize: 17, fontWeight: '700', color: Colors.textPrimary, marginTop: 6 },
+  statLabel: { fontSize: 11, color: Colors.textSecondary, marginTop: 2 },
+  menuCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    marginTop: 24,
-    paddingVertical: 14,
+    gap: 12,
+    backgroundColor: Colors.white,
     borderRadius: 14,
-    backgroundColor: '#FFEBEE',
+    padding: 16,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: Colors.divider,
   },
-  logoutText: { color: Colors.error, fontWeight: '700', fontSize: 15 },
+  menuText: { flex: 1, fontSize: 14.5, fontWeight: '600', color: Colors.textPrimary },
+  logoutCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    backgroundColor: '#FFEBEE',
+    borderRadius: 14,
+    padding: 16,
+    marginTop: 8,
+  },
+  logoutText: { fontSize: 14.5, fontWeight: '700', color: Colors.error },
 });

@@ -28,6 +28,7 @@ export const Colors = {
   success: '#43A047',
   warning: '#FB8C00',
   error: '#E53935',
+  errorContainer: '#FEE2E2',
   info: '#039BE5',
   divider: '#E0E0E0',
 
