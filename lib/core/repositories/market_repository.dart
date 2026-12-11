@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
@@ -40,6 +41,20 @@ class MarketRepository {
     return _fetchLiveApiPrices(preferredCrops, preferredState, preferredDistrict, lat, lon);
   }
 
+  Future<http.Response> _sendLiveMarketRequest(
+    Uri uri, {
+    required bool forceRefreshToken,
+    required Duration timeout,
+  }) async {
+    final token = await FirebaseAuth.instance.currentUser?.getIdToken(forceRefreshToken);
+    final headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
+    };
+    return http.get(uri, headers: headers).timeout(timeout);
+  }
+
   Future<List<MarketPrice>?> _fetchLiveApiPrices(
     List<String>? preferredCrops,
     String? preferredState,
@@ -49,14 +64,6 @@ class MarketRepository {
   ) async {
     final msw = Stopwatch()..start();
     try {
-      final token = await FirebaseAuth.instance.currentUser?.getIdToken(false);
-
-      final headers = {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        if (token != null) 'Authorization': 'Bearer $token',
-      };
-
       final Map<String, String> queryParams = {};
       if (preferredState != null && preferredState.trim().isNotEmpty) {
         queryParams['state'] = preferredState.trim();
@@ -77,7 +84,32 @@ class MarketRepository {
 
       final uri = Uri.parse('${ApiConfig.customAiBackendUrl}/api/v1/market/prices').replace(queryParameters: queryParams);
       debugPrint('[PERF] [MarketRepository] Before live http.get(/api/v1/market/prices) | t=${msw.elapsedMilliseconds} ms');
-      final response = await http.get(uri, headers: headers).timeout(const Duration(seconds: 35));
+
+      http.Response? response;
+      for (int attempt = 0; attempt < 2; attempt++) {
+        try {
+          response = await _sendLiveMarketRequest(
+            uri,
+            forceRefreshToken: attempt > 0,
+            timeout: Duration(seconds: attempt == 0 ? 55 : 35),
+          );
+          if (response.statusCode == 200) break;
+          if (response.statusCode == 401 && FirebaseAuth.instance.currentUser != null && attempt == 0) {
+            debugPrint('[MarketRepository] HTTP 401 on live market prices; refreshing Firebase token and retrying.');
+            continue;
+          }
+          if ((response.statusCode == 502 || response.statusCode == 503 || response.statusCode == 504) && attempt == 0) {
+            debugPrint('[MarketRepository] HTTP ${response.statusCode} on live market prices; retrying after wake-up delay.');
+            await Future.delayed(const Duration(seconds: 2));
+            continue;
+          }
+          break;
+        } on TimeoutException catch (te) {
+          debugPrint('[MarketRepository] Timeout on live market prices attempt ${attempt + 1}: $te');
+          if (attempt == 1) rethrow;
+        }
+      }
+      if (response == null) return null;
       debugPrint('[PERF] [MarketRepository] After live http.get(/api/v1/market/prices) | t=${msw.elapsedMilliseconds} ms | Status: ${response.statusCode}');
 
       if (response.statusCode == 200) {

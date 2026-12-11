@@ -7,4 +7,4 @@ class HomePage(BasePage):
     CROPS_TAB = (By.XPATH, "//*[contains(@content-desc, 'Crops')] | //*[contains(@text, 'Crops')]")
     PROFILE_TAB = (By.XPATH, "//*[contains(@content-desc, 'Profile')] | //*[contains(@text, 'Profile')]")
     MARKET_TILE = (By.XPATH, "//*[@content-desc='Market'] | //*[@text='Market']")
-    ADVISORY_TILE = (By.XPATH, "//*[@content-desc='AI Advisory'] | //*[@text='AI Advisory']")
+    FERTILIZER_TILE = (By.XPATH, "//*[@content-desc='Fertilizer'] | //*[@text='Fertilizer']")

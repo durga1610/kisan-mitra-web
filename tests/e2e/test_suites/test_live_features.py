@@ -40,31 +40,31 @@ def test_market_prices_page_load(driver, base_url):
     print(f"Current URL: {current_url}")
     assert "login" not in current_url, "Redirected to login page from Market Prices screen"
 
-def test_ai_advisor_page_load(driver, base_url):
-    """Verify that the AI Advisor page loads successfully in demo mode."""
-    target_url = base_url + "?demo=true#/ai-advisory"
+def test_crop_recommendation_page_load(driver, base_url):
+    """Verify that the Crop Recommendation page loads successfully in demo mode."""
+    target_url = base_url + "?demo=true#/crop-recommendation"
     print(f"Navigating to: {target_url}")
     driver.get(target_url)
     time.sleep(4)
     
-    save_test_screenshot(driver, "ai_advisor_load")
+    save_test_screenshot(driver, "crop_recommendation_load")
     
     current_url = driver.current_url.lower()
     print(f"Current URL: {current_url}")
-    assert "login" not in current_url, "Redirected to login page from AI Advisor screen"
+    assert "login" not in current_url, "Redirected to login page from Crop Recommendation screen"
 
-def test_disease_scanner_page_load(driver, base_url):
-    """Verify that the Disease Scanner page loads successfully in demo mode."""
-    target_url = base_url + "?demo=true#/disease-detection"
+def test_fertilizer_page_load(driver, base_url):
+    """Verify that the Fertilizer Calculator page loads successfully in demo mode."""
+    target_url = base_url + "?demo=true#/fertilizer"
     print(f"Navigating to: {target_url}")
     driver.get(target_url)
     time.sleep(4)
     
-    save_test_screenshot(driver, "disease_scanner_load")
+    save_test_screenshot(driver, "fertilizer_load")
     
     current_url = driver.current_url.lower()
     print(f"Current URL: {current_url}")
-    assert "login" not in current_url, "Redirected to login page from Disease Scanner screen"
+    assert "login" not in current_url, "Redirected to login page from Fertilizer screen"
 
 def test_navigation_between_screens(driver, base_url):
     """Verify navigation transitions between different sections of the app (Home, Crops, Profile)."""

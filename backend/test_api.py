@@ -204,3 +204,24 @@ def test_market_prices_and_gemini_status():
 def test_validation_rejects_empty_required_fields(path, payload):
     res = client.post(path, json=payload)
     assert res.status_code == 422
+
+
+def test_firebase_token_cert_fallback():
+    from unittest.mock import patch
+    import main
+
+    fake_claims = {
+        "user_id": "uid_cert_fallback_123",
+        "sub": "uid_cert_fallback_123",
+        "aud": "kisanmitra-b9790",
+        "iss": "https://securetoken.google.com/kisanmitra-b9790",
+    }
+    with patch.object(main.fb_auth, "verify_id_token", side_effect=ValueError("aud mismatch")), \
+         patch.object(main.google_id_token, "verify_firebase_token", return_value=dict(fake_claims)):
+        decoded = main._decode_firebase_token("dummy.jwt.token")
+        assert decoded["uid"] == "uid_cert_fallback_123"
+
+    with patch.object(main.fb_auth, "verify_id_token", side_effect=ValueError("bad sig")), \
+         patch.object(main.google_id_token, "verify_firebase_token", side_effect=ValueError("expired")):
+        with pytest.raises(ValueError):
+            main._decode_firebase_token("bad.jwt.token")

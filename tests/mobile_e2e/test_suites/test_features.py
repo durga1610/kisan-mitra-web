@@ -2,7 +2,6 @@ import time
 import pytest
 from pages.login_page import LoginPage
 from pages.home_page import HomePage
-from pages.advisory_page import AdvisoryPage
 
 @pytest.fixture(scope="function")
 def auth_driver(driver):
@@ -39,22 +38,20 @@ def test_market_prices_page_load(auth_driver):
     home_page.capture_screenshot("mobile_market_prices_load")
     print("[MobileTest] Market Prices verified.")
 
-def test_ai_advisor_page_load(auth_driver):
-    """Verify that the AI Advisor chat panel opens successfully."""
+def test_fertilizer_page_load(auth_driver):
+    """Verify that the Fertilizer Calculator screen opens successfully."""
     home_page = HomePage(auth_driver)
     # Scroll down to reveal the quick actions grid
     home_page.swipe(720, 1600, 720, 800, 300)
-    # Navigate to Advisory
-    home_page.click(home_page.ADVISORY_TILE)
-    
-    # Assert Advisory title or subtitle is visible
+    # Navigate to Fertilizer
+    home_page.click(home_page.FERTILIZER_TILE)
+
     from selenium.webdriver.common.by import By
-    advisory_title = (By.XPATH, "//*[contains(@content-desc, 'Kisan Mitra AI')] | //*[contains(@text, 'Kisan Mitra AI')]")
-    assert home_page.wait_for_element(advisory_title) is not None, "AI Advisor page failed to load"
-    
-    advisory_page = AdvisoryPage(auth_driver)
-    advisory_page.capture_screenshot("mobile_ai_advisor_load")
-    print("[MobileTest] AI Advisor verified.")
+    fert_title = (By.XPATH, "//*[contains(@content-desc, 'Fertilizer')] | //*[contains(@text, 'Fertilizer')]")
+    assert home_page.wait_for_element(fert_title) is not None, "Fertilizer page failed to load"
+
+    home_page.capture_screenshot("mobile_fertilizer_load")
+    print("[MobileTest] Fertilizer screen verified.")
 
 def test_navigation_between_screens(auth_driver):
     """Verify navigation flows between different main sections of the app."""

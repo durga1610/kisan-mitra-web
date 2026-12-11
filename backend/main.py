@@ -460,39 +460,63 @@ async def startup_event():
 # ── Firebase Authentication (F-01) ────────────────────────────────────────
 import firebase_admin
 from firebase_admin import credentials as fb_credentials, auth as fb_auth
+from google.oauth2 import id_token as google_id_token
+from google.auth.transport import requests as google_auth_requests
 
+_FIREBASE_PROJECT_ID = "kisanmitra-b9790"
 _firebase_initialized = False
+_google_auth_request = None
+
+
+def _get_google_auth_request():
+    global _google_auth_request
+    if _google_auth_request is None:
+        _google_auth_request = google_auth_requests.Request()
+    return _google_auth_request
+
 
 def _init_firebase():
     global _firebase_initialized
     if _firebase_initialized:
         return
+    default_project_id = os.getenv("GOOGLE_CLOUD_PROJECT") or os.getenv("FIREBASE_PROJECT_ID") or _FIREBASE_PROJECT_ID
     try:
         firebase_json = os.getenv("FIREBASE_SERVICE_ACCOUNT_JSON")
         service_account_path = os.getenv("FIREBASE_SERVICE_ACCOUNT_PATH", "")
+        initialized_from_creds = False
         if firebase_json and firebase_json.strip():
-            logger.info("[Auth] Initializing Firebase Admin SDK via FIREBASE_SERVICE_ACCOUNT_JSON.")
-            cred = fb_credentials.Certificate(json.loads(firebase_json))
-            firebase_admin.initialize_app(cred)
+            try:
+                sa_info = json.loads(firebase_json)
+                if isinstance(sa_info, dict) and isinstance(sa_info.get("private_key"), str):
+                    sa_info["private_key"] = sa_info["private_key"].replace("\\n", "\n")
+                logger.info("[Auth] Initializing Firebase Admin SDK via FIREBASE_SERVICE_ACCOUNT_JSON.")
+                cred = fb_credentials.Certificate(sa_info)
+                firebase_admin.initialize_app(cred)
+                initialized_from_creds = True
+            except Exception as sa_exc:
+                logger.warning("[Auth] FIREBASE_SERVICE_ACCOUNT_JSON init failed (%s); falling back to project %s.", sa_exc, default_project_id)
         elif service_account_path and os.path.exists(service_account_path):
-            logger.info("[Auth] Initializing Firebase Admin SDK via FIREBASE_SERVICE_ACCOUNT_PATH: %s", service_account_path)
-            cred = fb_credentials.Certificate(service_account_path)
-            firebase_admin.initialize_app(cred)
-        else:
-            # Generate dummy certificate in developer/local environment to bypass ADC requirement
-            # and allow verify_id_token to succeed for the client tokens.
-            project_id = os.getenv("GOOGLE_CLOUD_PROJECT") or os.getenv("FIREBASE_PROJECT_ID") or "kisanmitra-b9790"
+            try:
+                logger.info("[Auth] Initializing Firebase Admin SDK via FIREBASE_SERVICE_ACCOUNT_PATH: %s", service_account_path)
+                cred = fb_credentials.Certificate(service_account_path)
+                firebase_admin.initialize_app(cred)
+                initialized_from_creds = True
+            except Exception as path_exc:
+                logger.warning("[Auth] FIREBASE_SERVICE_ACCOUNT_PATH init failed (%s); falling back to project %s.", path_exc, default_project_id)
+
+        if not initialized_from_creds:
+            project_id = default_project_id
             try:
                 from cryptography.hazmat.primitives.asymmetric import rsa
                 from cryptography.hazmat.primitives import serialization
-                
+
                 private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
                 private_key_pem = private_key.private_bytes(
                     encoding=serialization.Encoding.PEM,
                     format=serialization.PrivateFormat.PKCS8,
                     encryption_algorithm=serialization.NoEncryption()
                 ).decode("utf-8")
-                
+
                 dummy_info = {
                     "type": "service_account",
                     "project_id": project_id,
@@ -505,7 +529,7 @@ def _init_firebase():
                     "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
                     "client_x509_cert_url": f"https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-dummy@{project_id}.iam.gserviceaccount.com"
                 }
-                
+
                 cred = fb_credentials.Certificate(dummy_info)
                 firebase_admin.initialize_app(cred)
                 logger.info("[Auth] Firebase Admin SDK initialised successfully using dummy credentials for project: %s", project_id)
@@ -517,9 +541,42 @@ def _init_firebase():
     except Exception as exc:
         logger.error("[Auth] Firebase Admin SDK init failed: %s", exc)
 
+
 _init_firebase()
 
 _http_bearer = HTTPBearer(auto_error=False)
+
+
+def _decode_firebase_token(token: str) -> Dict[str, Any]:
+    """Verify Firebase JWT via Admin SDK, falling back to Google's public Firebase x509 certs for kisanmitra-b9790."""
+    primary_exc: Optional[Exception] = None
+    if _firebase_initialized:
+        try:
+            decoded = fb_auth.verify_id_token(token, clock_skew_seconds=30)
+            decoded.setdefault("uid", decoded.get("user_id") or decoded.get("sub"))
+            return decoded
+        except Exception as exc:
+            primary_exc = exc
+
+    try:
+        claims = google_id_token.verify_firebase_token(
+            token,
+            _get_google_auth_request(),
+            audience=_FIREBASE_PROJECT_ID,
+            clock_skew_in_seconds=30,
+        )
+        uid = claims.get("uid") or claims.get("user_id") or claims.get("sub")
+        if not uid:
+            raise ValueError("Verified Firebase token missing subject UID.")
+        claims["uid"] = uid
+        if primary_exc is not None:
+            logger.info("[Auth Trace] Primary verify_id_token failed (%s); verified via Google Firebase certs for %s.", primary_exc, _FIREBASE_PROJECT_ID)
+        return claims
+    except Exception as cert_exc:
+        if primary_exc is not None:
+            raise ValueError(f"Primary error: {primary_exc}; Cert fallback error: {cert_exc}") from cert_exc
+        raise cert_exc
+
 
 async def verify_token(
     request: Request,
@@ -541,9 +598,9 @@ async def verify_token(
             masked_headers[k] = masked_val
         else:
             masked_headers[k] = v
-            
+
     logger.info("[Auth Trace] Backend received headers: %s", masked_headers)
-    
+
     # 2. Check presence of credentials
     if not credentials or not credentials.credentials:
         logger.warning("[Auth Trace] Authentication failed: Authorization header missing or invalid format. Exact source of 401: HTTPBearer dependency returned None.")
@@ -552,10 +609,10 @@ async def verify_token(
             detail="Authorization header missing or invalid format.",
             headers={"WWW-Authenticate": "Bearer"},
         )
-        
+
     token = credentials.credentials
     try:
-        decoded = fb_auth.verify_id_token(token, clock_skew_seconds=30)
+        decoded = _decode_firebase_token(token)
         logger.info("[Auth Trace] Backend authentication result: SUCCESS. Authenticated User UID: %s", decoded.get("uid"))
         request.state.auth_time = time.perf_counter() - auth_start
         return decoded
@@ -1452,13 +1509,21 @@ def _get_ogd_session():
 
 
 def _fetch_ogd_resource(base_url: str, api_key: str, req_limit: str, params_dict: dict) -> list:
+    """Fetch strictly live AGMARKNET rows from data.gov.in with retry on transient timeout/5xx."""
     qp = {"api-key": api_key, "format": "json", "limit": req_limit}
     qp.update(params_dict)
     sess = _get_ogd_session()
-    resp = sess.get(base_url, params=qp, timeout=(8.0, 16.0))
-    if resp.status_code == 200:
-        payload = resp.json()
-        return payload.get("records") or []
+    for attempt in range(2):
+        try:
+            resp = sess.get(base_url, params=qp, timeout=(10.0, 26.0))
+            if resp.status_code == 200:
+                payload = resp.json()
+                return payload.get("records") or []
+            logger.warning("[Mandi Proxy] OGD HTTP %s from %s (attempt %d)", resp.status_code, base_url, attempt + 1)
+            if resp.status_code in (401, 403, 404):
+                return []
+        except Exception as req_err:
+            logger.warning("[Mandi Proxy] OGD request error on attempt %d: %s", attempt + 1, req_err)
     return []
 
 _INDIAN_MANDI_COORDS = {
@@ -1729,31 +1794,39 @@ async def get_market_prices(
         query_jobs.append({"filters[commodity]": nc})
     query_jobs.append({})
 
-    live_records = []
-    # Prime connection pool once if first call, then fan out concurrently without dropping partial results
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [
-            pool.submit(_fetch_ogd_resource, primary_url, effective_api_key, req_limit, qp)
-            for qp in query_jobs[:6]
-        ]
-        try:
-            for fut in concurrent.futures.as_completed(futures, timeout=22.0):
-                try:
-                    live_records.extend(fut.result() or [])
-                except Exception as sub_err:
-                    logger.debug("[Mandi Proxy] Sub-query failed: %s", sub_err)
-        except Exception as wait_err:
-            logger.warning("[Mandi Proxy] Partial timeout while waiting for live OGD queries: %s", wait_err)
-
-    # Secondary live OGD resource fallback (still 100% live AGMARKNET API) if primary yielded nothing
-    if not live_records:
-        for qp in query_jobs[:3]:
+    def _query_live_key(api_key: str, limit_str: str) -> list:
+        collected = []
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            futures = [
+                pool.submit(_fetch_ogd_resource, primary_url, api_key, limit_str, qp)
+                for qp in query_jobs[:6]
+            ]
             try:
-                live_records.extend(_fetch_ogd_resource(secondary_url, effective_api_key, req_limit, qp) or [])
-                if live_records:
-                    break
-            except Exception as sec_err:
-                logger.warning("[Mandi Proxy] Secondary live OGD resource failed: %s", sec_err)
+                for fut in concurrent.futures.as_completed(futures, timeout=30.0):
+                    try:
+                        collected.extend(fut.result() or [])
+                    except Exception as sub_err:
+                        logger.debug("[Mandi Proxy] Sub-query failed: %s", sub_err)
+            except Exception as wait_err:
+                logger.warning("[Mandi Proxy] Partial timeout while waiting for live OGD queries: %s", wait_err)
+
+        # Secondary live OGD resource fallback (still 100% live AGMARKNET API) if primary yielded nothing
+        if not collected:
+            for qp in query_jobs[:3]:
+                try:
+                    collected.extend(_fetch_ogd_resource(secondary_url, api_key, limit_str, qp) or [])
+                    if collected:
+                        break
+                except Exception as sec_err:
+                    logger.warning("[Mandi Proxy] Secondary live OGD resource failed: %s", sec_err)
+        return collected
+
+    live_records = _query_live_key(effective_api_key, req_limit)
+
+    # If configured MANDI_API_KEY was rejected/empty, fall back to live OGD public sample key (still 100% live API)
+    if not live_records and has_custom_key and effective_api_key != _OGD_SAMPLE_API_KEY:
+        logger.warning("[Mandi Proxy] Primary MANDI_API_KEY yielded 0 records; trying live OGD sample key.")
+        live_records = _query_live_key(_OGD_SAMPLE_API_KEY, "10")
 
     enriched_live = _enrich_and_sort(live_records)
     if not enriched_live:
