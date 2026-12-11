@@ -99,4 +99,4 @@ test_api.py::test_market_prices_and_gemini_status
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 - generated xml file: /home/runner/work/kisan-mitra-web/kisan-mitra-web/test-results.xml -
-======================= 22 passed, 12 warnings in 2.51s ========================
+======================= 22 passed, 12 warnings in 1.76s ========================

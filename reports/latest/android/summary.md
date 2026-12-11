@@ -1,8 +1,8 @@
 # Android Appium E2E Execution Summary
 
-**Build Number**: #45
-**Execution Date**: 2026-12-11 14:39:04
-**Git Commit**: 99cbfdd0
+**Build Number**: #46
+**Execution Date**: 2026-12-11 15:05:17
+**Git Commit**: ae4c0a91
 **Branch**: main
 
 **APK Version**: 1.0.0-debug
@@ -20,7 +20,7 @@
 
 - **Pass Percentage**: 100.00%
 - **Fail Percentage**: 0.00%
-- **Execution Duration**: 208.15s
+- **Execution Duration**: 207.11s
 
 ### Live Hosted Reports
 - **HTML Dashboard**: https://durga1610.github.io/kisan-mitra-web/reports/latest/execution-report.html
