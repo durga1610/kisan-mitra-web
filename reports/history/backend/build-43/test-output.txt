@@ -1,0 +1,100 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+cachedir: .pytest_cache
+rootdir: /home/runner/work/kisan-mitra-web/kisan-mitra-web/backend
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+test_api.py::test_read_root_and_healthz PASSED                           [  5%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/chat] PASSED [ 10%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/generate] PASSED [ 15%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/disease/detect] PASSED [ 20%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/disease/feedback] PASSED [ 25%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/disease/feedback/stats] PASSED [ 30%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/stats] PASSED [ 35%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/readiness] PASSED [ 40%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/training-readiness] PASSED [ 45%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/optimization/stats] PASSED [ 50%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/daily-guidance] PASSED [ 55%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/daily-guidance] PASSED [ 60%]
+test_api.py::test_recommendations_and_predict PASSED                     [ 65%]
+test_api.py::test_suitability_and_validation PASSED                      [ 70%]
+test_api.py::test_reasoning PASSED                                       [ 75%]
+test_api.py::test_fertilizer_and_pest PASSED                             [ 80%]
+test_api.py::test_market_prices_and_gemini_status PASSED                 [ 85%]
+test_api.py::test_validation_rejects_empty_required_fields[/api/v1/advisory/suitability-payload0] PASSED [ 90%]
+test_api.py::test_validation_rejects_empty_required_fields[/api/v1/pest-payload1] PASSED [ 95%]
+test_api.py::test_validation_rejects_empty_required_fields[/api/v1/fertilizer/recommend-payload2] PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+main.py:359
+  /home/runner/work/kisan-mitra-web/kisan-mitra-web/backend/main.py:359: DeprecationWarning: 
+          on_event is deprecated, use lifespan dependencies instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+          
+    @app.on_event("startup")
+
+../../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/applications.py:5037
+../../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/applications.py:5037
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/applications.py:5037: DeprecationWarning: 
+          on_event is deprecated, use lifespan dependencies instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+main.py:450
+  /home/runner/work/kisan-mitra-web/kisan-mitra-web/backend/main.py:450: DeprecationWarning: 
+          on_event is deprecated, use lifespan dependencies instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Dependencies](https://fastapi.tiangolo.com/advanced/lifespan/).
+          
+    @app.on_event("startup")
+
+test_api.py::test_recommendations_and_predict
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator DecisionTreeClassifier from version 1.7.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+test_api.py::test_recommendations_and_predict
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator RandomForestClassifier from version 1.7.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+test_api.py::test_recommendations_and_predict
+test_api.py::test_suitability_and_validation
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.7.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+test_api.py::test_suitability_and_validation
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator StandardScaler from version 1.7.2 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+test_api.py::test_market_prices_and_gemini_status
+  /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.18) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+test_api.py::test_market_prices_and_gemini_status
+  /home/runner/work/kisan-mitra-web/kisan-mitra-web/backend/services/gemini_fallback.py:23: FutureWarning: 
+  
+  All support for the `google.generativeai` package has ended. It will no longer be receiving 
+  updates or bug fixes. Please switch to the `google.genai` package as soon as possible.
+  See README for more details:
+  
+  https://github.com/google-gemini/deprecated-generative-ai-python/blob/main/README.md
+  
+    import google.generativeai as genai
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/runner/work/kisan-mitra-web/kisan-mitra-web/test-results.xml -
+======================= 20 passed, 12 warnings in 2.30s ========================

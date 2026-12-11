@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kisan Mitra Backend Service Test Execution Details</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #0F172A;
+    --card-bg: #1E293B;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --success: #10B981;
+    --error: #EF4444;
+    --warning: #F59E0B;
+    --border-color: #334155;
+  }
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    margin: 0;
+    padding: 24px;
+  }
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  h1 {
+    margin: 0 0 4px 0;
+    font-size: 24px;
+    color: var(--success);
+  }
+  .meta {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .stat-val {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .stat-val.passed { color: var(--success); }
+  .stat-val.failed { color: var(--error); }
+  .stat-val.skipped { color: var(--warning); }
+  .filter-section {
+    margin-bottom: 16px;
+    display: flex;
+    gap: 12px;
+  }
+  .filter-btn {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: inherit;
+  }
+  .filter-btn.active {
+    background-color: var(--success);
+    color: var(--bg-color);
+    font-weight: 600;
+    border-color: var(--success);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+  th, td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+  }
+  th {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  tr:hover td {
+    background-color: rgba(255, 255, 255, 0.01);
+  }
+  .badge {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge.passed { background-color: rgba(52, 211, 153, 0.1); color: var(--success); }
+  .badge.failed { background-color: rgba(248, 113, 113, 0.1); color: var(--error); }
+  .badge.skipped { background-color: rgba(251, 191, 36, 0.1); color: var(--warning); }
+  .tc-id {
+    font-family: monospace;
+    background: #0f172a;
+    padding: .2rem .4rem;
+    border-radius: .25rem;
+    color: #38bdf8;
+    font-size: .8rem;
+  }
+  .error-log {
+    font-family: monospace;
+    background-color: #0F172A;
+    padding: 10px;
+    border-radius: 6px;
+    color: #FECACA;
+    font-size: 11px;
+    max-width: 500px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>⚙️ Kisan Mitra Backend Service Test Execution Report</h1>
+      <div class="meta">Run Date: <strong>2026-12-11 13:15:39 UTC</strong> | Build: <strong>#43</strong> | Branch: <code>main</code></div>
+    </div>
+  </header>
+  
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total</div><div class="stat-val">20</div></div>
+    <div class="stat-card"><div class="stat-label">Passed</div><div class="stat-val passed">20</div></div>
+    <div class="stat-card"><div class="stat-label">Failed</div><div class="stat-val failed">0</div></div>
+    <div class="stat-card"><div class="stat-label">Skipped</div><div class="stat-val skipped">0</div></div>
+    <div class="stat-card"><div class="stat-label">Pass Rate</div><div class="stat-val">100.00%</div></div>
+  </div>
+  
+  <div class="filter-section">
+    <button class="filter-btn active" onclick="filterTable('all', this)">All</button>
+    <button class="filter-btn" onclick="filterTable('passed', this)">Passed</button>
+    <button class="filter-btn" onclick="filterTable('failed', this)">Failed</button>
+    <button class="filter-btn" onclick="filterTable('skipped', this)">Skipped</button>
+  </div>
+  
+  <table id="test-table">
+    <thead>
+      <tr>
+        <th>Test ID</th>
+        <th>Classname</th>
+        <th>Test Name</th>
+        <th>Status</th>
+        <th>Duration</th>
+        <th>Error / Trace Log</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_001</span></td>
+          <td>test_api</td>
+          <td><strong>test_read_root_and_healthz</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0210s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_002</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[POST-/api/v1/advisory/chat]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_003</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[POST-/api/v1/advisory/generate]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_004</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[POST-/api/v1/disease/detect]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_005</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[POST-/api/v1/disease/feedback]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_006</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[GET-/api/v1/disease/feedback/stats]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_007</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[GET-/api/v1/dataset/stats]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_008</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[GET-/api/v1/dataset/readiness]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">GET_/api/v1/dataset/training_readiness</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[GET-/api/v1/dataset/training-readiness]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_010</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[GET-/api/v1/optimization/stats]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0030s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">POST_/api/v1/advisory/daily_guidance</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[POST-/api/v1/advisory/daily-guidance]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">POST_/api/v1/daily_guidance</span></td>
+          <td>test_api</td>
+          <td><strong>test_removed_endpoints_return_404[POST-/api/v1/daily-guidance]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0040s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_013</span></td>
+          <td>test_api</td>
+          <td><strong>test_recommendations_and_predict</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>1.7560s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_014</span></td>
+          <td>test_api</td>
+          <td><strong>test_suitability_and_validation</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0270s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_015</span></td>
+          <td>test_api</td>
+          <td><strong>test_reasoning</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0050s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_016</span></td>
+          <td>test_api</td>
+          <td><strong>test_fertilizer_and_pest</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0200s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_017</span></td>
+          <td>test_api</td>
+          <td><strong>test_market_prices_and_gemini_status</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.3640s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_018</span></td>
+          <td>test_api</td>
+          <td><strong>test_validation_rejects_empty_required_fields[/api/v1/advisory/suitability-payload0]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0050s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_019</span></td>
+          <td>test_api</td>
+          <td><strong>test_validation_rejects_empty_required_fields[/api/v1/pest-payload1]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0050s</td>
+          <td></td>
+        </tr>
+        
+        <tr class="test-row passed">
+          <td><span class="tc-id">TC_BE_020</span></td>
+          <td>test_api</td>
+          <td><strong>test_validation_rejects_empty_required_fields[/api/v1/fertilizer/recommend-payload2]</strong></td>
+          <td><span class="badge passed">PASSED</span></td>
+          <td>0.0050s</td>
+          <td></td>
+        </tr>
+        
+    </tbody>
+  </table>
+</div>
+
+<script>
+  function filterTable(status, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    document.querySelectorAll('.test-row').forEach(row => {
+      if (status === 'all') {
+        row.style.display = '';
+      } else if (row.classList.contains(status)) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>
