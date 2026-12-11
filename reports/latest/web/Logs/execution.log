@@ -1,5 +1,5 @@
 ======================================================================
-KISAN MITRA WEB E2E TEST RUNNER - 2026-12-11 13:12:47
+KISAN MITRA WEB E2E TEST RUNNER - 2026-12-11 14:15:06
 Target Base URL: https://durga1610.github.io/kisan-mitra-web/
 ======================================================================
 Running pytest with args: ['-s', '-v', '/home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/test_suites']
@@ -19,13 +19,13 @@ test_suites/test_live_features.py::test_market_prices_page_load Navigating to: h
 [LiveTest] Captured screenshot: /home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/Test Results/Screenshots/market_prices_load.png
 Current URL: https://durga1610.github.io/kisan-mitra-web/?demo=true#/market
 PASSED
-test_suites/test_live_features.py::test_ai_advisor_page_load Navigating to: https://durga1610.github.io/kisan-mitra-web/?demo=true#/ai-advisory
-[LiveTest] Captured screenshot: /home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/Test Results/Screenshots/ai_advisor_load.png
-Current URL: https://durga1610.github.io/kisan-mitra-web/?demo=true#/ai-advisory
+test_suites/test_live_features.py::test_crop_recommendation_page_load Navigating to: https://durga1610.github.io/kisan-mitra-web/?demo=true#/crop-recommendation
+[LiveTest] Captured screenshot: /home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/Test Results/Screenshots/crop_recommendation_load.png
+Current URL: https://durga1610.github.io/kisan-mitra-web/?demo=true#/crop-recommendation
 PASSED
-test_suites/test_live_features.py::test_disease_scanner_page_load Navigating to: https://durga1610.github.io/kisan-mitra-web/?demo=true#/disease-detection
-[LiveTest] Captured screenshot: /home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/Test Results/Screenshots/disease_scanner_load.png
-Current URL: https://durga1610.github.io/kisan-mitra-web/?demo=true#/disease-detection
+test_suites/test_live_features.py::test_fertilizer_page_load Navigating to: https://durga1610.github.io/kisan-mitra-web/?demo=true#/fertilizer
+[LiveTest] Captured screenshot: /home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/Test Results/Screenshots/fertilizer_load.png
+Current URL: https://durga1610.github.io/kisan-mitra-web/?demo=true#/fertilizer
 PASSED
 test_suites/test_live_features.py::test_navigation_between_screens [LiveTest] Captured screenshot: /home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/Test Results/Screenshots/nav_step_home.png
 [LiveTest] Captured screenshot: /home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/e2e/Test Results/Screenshots/nav_step_crops.png
@@ -1447,7 +1447,7 @@ test_suites/test_regression_400.py::test_regression_case[TC_REGR_050]
 [Running Test] TC_REGR_050 - Direct pages access navigation authentication guards - Scenario Variant 24 (Regression)
 PASSED
 
-======================== 476 passed in 70.90s (0:01:10) ========================
+============================= 476 passed in 47.11s =============================
 
 ======================================================================
 WEB TEST SUITE COMPLETED. GENERATING REPORTS...

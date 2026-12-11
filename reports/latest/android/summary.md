@@ -1,8 +1,8 @@
 # Android Appium E2E Execution Summary
 
-**Build Number**: #41
-**Execution Date**: 2026-07-23 12:28:53
-**Git Commit**: 7e7d5cef
+**Build Number**: #44
+**Execution Date**: 2026-12-11 14:23:32
+**Git Commit**: 642585de
 **Branch**: main
 
 **APK Version**: 1.0.0-debug
@@ -20,7 +20,7 @@
 
 - **Pass Percentage**: 100.00%
 - **Fail Percentage**: 0.00%
-- **Execution Duration**: 250.50s
+- **Execution Duration**: 221.68s
 
 ### Live Hosted Reports
 - **HTML Dashboard**: https://durga1610.github.io/kisan-mitra-web/reports/latest/execution-report.html
@@ -33,7 +33,7 @@
 ✓ TC_GEN_002 - test_auth_invalid_credentials
 ✓ TC_GEN_003 - test_home_page_load
 ✓ TC_GEN_004 - test_market_prices_page_load
-✓ TC_GEN_005 - test_ai_advisor_page_load
+✓ TC_GEN_005 - test_fertilizer_page_load
 ✓ TC_GEN_006 - test_navigation_between_screens
 ✓ TC_GEN_007 - test_responsive_ui_smoke
 ✓ TC_AUTH_001 - Valid Email/Password Login

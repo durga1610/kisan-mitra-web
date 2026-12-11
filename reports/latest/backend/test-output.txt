@@ -3,28 +3,29 @@ platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolc
 cachedir: .pytest_cache
 rootdir: /home/runner/work/kisan-mitra-web/kisan-mitra-web/backend
 plugins: anyio-4.16.0
-collecting ... collected 20 items
+collecting ... collected 21 items
 
-test_api.py::test_read_root_and_healthz PASSED                           [  5%]
-test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/chat] PASSED [ 10%]
-test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/generate] PASSED [ 15%]
-test_api.py::test_removed_endpoints_return_404[POST-/api/v1/disease/detect] PASSED [ 20%]
-test_api.py::test_removed_endpoints_return_404[POST-/api/v1/disease/feedback] PASSED [ 25%]
-test_api.py::test_removed_endpoints_return_404[GET-/api/v1/disease/feedback/stats] PASSED [ 30%]
-test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/stats] PASSED [ 35%]
-test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/readiness] PASSED [ 40%]
-test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/training-readiness] PASSED [ 45%]
-test_api.py::test_removed_endpoints_return_404[GET-/api/v1/optimization/stats] PASSED [ 50%]
-test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/daily-guidance] PASSED [ 55%]
-test_api.py::test_removed_endpoints_return_404[POST-/api/v1/daily-guidance] PASSED [ 60%]
-test_api.py::test_recommendations_and_predict PASSED                     [ 65%]
-test_api.py::test_suitability_and_validation PASSED                      [ 70%]
-test_api.py::test_reasoning PASSED                                       [ 75%]
-test_api.py::test_fertilizer_and_pest PASSED                             [ 80%]
-test_api.py::test_market_prices_and_gemini_status PASSED                 [ 85%]
-test_api.py::test_validation_rejects_empty_required_fields[/api/v1/advisory/suitability-payload0] PASSED [ 90%]
-test_api.py::test_validation_rejects_empty_required_fields[/api/v1/pest-payload1] PASSED [ 95%]
-test_api.py::test_validation_rejects_empty_required_fields[/api/v1/fertilizer/recommend-payload2] PASSED [100%]
+test_api.py::test_read_root_and_healthz PASSED                           [  4%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/chat] PASSED [  9%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/generate] PASSED [ 14%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/disease/detect] PASSED [ 19%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/disease/feedback] PASSED [ 23%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/disease/feedback/stats] PASSED [ 28%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/stats] PASSED [ 33%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/readiness] PASSED [ 38%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/dataset/training-readiness] PASSED [ 42%]
+test_api.py::test_removed_endpoints_return_404[GET-/api/v1/optimization/stats] PASSED [ 47%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/advisory/daily-guidance] PASSED [ 52%]
+test_api.py::test_removed_endpoints_return_404[POST-/api/v1/daily-guidance] PASSED [ 57%]
+test_api.py::test_recommendations_and_predict PASSED                     [ 61%]
+test_api.py::test_suitability_and_validation PASSED                      [ 66%]
+test_api.py::test_reasoning PASSED                                       [ 71%]
+test_api.py::test_fertilizer_and_pest PASSED                             [ 76%]
+test_api.py::test_market_prices_and_gemini_status PASSED                 [ 80%]
+test_api.py::test_validation_rejects_empty_required_fields[/api/v1/advisory/suitability-payload0] PASSED [ 85%]
+test_api.py::test_validation_rejects_empty_required_fields[/api/v1/pest-payload1] PASSED [ 90%]
+test_api.py::test_validation_rejects_empty_required_fields[/api/v1/fertilizer/recommend-payload2] PASSED [ 95%]
+test_api.py::test_firebase_token_cert_fallback PASSED                    [100%]
 
 =============================== warnings summary ===============================
 ../../../../../../opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/fastapi/testclient.py:1
@@ -97,4 +98,4 @@ test_api.py::test_market_prices_and_gemini_status
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 - generated xml file: /home/runner/work/kisan-mitra-web/kisan-mitra-web/test-results.xml -
-======================= 20 passed, 12 warnings in 2.30s ========================
+======================= 21 passed, 12 warnings in 2.41s ========================
