@@ -109,68 +109,209 @@ class MarketRepository {
           if (attempt == 1) rethrow;
         }
       }
-      if (response == null) return null;
-      debugPrint('[PERF] [MarketRepository] After live http.get(/api/v1/market/prices) | t=${msw.elapsedMilliseconds} ms | Status: ${response.statusCode}');
-
-      if (response.statusCode == 200) {
+      if (response != null && response.statusCode == 200) {
         final data = jsonDecode(response.body);
-        if (data['isFallback'] == true || data['source'] == 'LOCAL_CACHE') {
-          return null;
+        if (data['isFallback'] != true && data['source'] != 'LOCAL_CACHE') {
+          isFallbackActive = false;
+          final lastUpdatedStr = data['lastUpdated'];
+          lastUpdated = lastUpdatedStr != null
+              ? (DateTime.tryParse(lastUpdatedStr.toString()) ?? DateTime.now())
+              : DateTime.now();
+
+          final List<dynamic> records = data['records'] ?? [];
+          if (records.isNotEmpty) {
+            return parseLiveMarketRecords(
+              records,
+              preferredState: preferredState,
+              preferredDistrict: preferredDistrict,
+              preferredCrops: preferredCrops,
+            );
+          }
         }
-        isFallbackActive = false;
-
-        final lastUpdatedStr = data['lastUpdated'];
-        if (lastUpdatedStr != null) {
-          lastUpdated = DateTime.tryParse(lastUpdatedStr);
-        } else {
-          lastUpdated = DateTime.now();
-        }
-
-        final List<dynamic> records = data['records'] ?? [];
-        if (records.isEmpty) {
-          return null;
-        }
-        final List<MarketPrice> fetchedPrices = records.map<MarketPrice>((record) {
-          double modalPrice = double.tryParse(record['modal_price'].toString()) ?? 0.0;
-          double minPrice = double.tryParse(record['min_price'].toString()) ?? 0.0;
-          double maxPrice = double.tryParse(record['max_price'].toString()) ?? 0.0;
-
-          final rawHistory = record['historical_prices'];
-          final List<double> parsedHistory = rawHistory is List
-              ? rawHistory.map((e) => double.tryParse(e.toString()) ?? modalPrice).toList()
-              : const [];
-
-          return MarketPrice(
-            id: record['id']?.toString() ?? UniqueKey().toString(),
-            marketName: record['market']?.toString() ?? 'Unknown Market',
-            location: "${record['district'] ?? ''}, ${record['state'] ?? ''}",
-            cropName: record['commodity']?.toString() ?? 'Unknown',
-            modalPrice: modalPrice,
-            minPrice: minPrice,
-            maxPrice: maxPrice,
-            trendPercentage: (modalPrice - minPrice) / (minPrice == 0 ? 1 : minPrice) * 10,
-            distance: double.tryParse((record['distance'] ?? record['distance_km'] ?? 0).toString()) ?? 0.0,
-            updatedTime: _parseArrivalDate(record['arrival_date']?.toString()) ?? DateTime.now(),
-            category: _inferCategory(record['commodity']?.toString() ?? ''),
-            cropIcon: _inferIcon(record['commodity']?.toString() ?? ''),
-            aiAdvice: record['ai_advice']?.toString() ?? 'Live AGMARKNET mandi pricing near your farm location.',
-            bestTimeToSell: 'Consult Local APMC',
-            weatherImpact: 'Neutral',
-            historicalPrices: parsedHistory,
-            isAiEstimate: false,
-          );
-        }).toList();
-
-        return _processBestPrices(fetchedPrices);
-      } else {
-        return null;
       }
+
+      // If Render proxy is unreachable or blocked from US datacenter IPs, query live OGD AGMARKNET API directly
+      return await _fetchDirectLiveOgdPrices(
+        preferredCrops: preferredCrops,
+        preferredState: preferredState,
+        preferredDistrict: preferredDistrict,
+      );
     } catch (e) {
       if (kDebugMode) {
         print('[MarketRepository] Exception during live fetch: $e');
       }
+      return await _fetchDirectLiveOgdPrices(
+        preferredCrops: preferredCrops,
+        preferredState: preferredState,
+        preferredDistrict: preferredDistrict,
+      );
+    }
+  }
+
+  Future<String?> _resolveLiveOgdApiKey() async {
+    if (ApiConfig.mandiApiKey.isNotEmpty &&
+        ApiConfig.mandiApiKey != 'YOUR_MANDI_API_KEY') {
+      return ApiConfig.mandiApiKey;
+    }
+    try {
+      final configUri = Uri.parse('${ApiConfig.customAiBackendUrl}/api/v1/market/live-config');
+      for (int attempt = 0; attempt < 2; attempt++) {
+        final resp = await _sendLiveMarketRequest(
+          configUri,
+          forceRefreshToken: attempt > 0,
+          timeout: const Duration(seconds: 20),
+        );
+        if (resp.statusCode == 200) {
+          final body = jsonDecode(resp.body);
+          final key = body['apiKey']?.toString().trim();
+          if (key != null && key.isNotEmpty) return key;
+        }
+        if (resp.statusCode != 401 || FirebaseAuth.instance.currentUser == null) break;
+      }
+    } catch (e) {
+      debugPrint('[MarketRepository] Failed to fetch live OGD config: $e');
+    }
+    return null;
+  }
+
+  Future<List<MarketPrice>?> _fetchDirectLiveOgdPrices({
+    List<String>? preferredCrops,
+    String? preferredState,
+    String? preferredDistrict,
+  }) async {
+    try {
+      final apiKey = await _resolveLiveOgdApiKey();
+      if (apiKey == null || apiKey.isEmpty) return null;
+
+      final headers = <String, String>{
+        'Accept': 'application/json',
+        if (!kIsWeb)
+          'User-Agent':
+              'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36',
+      };
+
+      const secondaryUrl =
+          'https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24';
+      final List<Map<String, String>> queries = [];
+      final stateTrim = preferredState?.trim() ?? '';
+      if (stateTrim.isNotEmpty) {
+        queries.add({'filters[state.keyword]': stateTrim});
+      }
+      queries.add({});
+
+      final List<dynamic> combined = [];
+      for (final baseUrl in [ApiConfig.mandiApiBaseUrl, secondaryUrl]) {
+        for (final q in queries) {
+          try {
+            final uri = Uri.parse(baseUrl).replace(queryParameters: {
+              'api-key': apiKey,
+              'format': 'json',
+              'limit': '25',
+              ...q,
+            });
+            final resp = await http.get(uri, headers: headers).timeout(const Duration(seconds: 22));
+            if (resp.statusCode == 200) {
+              final data = jsonDecode(resp.body);
+              final recs = data['records'];
+              if (recs is List && recs.isNotEmpty) {
+                combined.addAll(recs);
+              }
+            }
+          } catch (e) {
+            debugPrint('[MarketRepository] Direct OGD query failed ($baseUrl): $e');
+          }
+        }
+        if (combined.isNotEmpty) break;
+      }
+
+      if (combined.isEmpty) return null;
+      isFallbackActive = false;
+      lastUpdated = DateTime.now();
+      return parseLiveMarketRecords(
+        combined,
+        preferredState: preferredState,
+        preferredDistrict: preferredDistrict,
+        preferredCrops: preferredCrops,
+      );
+    } catch (e) {
+      debugPrint('[MarketRepository] Direct live OGD fallback failed: $e');
       return null;
     }
+  }
+
+  /// Parse, deduplicate, prioritize by farm location/crops, and mark best prices.
+  @visibleForTesting
+  List<MarketPrice> parseLiveMarketRecords(
+    List<dynamic> records, {
+    String? preferredState,
+    String? preferredDistrict,
+    List<String>? preferredCrops,
+  }) {
+    final Set<String> seen = {};
+    final List<MarketPrice> fetchedPrices = [];
+    for (final record in records) {
+      if (record is! Map) continue;
+      final commodity = record['commodity']?.toString() ?? 'Unknown';
+      final market = record['market']?.toString() ?? 'Unknown Market';
+      final district = record['district']?.toString() ?? '';
+      final state = record['state']?.toString() ?? '';
+      final dedupKey = '${commodity.toLowerCase()}|${market.toLowerCase()}|${district.toLowerCase()}';
+      if (!seen.add(dedupKey)) continue;
+
+      final double modalPrice = double.tryParse(record['modal_price'].toString()) ?? 0.0;
+      final double minPrice = double.tryParse(record['min_price'].toString()) ?? 0.0;
+      final double maxPrice = double.tryParse(record['max_price'].toString()) ?? 0.0;
+      if (modalPrice <= 0 && minPrice <= 0 && maxPrice <= 0) continue;
+
+      final rawHistory = record['historical_prices'];
+      final List<double> parsedHistory = rawHistory is List
+          ? rawHistory.map((e) => double.tryParse(e.toString()) ?? modalPrice).toList()
+          : const [];
+
+      fetchedPrices.add(MarketPrice(
+        id: record['id']?.toString() ?? UniqueKey().toString(),
+        marketName: market,
+        location: '$district, $state',
+        cropName: commodity,
+        modalPrice: modalPrice > 0 ? modalPrice : (maxPrice > 0 ? maxPrice : minPrice),
+        minPrice: minPrice,
+        maxPrice: maxPrice,
+        trendPercentage: (modalPrice - minPrice) / (minPrice == 0 ? 1 : minPrice) * 10,
+        distance: double.tryParse((record['distance'] ?? record['distance_km'] ?? 0).toString()) ?? 0.0,
+        updatedTime: _parseArrivalDate(record['arrival_date']?.toString()) ?? DateTime.now(),
+        category: _inferCategory(commodity),
+        cropIcon: _inferIcon(commodity),
+        aiAdvice: record['ai_advice']?.toString() ?? 'Live AGMARKNET mandi pricing near your farm location.',
+        bestTimeToSell: 'Consult Local APMC',
+        weatherImpact: 'Neutral',
+        historicalPrices: parsedHistory,
+        isAiEstimate: false,
+      ));
+    }
+
+    final districtLow = (preferredDistrict ?? '').trim().toLowerCase();
+    final stateLow = (preferredState ?? '').trim().toLowerCase();
+    final cropNorms = (preferredCrops ?? const <String>[])
+        .map((c) => normalizeCrop(c).toLowerCase())
+        .toSet();
+
+    fetchedPrices.sort((a, b) {
+      int score(MarketPrice p) {
+        final loc = p.location.toLowerCase();
+        final crop = normalizeCrop(p.cropName).toLowerCase();
+        int s = 0;
+        if (districtLow.isNotEmpty && loc.contains(districtLow)) s -= 100;
+        if (stateLow.isNotEmpty && loc.contains(stateLow)) s -= 50;
+        if (cropNorms.contains(crop)) s -= 25;
+        return s;
+      }
+
+      final cmp = score(a).compareTo(score(b));
+      if (cmp != 0) return cmp;
+      return a.distance.compareTo(b.distance);
+    });
+
+    return _processBestPrices(fetchedPrices);
   }
 
   DateTime? _parseArrivalDate(String? raw) {

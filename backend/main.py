@@ -1501,8 +1501,10 @@ def _get_ogd_session():
                 adapter = HTTPAdapter(pool_connections=10, pool_maxsize=10)
                 sess.mount("https://", adapter)
                 sess.headers.update({
-                    "User-Agent": "Mozilla/5.0 (KisanMitra/1.0)",
-                    "Accept": "application/json",
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "en-US,en;q=0.9",
+                    "Referer": "https://data.gov.in/",
                 })
                 _OGD_SESSION = sess
     return _OGD_SESSION
@@ -1846,6 +1848,20 @@ async def get_market_prices(
         "source": "DATA_GOV_IN_LIVE",
         "lastUpdated": datetime.now().isoformat(),
         "records": enriched_live,
+    }
+
+
+@router.get("/api/v1/market/live-config")
+@limiter.limit("60/minute")
+async def get_market_live_config(request: Request, user: Dict = Depends(get_current_user)):
+    """Provide authenticated clients with live data.gov.in AGMARKNET endpoint configuration."""
+    raw_mandi_key = (os.getenv("MANDI_API_KEY") or "").strip()
+    has_custom_key = bool(raw_mandi_key and raw_mandi_key not in ("YOUR_MANDI_API_KEY", "PLACEHOLDER"))
+    effective_api_key = raw_mandi_key if has_custom_key else _OGD_SAMPLE_API_KEY
+    return {
+        "apiKey": effective_api_key,
+        "primaryUrl": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+        "secondaryUrl": "https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24",
     }
 
 

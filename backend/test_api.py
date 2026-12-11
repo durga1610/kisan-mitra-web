@@ -225,3 +225,11 @@ def test_firebase_token_cert_fallback():
          patch.object(main.google_id_token, "verify_firebase_token", side_effect=ValueError("expired")):
         with pytest.raises(ValueError):
             main._decode_firebase_token("bad.jwt.token")
+
+
+def test_market_live_config():
+    res = client.get("/api/v1/market/live-config")
+    assert res.status_code == 200
+    body = res.json()
+    assert body.get("apiKey")
+    assert "api.data.gov.in/resource/" in body.get("primaryUrl", "")
