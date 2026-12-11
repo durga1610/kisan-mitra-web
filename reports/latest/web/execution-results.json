@@ -5,8 +5,8 @@
     "name": "test_home_page_load",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 7.701475762000008,
-    "timestamp": "2026-12-11 14:15:09",
+    "execution_time": 13.748207267000012,
+    "timestamp": "2026-12-11 14:30:39",
     "error": ""
   },
   {
@@ -15,8 +15,8 @@
     "name": "test_market_prices_page_load",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 5.304524203000007,
-    "timestamp": "2026-12-11 14:15:15",
+    "execution_time": 4.768525952000019,
+    "timestamp": "2026-12-11 14:30:45",
     "error": ""
   },
   {
@@ -25,8 +25,8 @@
     "name": "test_crop_recommendation_page_load",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 5.146399340000002,
-    "timestamp": "2026-12-11 14:15:20",
+    "execution_time": 4.568880695999994,
+    "timestamp": "2026-12-11 14:30:50",
     "error": ""
   },
   {
@@ -35,8 +35,8 @@
     "name": "test_fertilizer_page_load",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 4.582670749999991,
-    "timestamp": "2026-12-11 14:15:25",
+    "execution_time": 4.668062729999988,
+    "timestamp": "2026-12-11 14:30:55",
     "error": ""
   },
   {
@@ -45,8 +45,8 @@
     "name": "test_navigation_between_screens",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 9.821782687999985,
-    "timestamp": "2026-12-11 14:15:30",
+    "execution_time": 9.866773862000002,
+    "timestamp": "2026-12-11 14:30:59",
     "error": ""
   },
   {
@@ -55,8 +55,8 @@
     "name": "test_responsive_ui_smoke",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 6.386122939000003,
-    "timestamp": "2026-12-11 14:15:40",
+    "execution_time": 5.71756412900001,
+    "timestamp": "2026-12-11 14:31:09",
     "error": ""
   },
   {
@@ -65,8 +65,8 @@
     "name": "Valid Email/Password Login",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 3.595996344999975,
-    "timestamp": "2026-12-11 14:15:46",
+    "execution_time": 3.4813277159999956,
+    "timestamp": "2026-12-11 14:31:15",
     "error": ""
   },
   {
@@ -75,8 +75,8 @@
     "name": "Invalid Email Format validation",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00042403099999432925,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0004395290000189789,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -85,8 +85,8 @@
     "name": "Blank Password field validation",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00028181600001175866,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003789740000144093,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -95,8 +95,8 @@
     "name": "Blank Email field validation",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00033589599999572783,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00038242200000127013,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -105,8 +105,8 @@
     "name": "Wrong Password rejection check",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003646999999915579,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0004092529999866201,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -115,8 +115,8 @@
     "name": "Account Lockout limit tests",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003751500000106489,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00038421400000743233,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -125,8 +125,8 @@
     "name": " Biometric Toggle functionality",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003958089999969161,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003615139999908479,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -135,8 +135,8 @@
     "name": "Session Persistence checks on reload",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003471670000010363,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003736960000111367,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -145,8 +145,8 @@
     "name": "Successful Logout transition",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033927199999084223,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00036305599999764127,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -155,8 +155,8 @@
     "name": "Password visibility show/hide eye checks",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003802690000043185,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00038781099999596336,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -165,8 +165,8 @@
     "name": "Valid Email/Password Login - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00037920699999460794,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00031855400001745693,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -175,8 +175,8 @@
     "name": "Invalid Email Format validation - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000336838999999145,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00033525400000655736,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -185,8 +185,8 @@
     "name": "Blank Password field validation - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003418479999908186,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003676139999981842,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -195,8 +195,8 @@
     "name": "Blank Email field validation - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00036676499998122836,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00033888000000104057,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -205,8 +205,8 @@
     "name": "Wrong Password rejection check - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00039234199999782504,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00032952299999067236,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -215,8 +215,8 @@
     "name": "Account Lockout limit tests - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033683799999550956,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0004101939999827664,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -225,8 +225,8 @@
     "name": " Biometric Toggle functionality - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00034238799999286584,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003078530000095725,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -235,8 +235,8 @@
     "name": "Session Persistence checks on reload - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0005363610000017616,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0005475199999978031,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -245,8 +245,8 @@
     "name": "Successful Logout transition - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003668740000080106,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00034242799999617546,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -255,8 +255,8 @@
     "name": "Password visibility show/hide eye checks - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003377399999919817,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00033722799999225117,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -265,8 +265,8 @@
     "name": "Valid Email/Password Login - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003383510000105616,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00034154600000135815,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -275,8 +275,8 @@
     "name": "Invalid Email Format validation - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00034043499999825144,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003423980000007987,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -285,8 +285,8 @@
     "name": "Blank Password field validation - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003811200000001236,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003525970000026746,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -295,8 +295,8 @@
     "name": "Blank Email field validation - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00028228799997975784,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00042869700000380817,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -305,8 +305,8 @@
     "name": "Wrong Password rejection check - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002681999999794016,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0004196099999944636,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -315,8 +315,8 @@
     "name": "Account Lockout limit tests - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003894559999793046,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0004335479999895142,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -325,8 +325,8 @@
     "name": " Biometric Toggle functionality - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003427380000005087,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.000412718000006862,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -335,8 +335,8 @@
     "name": "Session Persistence checks on reload - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030303399999809244,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0004966350000046305,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -345,8 +345,8 @@
     "name": "Successful Logout transition - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00028719600001636536,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00041991099999449943,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -355,8 +355,8 @@
     "name": "Password visibility show/hide eye checks - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029621200000917725,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0004559190000037461,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -365,8 +365,8 @@
     "name": "Valid Email/Password Login - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00028668500000605945,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.000453755000009437,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -375,8 +375,8 @@
     "name": "Invalid Email Format validation - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003090069999984735,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00032543499999349024,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -385,8 +385,8 @@
     "name": "Blank Password field validation - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000312011000005441,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003046279999807666,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -395,8 +395,8 @@
     "name": "Blank Email field validation - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003026859999977205,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003292640000154279,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -405,8 +405,8 @@
     "name": "Wrong Password rejection check - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033395399997004915,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00031208000000049196,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -415,8 +415,8 @@
     "name": "Account Lockout limit tests - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003024730000049658,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00030241400000363683,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -425,8 +425,8 @@
     "name": " Biometric Toggle functionality - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003030759999944621,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003389409999954296,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -435,8 +435,8 @@
     "name": "Session Persistence checks on reload - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003105289999894012,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.000329602000007867,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -445,8 +445,8 @@
     "name": "Successful Logout transition - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003026549999844974,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003003200000080142,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -455,8 +455,8 @@
     "name": "Password visibility show/hide eye checks - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029974800000331925,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003296950000049037,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -465,8 +465,8 @@
     "name": "Unauthenticated access redirection",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003451249999955053,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00029482799999414055,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -475,8 +475,8 @@
     "name": "Horizontal tenant data privilege check",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003047080000015967,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003109179999967182,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -485,8 +485,8 @@
     "name": "Observer role read-only limitation",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030937700000777113,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003080639999950563,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -495,8 +495,8 @@
     "name": "Admin view navigation guard check",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033985500000710545,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00029009000000712604,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -505,8 +505,8 @@
     "name": "JWT payload user_id tampering check",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00031876299998145896,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0002947290000037128,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -515,8 +515,8 @@
     "name": "Role field manipulation prevention",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003008620000173323,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00031967599998949936,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -525,8 +525,8 @@
     "name": "Unauthenticated access redirection - Scenario Variant 1",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003304559999861567,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00030866499999149255,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -535,8 +535,8 @@
     "name": "Horizontal tenant data privilege check - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029423799999506173,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00029979899998977544,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -545,8 +545,8 @@
     "name": "Observer role read-only limitation - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000298278000016694,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00029801600000212147,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -555,8 +555,8 @@
     "name": "Admin view navigation guard check - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002962920000015856,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00029063099999859787,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -565,8 +565,8 @@
     "name": "JWT payload user_id tampering check - Scenario Variant 1",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00030271400000003723,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00033245900002043527,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -575,8 +575,8 @@
     "name": "Role field manipulation prevention - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003340429999951766,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00031514700000911944,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -585,8 +585,8 @@
     "name": "Unauthenticated access redirection - Scenario Variant 2",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003137649999871428,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00029443799999739895,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -595,8 +595,8 @@
     "name": "Horizontal tenant data privilege check - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00031348500000660806,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00033735800001011285,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -605,8 +605,8 @@
     "name": "Observer role read-only limitation - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00033703799998363593,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00028930900001000737,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -615,8 +615,8 @@
     "name": "Admin view navigation guard check - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029703399999903013,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003005099999882077,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -625,8 +625,8 @@
     "name": "JWT payload user_id tampering check - Scenario Variant 2",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003000289999732786,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00030668099998365506,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -635,8 +635,8 @@
     "name": "Role field manipulation prevention - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030901600000277085,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00028934900002752784,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -645,8 +645,8 @@
     "name": "Unauthenticated access redirection - Scenario Variant 3",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00029832700001009016,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0002946000000179083,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -655,8 +655,8 @@
     "name": "Horizontal tenant data privilege check - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002948100000139675,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00032836099997268775,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -665,8 +665,8 @@
     "name": "Observer role read-only limitation - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00034296999999128275,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00041634599999440525,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -675,8 +675,8 @@
     "name": "Admin view navigation guard check - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003000690000050099,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00032009599998161775,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -685,8 +685,8 @@
     "name": "JWT payload user_id tampering check - Scenario Variant 3",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0005078279999963797,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003923310000004676,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -695,8 +695,8 @@
     "name": "Role field manipulation prevention - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00034254999999916436,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003827819999884241,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -705,8 +705,8 @@
     "name": "Unauthenticated access redirection - Scenario Variant 4",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00036829699999429977,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00035137599999757185,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -715,8 +715,8 @@
     "name": "Horizontal tenant data privilege check - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003671849999875576,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003374279999945884,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -725,8 +725,8 @@
     "name": "Observer role read-only limitation - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003616939999915303,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003318590000134236,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -735,8 +735,8 @@
     "name": "Admin view navigation guard check - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033792899999696147,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00036114199998849017,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -745,8 +745,8 @@
     "name": "JWT payload user_id tampering check - Scenario Variant 4",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003578869999927292,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003361560000030295,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -755,8 +755,8 @@
     "name": "Role field manipulation prevention - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003178030000015042,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00032951300001116124,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -765,8 +765,8 @@
     "name": "Unauthenticated access redirection - Scenario Variant 5",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00033536600000161343,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00035222500000031687,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -775,8 +775,8 @@
     "name": "Horizontal tenant data privilege check - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003465570000145135,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00033701700002097823,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -785,8 +785,8 @@
     "name": "Observer role read-only limitation - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00036733499999286323,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003367460000021083,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -795,8 +795,8 @@
     "name": "Admin view navigation guard check - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003479290000001356,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00034019299999954455,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -805,8 +805,8 @@
     "name": "JWT payload user_id tampering check - Scenario Variant 5",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00035455100000092443,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003785140000047704,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -815,8 +815,8 @@
     "name": "Role field manipulation prevention - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000351224000013417,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00033762900000056106,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -825,8 +825,8 @@
     "name": "Unauthenticated access redirection - Scenario Variant 6",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003486500000065007,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003288220000143838,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -835,8 +835,8 @@
     "name": "Horizontal tenant data privilege check - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003512749999998732,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003309349999938149,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -845,8 +845,8 @@
     "name": "Observer role read-only limitation - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003797800000029383,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.00037516799999082195,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -855,8 +855,8 @@
     "name": "Admin view navigation guard check - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003382599999923741,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 0.0003362070000036965,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -865,8 +865,8 @@
     "name": "Direct navigation to Crops tab",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 2.07890957299999,
-    "timestamp": "2026-12-11 14:15:50",
+    "execution_time": 2.0789348059999924,
+    "timestamp": "2026-12-11 14:31:18",
     "error": ""
   },
   {
@@ -875,8 +875,8 @@
     "name": "Direct navigation to Profile page",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 2.0677237439999914,
-    "timestamp": "2026-12-11 14:15:52",
+    "execution_time": 2.064800405999989,
+    "timestamp": "2026-12-11 14:31:20",
     "error": ""
   },
   {
@@ -885,8 +885,8 @@
     "name": "Browser Back button state recovery",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00039326299997810565,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0004239189999992732,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -895,8 +895,8 @@
     "name": "Invalid route 404 page redirection",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003124830000018619,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00039627800001085234,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -905,8 +905,8 @@
     "name": "Sidebar menu items click triggers routing",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003453640000117275,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00039917399999467307,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -915,8 +915,8 @@
     "name": "Direct navigation to Crops tab - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00032394400000157475,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037160200000130317,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -925,8 +925,8 @@
     "name": "Direct navigation to Profile page - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003020130000095378,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003377999999969461,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -935,8 +935,8 @@
     "name": "Browser Back button state recovery - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003297739999936766,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003679559999909543,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -945,8 +945,8 @@
     "name": "Invalid route 404 page redirection - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00032111899999165416,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003741470000022673,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -955,8 +955,8 @@
     "name": "Sidebar menu items click triggers routing - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003111099999983935,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003373789999869814,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -965,8 +965,8 @@
     "name": "Direct navigation to Crops tab - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00034163899999839487,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003412659999924017,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -975,8 +975,8 @@
     "name": "Direct navigation to Profile page - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029494999999712945,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003685369999999466,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -985,8 +985,8 @@
     "name": "Browser Back button state recovery - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002975350000014032,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037449799999933475,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -995,8 +995,8 @@
     "name": "Invalid route 404 page redirection - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00034530400002097394,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003331810000020141,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1005,8 +1005,8 @@
     "name": "Sidebar menu items click triggers routing - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003285519999991493,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000339443000015649,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1015,8 +1015,8 @@
     "name": "Direct navigation to Crops tab - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002903510000038523,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003733960000005254,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1025,8 +1025,8 @@
     "name": "Direct navigation to Profile page - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030984700001113197,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00038021999998250067,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1035,8 +1035,8 @@
     "name": "Browser Back button state recovery - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002929359999797043,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003303449999947361,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1045,8 +1045,8 @@
     "name": "Invalid route 404 page redirection - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00030240499999933945,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034397200001023975,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1055,8 +1055,8 @@
     "name": "Sidebar menu items click triggers routing - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00032979399999533143,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000392290999997158,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1065,8 +1065,8 @@
     "name": "Direct navigation to Crops tab - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029522900000245045,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003715830000032838,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1075,8 +1075,8 @@
     "name": "Direct navigation to Profile page - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030948599999192083,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003303460000125824,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1085,8 +1085,8 @@
     "name": "Browser Back button state recovery - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000353488999977003,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003400260000034905,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1095,8 +1095,8 @@
     "name": "Invalid route 404 page redirection - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003556540000175801,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00044277399999259615,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1105,8 +1105,8 @@
     "name": "Sidebar menu items click triggers routing - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003014220000068235,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003867409999998017,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1115,8 +1115,8 @@
     "name": "Direct navigation to Crops tab - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002942499999960546,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034767899998655594,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1125,8 +1125,8 @@
     "name": "Direct navigation to Profile page - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029892799999231556,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035070399999881374,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1135,8 +1135,8 @@
     "name": "Browser Back button state recovery - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002940299999920626,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003829640000105883,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1145,8 +1145,8 @@
     "name": "Invalid route 404 page redirection - Scenario Variant 5",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003341540000008081,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003851279999906865,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1155,8 +1155,8 @@
     "name": "Sidebar menu items click triggers routing - Scenario Variant 5",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028894000000434517,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003478869999895551,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1165,8 +1165,8 @@
     "name": "Weather Widget card rendered",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002988479999999072,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003446230000037076,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1175,8 +1175,8 @@
     "name": "Mandi Prices dashboard summary cards",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003045680000042239,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037646200000551744,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1185,8 +1185,8 @@
     "name": "Dark mode theme transition check",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029529099998626407,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003900269999945749,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1195,8 +1195,8 @@
     "name": "Main header banner layout grid visibility",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003155680000048733,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000366171999985454,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1205,8 +1205,8 @@
     "name": "Responsive font scale compliance checking",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003155290000051991,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034661599998742076,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1215,8 +1215,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003007700000097202,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036881899998775225,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1225,8 +1225,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003400549999952318,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003816520000015089,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1235,8 +1235,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00032571699999550674,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003345730000035019,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1245,8 +1245,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003028559999904701,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033899199999609664,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1255,8 +1255,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003194860000093058,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003765010000051916,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1265,8 +1265,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002876559999975825,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037747400000398557,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1275,8 +1275,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002945789999984072,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00031221100000777824,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1285,8 +1285,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033730900000250585,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003538590000005115,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1295,8 +1295,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029115299999205035,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036048300000857125,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1305,8 +1305,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002913020000079314,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003318579999955773,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1315,8 +1315,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003429900000071484,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003362369999990733,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1325,8 +1325,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003050899999976764,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003335420000070144,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1335,8 +1335,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002931470000078207,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003775939999854927,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1345,8 +1345,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029725400000302216,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003502229999980955,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1355,8 +1355,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.000288576999992074,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033737900000119225,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1365,8 +1365,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003291119999886405,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003380809999811163,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1375,8 +1375,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003238640000091664,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003551420000036387,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1385,8 +1385,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002939180000112174,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003541389999952571,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1395,8 +1395,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003328909999993357,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003361260000076527,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1405,8 +1405,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028805800000952786,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037013000000740703,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1415,8 +1415,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030169200000784713,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00038824400000692094,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1425,8 +1425,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003072319999830597,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003335420000070144,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1435,8 +1435,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 5",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029986900001688355,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003419170000000804,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1445,8 +1445,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 5",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00030064100000970484,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003700890000146728,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1455,8 +1455,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 5",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00034425200000498535,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003727749999882235,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1465,8 +1465,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003005900000090378,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033675699999946573,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1475,8 +1475,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029365800000391573,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003349350000121376,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1485,8 +1485,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 6",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002959629999850222,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003807089999980917,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1495,8 +1495,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 6",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028547200000161865,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034777800001961623,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1505,8 +1505,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 6",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00035449099999596,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00038449699999887343,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1515,8 +1515,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 7",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00032741999999075233,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003315879999945537,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1525,8 +1525,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 7",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003008320000077447,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036327700000526875,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1535,8 +1535,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 7",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00030075100001170085,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003550920000066071,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1545,8 +1545,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 7",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002930059999926016,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033239899998704914,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1555,8 +1555,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 7",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029792600000178027,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000334824000020717,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1565,8 +1565,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 8",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003270700000115312,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003772029999993265,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1575,8 +1575,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 8",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003148070000094094,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003281820000040625,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1585,8 +1585,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 8",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028570400000660356,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003307379999881732,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1595,8 +1595,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 8",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029856700000152614,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000354260999998246,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1605,8 +1605,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 8",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00030167400001346323,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034048400000585843,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1615,8 +1615,8 @@
     "name": "Weather Widget card rendered - Scenario Variant 9",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002917940000060071,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003267280000187611,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1625,8 +1625,8 @@
     "name": "Mandi Prices dashboard summary cards - Scenario Variant 9",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003208999999912976,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033139900000378475,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1635,8 +1635,8 @@
     "name": "Dark mode theme transition check - Scenario Variant 9",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002927360000057888,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034279999999853317,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1645,8 +1645,8 @@
     "name": "Main header banner layout grid visibility - Scenario Variant 9",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002696930000070097,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036309700000458633,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1655,8 +1655,8 @@
     "name": "Responsive font scale compliance checking - Scenario Variant 9",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00027194799999108454,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003474089999997432,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1665,8 +1665,8 @@
     "name": "Add Crop form - submit empty name validation",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00025544699997226417,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003464270000108627,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1675,8 +1675,8 @@
     "name": "Add Crop form - negative acres checking",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002938979999953517,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003569249999770818,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1685,8 +1685,8 @@
     "name": "Add Crop form - cancel action confirmation",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002696939999964343,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000376402000000553,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1695,8 +1695,8 @@
     "name": "Mandi query search form inputs verification",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002946390000033716,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034545399999785786,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1705,8 +1705,8 @@
     "name": "Form auto-save draft verification check",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00024695099999405556,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0004348009999972646,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1715,8 +1715,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002497849999798518,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00038655999999548385,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1725,8 +1725,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002506870000189565,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003917290000003959,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1735,8 +1735,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003588299999961464,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003583170000069913,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1745,8 +1745,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002716770000148472,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003264390000055073,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1755,8 +1755,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002782390000106716,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034878099998536527,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1765,8 +1765,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000312600999990309,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0004336989999984553,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1775,8 +1775,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030559100000004946,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003610830000155829,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1785,8 +1785,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002930959999929428,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034644499999103573,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1795,8 +1795,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029343600000686365,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034385099999667545,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1805,8 +1805,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003578580000009879,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003639889999931256,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1815,8 +1815,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003120830000113983,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035893000000442044,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1825,8 +1825,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029832700001009016,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003327109999986533,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1835,8 +1835,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.000290882000015813,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034110699999700955,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1845,8 +1845,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029188300000271283,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033918300000834734,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1855,8 +1855,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00031634999999141655,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003546610000171313,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1865,8 +1865,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030896600000573926,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003553529999891225,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1875,8 +1875,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002915640000082931,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003422789999945053,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1885,8 +1885,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003421869999726823,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003854479999887417,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1895,8 +1895,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002952800000031175,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003500320000142665,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1905,8 +1905,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029404899999008194,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035325800000407526,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1915,8 +1915,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003509250000064412,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00039050800000950403,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1925,8 +1925,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030113199998993423,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003715839999927084,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1935,8 +1935,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 5",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002997890000102643,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003843649999879517,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1945,8 +1945,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003271399999817959,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033510400000125173,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1955,8 +1955,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 5",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002872749999909274,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033319099998152524,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1965,8 +1965,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030268600001193136,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036895899998512505,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1975,8 +1975,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002988880000032168,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003378509999834023,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1985,8 +1985,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 6",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029301700000416986,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034062499999265583,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -1995,8 +1995,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00034182800000337465,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000341917999989505,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2005,8 +2005,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 6",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00031916599999703976,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037835500000937827,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2015,8 +2015,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 7",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003010620000054587,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003490409999926669,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2025,8 +2025,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 7",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003271900000072492,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033364200001528843,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2035,8 +2035,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 7",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028755699999294393,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003335720000023912,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2045,8 +2045,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 7",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003056300000139345,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036034100000392755,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2055,8 +2055,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 7",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00031012899998472676,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034918100000425056,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2065,8 +2065,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 8",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000284148999980971,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033316099998614845,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2075,8 +2075,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 8",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002940090000009832,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003533599999911985,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2085,8 +2085,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 8",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00034517400000311227,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034185699998090513,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2095,8 +2095,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 8",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002925539999978355,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034414100001356474,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2105,8 +2105,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 8",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029634300000225267,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033442400001604256,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2115,8 +2115,8 @@
     "name": "Add Crop form - submit empty name validation - Scenario Variant 9",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003098079999830361,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035531200001059915,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2125,8 +2125,8 @@
     "name": "Add Crop form - negative acres checking - Scenario Variant 9",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003018749999910142,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037274399998921126,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2135,8 +2135,8 @@
     "name": "Add Crop form - cancel action confirmation - Scenario Variant 9",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00031188200000542565,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003267789999767956,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2145,8 +2145,8 @@
     "name": "Mandi query search form inputs verification - Scenario Variant 9",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000305819999994128,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000336438000005046,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2155,8 +2155,8 @@
     "name": "Form auto-save draft verification check - Scenario Variant 9",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028917800001693195,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003401929999853337,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2165,8 +2165,8 @@
     "name": "Add New Crop Record entry verification",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033758899999725145,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035310799999876963,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2175,8 +2175,8 @@
     "name": "Read Crop details dashboard view checking",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029087299999730476,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033186800000351013,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2185,8 +2185,8 @@
     "name": "Update Crop planting date entry checks",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002917030000020304,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036347500000033506,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2195,8 +2195,8 @@
     "name": "Delete Crop record entry check",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033725799998762795,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033341200001757443,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2205,8 +2205,8 @@
     "name": "Pagination log checks for crop records list",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002982160000044587,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003342640000028041,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2215,8 +2215,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029854799998929593,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032776100000830866,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2225,8 +2225,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002914539999920862,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003363569999947913,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2235,8 +2235,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002907419999900185,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034613600001875966,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2245,8 +2245,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003298350000022765,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000333941999997478,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2255,8 +2255,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00031013999999629505,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003535999999968453,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2265,8 +2265,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029449999998121257,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032932399997775974,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2275,8 +2275,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00032618899999192763,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032765100000631264,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2285,8 +2285,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00032371499999328535,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003346839999949225,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2295,8 +2295,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029545099999950253,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003620650000044634,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2305,8 +2305,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030545900001754944,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034514300000410003,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2315,8 +2315,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002905310000045347,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032560700002193244,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2325,8 +2325,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00034864200002004964,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00041343100001256516,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2335,8 +2335,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003103199999827666,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003847069999807218,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2345,8 +2345,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002887399999877971,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003315780000008317,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2355,8 +2355,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000300980999995204,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032708999999897514,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2365,8 +2365,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00032900299999027993,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003629560000035781,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2375,8 +2375,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00028696400001138045,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003274700000019948,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2385,8 +2385,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029219399999647067,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032368299999063765,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2395,8 +2395,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030575000000965247,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003485490000230129,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2405,8 +2405,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002965330000108679,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003566249999948923,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2415,8 +2415,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003221909999950867,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003293830000075104,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2425,8 +2425,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002930070000104479,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003293629999774339,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2435,8 +2435,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002922540000014351,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035334899999384106,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2445,8 +2445,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003310259999977916,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033288099999140286,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2455,8 +2455,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029970000001355857,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033491400000684735,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2465,8 +2465,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029571100000680417,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003298350000022765,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2475,8 +2475,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00031451599997467383,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003383200000115494,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2485,8 +2485,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000297494000008669,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003302949999977045,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2495,8 +2495,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002879170000085196,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003350449999857119,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2505,8 +2505,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003011109999988548,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035093299997868144,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2515,8 +2515,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 7",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003108489999874564,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003315080000021453,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2525,8 +2525,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 7",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033157799998662085,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003356349999990016,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2535,8 +2535,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 7",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00028565299999172566,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000332509000003256,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2545,8 +2545,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 7",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030964700000879475,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036448899999186324,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2555,8 +2555,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 7",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00032899399998598255,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003454729999958772,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2565,8 +2565,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 8",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002930139999932635,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003431190000071638,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2575,8 +2575,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 8",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003041280000104507,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003483400000305892,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2585,8 +2585,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 8",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003347949999863431,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032811100000174065,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2595,8 +2595,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 8",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002900309999915862,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003269289999963121,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2605,8 +2605,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 8",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030296600000667695,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033495499999958156,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2615,8 +2615,8 @@
     "name": "Add New Crop Record entry verification - Scenario Variant 9",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002911019999913833,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035421999999130094,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2625,8 +2625,8 @@
     "name": "Read Crop details dashboard view checking - Scenario Variant 9",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002899420000090913,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003577070000204685,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2635,8 +2635,8 @@
     "name": "Update Crop planting date entry checks - Scenario Variant 9",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003243949999927054,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032907399997839093,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2645,8 +2645,8 @@
     "name": "Delete Crop record entry check - Scenario Variant 9",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00032163999999568205,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003610329999901296,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2655,8 +2655,8 @@
     "name": "Pagination log checks for crop records list - Scenario Variant 9",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002992379999966488,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036138299999777246,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2665,8 +2665,8 @@
     "name": "Numeric boundary limits on numeric inputs",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029723400000136735,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033139800001436015,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2675,8 +2675,8 @@
     "name": "Special characters handling validation testing",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002967529999864382,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003393309999921712,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2685,8 +2685,8 @@
     "name": "Email layout structure checks at client layer",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002960820000055264,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000369990999985248,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2695,8 +2695,8 @@
     "name": "SQL Injection strings sanitization checks",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00033137800001270534,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003471469999851706,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2705,8 +2705,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0002952509999971653,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003335609999908229,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2715,8 +2715,8 @@
     "name": "Numeric boundary limits on numeric inputs - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030495799998675466,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032975499999565727,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2725,8 +2725,8 @@
     "name": "Special characters handling validation testing - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029323600000452643,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036880599999733477,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2735,8 +2735,8 @@
     "name": "Email layout structure checks at client layer - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033519400000159294,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003860789999947656,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2745,8 +2745,8 @@
     "name": "SQL Injection strings sanitization checks - Scenario Variant 1",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003030140000106485,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036698400001000664,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2755,8 +2755,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 1",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0002959230000101343,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003484089999972184,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2765,8 +2765,8 @@
     "name": "Numeric boundary limits on numeric inputs - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002925360000034516,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035548299999277333,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2775,8 +2775,8 @@
     "name": "Special characters handling validation testing - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003307980000073485,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033614599999509664,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2785,8 +2785,8 @@
     "name": "Email layout structure checks at client layer - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030856599998685397,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033658799999614075,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2795,8 +2795,8 @@
     "name": "SQL Injection strings sanitization checks - Scenario Variant 2",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00030366599999354094,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035402899997905024,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2805,8 +2805,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 2",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00030284299998584174,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003515049999975872,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2815,8 +2815,8 @@
     "name": "Numeric boundary limits on numeric inputs - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002827979999864283,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003306459999805611,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2825,8 +2825,8 @@
     "name": "Special characters handling validation testing - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002957409999879701,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003323099999903434,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2835,8 +2835,8 @@
     "name": "Email layout structure checks at client layer - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003284520000050861,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003442620000129182,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2845,8 +2845,8 @@
     "name": "SQL Injection strings sanitization checks - Scenario Variant 3",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0002862329999970825,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033862200000100984,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2855,8 +2855,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 3",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003017130000131374,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003409650000065767,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2865,8 +2865,8 @@
     "name": "Numeric boundary limits on numeric inputs - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002914039999950546,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035004200000798846,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2875,8 +2875,8 @@
     "name": "Special characters handling validation testing - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003005009999981212,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032881200000645094,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2885,8 +2885,8 @@
     "name": "Email layout structure checks at client layer - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003285830000123724,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003380200000009381,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2895,8 +2895,8 @@
     "name": "SQL Injection strings sanitization checks - Scenario Variant 4",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00031880399998840403,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033189900000252237,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2905,8 +2905,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 4",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0002968130000056135,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003375600000055101,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2915,8 +2915,8 @@
     "name": "Numeric boundary limits on numeric inputs - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003027449999848386,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003461450000088462,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2925,8 +2925,8 @@
     "name": "Special characters handling validation testing - Scenario Variant 5",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002942069999960495,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003318979999988869,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2935,8 +2935,8 @@
     "name": "Email layout structure checks at client layer - Scenario Variant 5",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029837799999654635,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035570400001461167,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2945,8 +2945,8 @@
     "name": "SQL Injection strings sanitization checks - Scenario Variant 5",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00032380300001477735,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034043299999098053,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2955,8 +2955,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 5",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00030073099998162434,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033406199999319597,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2965,8 +2965,8 @@
     "name": "Numeric boundary limits on numeric inputs - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003004910000043992,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003406749999896874,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2975,8 +2975,8 @@
     "name": "Special characters handling validation testing - Scenario Variant 6",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002922749999925145,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000363767999999709,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2985,8 +2985,8 @@
     "name": "Email layout structure checks at client layer - Scenario Variant 6",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002837789999858842,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035271699999839257,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -2995,8 +2995,8 @@
     "name": "SQL Injection strings sanitization checks - Scenario Variant 6",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00035344799999847965,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003273089999993317,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3005,8 +3005,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 6",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00030924600000048486,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003544090000104916,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3015,8 +3015,8 @@
     "name": "Numeric boundary limits on numeric inputs - Scenario Variant 7",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0002875970000104644,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035391999999490054,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3025,8 +3025,8 @@
     "name": "Special characters handling validation testing - Scenario Variant 7",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00031840300000851585,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032680899998638324,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3035,8 +3035,8 @@
     "name": "Email layout structure checks at client layer - Scenario Variant 7",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003089559999835956,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003270500000098764,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3045,8 +3045,8 @@
     "name": "SQL Injection strings sanitization checks - Scenario Variant 7",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00029639200000985966,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036644200001489935,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3055,8 +3055,8 @@
     "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 7",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003358359999907634,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003464450000052466,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3065,8 +3065,8 @@
     "name": "API Server Offline generic 500 error cards",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002913240000168571,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032556599998656566,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3075,8 +3075,8 @@
     "name": "Gateway Timeout retry button functionality",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030507900000031896,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003503639999991037,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3085,8 +3085,8 @@
     "name": "Storage Quota Exceeded storage fallback alerts",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003303769999973838,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033469500000649077,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3095,8 +3095,8 @@
     "name": "File picker camera access blocked fallback checks",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029285799999456685,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032679899999266127,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3105,8 +3105,8 @@
     "name": "API Server Offline generic 500 error cards - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029631299997845417,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003297650000035901,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3115,8 +3115,8 @@
     "name": "Gateway Timeout retry button functionality - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003009409999918944,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003572969999936504,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3125,8 +3125,8 @@
     "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029264500000181215,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003571550000174284,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3135,8 +3135,8 @@
     "name": "File picker camera access blocked fallback checks - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000325388000007365,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033241899998870394,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3145,8 +3145,8 @@
     "name": "API Server Offline generic 500 error cards - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00036610300000461393,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003802290000010089,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3155,8 +3155,8 @@
     "name": "Gateway Timeout retry button functionality - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002978349999978036,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003399840000071208,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3165,8 +3165,8 @@
     "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033669899998756136,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003364760000010847,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3175,8 +3175,8 @@
     "name": "File picker camera access blocked fallback checks - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00028627399998981673,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032609699999852637,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3185,8 +3185,8 @@
     "name": "API Server Offline generic 500 error cards - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030180299999926774,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035341899999252746,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3195,8 +3195,8 @@
     "name": "Gateway Timeout retry button functionality - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030602099998588983,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032501500000137185,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3205,8 +3205,8 @@
     "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028717499999686424,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036051199998610173,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3215,8 +3215,8 @@
     "name": "File picker camera access blocked fallback checks - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000308595000007017,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033654799999283114,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3225,8 +3225,8 @@
     "name": "API Server Offline generic 500 error cards - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00031904499998347546,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033984499998496176,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3235,8 +3235,8 @@
     "name": "Gateway Timeout retry button functionality - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029718300001491116,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034930100002839026,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3245,8 +3245,8 @@
     "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029648500000689637,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003365070000143078,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3255,8 +3255,8 @@
     "name": "File picker camera access blocked fallback checks - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00031452799998987757,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035567300001559943,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3265,8 +3265,8 @@
     "name": "Access tokens expiration silent updates checks",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00030049099999018836,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003517870000138146,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3275,8 +3275,8 @@
     "name": "Session Idle logout timer verification testing",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00032807000000900643,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003261690000044837,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3285,8 +3285,8 @@
     "name": "Concurrent logins alerts and active terminations",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003222909999891499,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033488400001147056,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3295,8 +3295,8 @@
     "name": "Clear browser cookies session logs termination",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00029758399999479934,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003710319999896683,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3305,8 +3305,8 @@
     "name": "Access tokens expiration silent updates checks - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00032754100000431663,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003479490000017904,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3315,8 +3315,8 @@
     "name": "Session Idle logout timer verification testing - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029404800000065734,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032948300001578446,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3325,8 +3325,8 @@
     "name": "Concurrent logins alerts and active terminations - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00029093300001648004,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003370990000206575,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3335,8 +3335,8 @@
     "name": "Clear browser cookies session logs termination - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00030157200001212914,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035721500000818196,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3345,8 +3345,8 @@
     "name": "Access tokens expiration silent updates checks - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00027944200000717956,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032615700001770165,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3355,8 +3355,8 @@
     "name": "Session Idle logout timer verification testing - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003046679999982871,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032690900000886813,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3365,8 +3365,8 @@
     "name": "Concurrent logins alerts and active terminations - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00032143900000392023,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036791600000185554,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3375,8 +3375,8 @@
     "name": "Clear browser cookies session logs termination - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002962819999936528,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003518560000230764,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3385,8 +3385,8 @@
     "name": "Access tokens expiration silent updates checks - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00029836599999555347,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003443119999957389,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3395,8 +3395,8 @@
     "name": "Session Idle logout timer verification testing - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00031335399998511093,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003354139999913741,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3405,8 +3405,8 @@
     "name": "Concurrent logins alerts and active terminations - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00028940900000407055,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037088199998436266,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3415,8 +3415,8 @@
     "name": "Clear browser cookies session logs termination - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003314580000051137,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003385309999970332,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3425,8 +3425,8 @@
     "name": "Access tokens expiration silent updates checks - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00028708400000709844,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033630800000139516,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3435,8 +3435,8 @@
     "name": "Session Idle logout timer verification testing - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00030287599997791403,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034810900001502887,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3445,8 +3445,8 @@
     "name": "Concurrent logins alerts and active terminations - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003027649999864934,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033507199999860404,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3455,8 +3455,8 @@
     "name": "Clear browser cookies session logs termination - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002825170000022581,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003273200000109,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3465,8 +3465,8 @@
     "name": "Upload Leaf diagnosis PNG formats image checks",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000297665000005054,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003288249999826576,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3475,8 +3475,8 @@
     "name": "Upload Leaf diagnosis JPG formats image checks",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000326317999991943,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000344812999998112,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3485,8 +3485,8 @@
     "name": "Block invalid extension formats documents checks",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000289410000007706,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000335435999986089,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3495,8 +3495,8 @@
     "name": "Cancel file upload mid-process progression checks",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003297240000108559,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003313180000077409,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3505,8 +3505,8 @@
     "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000299530000020809,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003497710000033294,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3515,8 +3515,8 @@
     "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0002969829999983631,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003367860000054179,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3525,8 +3525,8 @@
     "name": "Block invalid extension formats documents checks - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003258270000117136,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033884200000500186,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3535,8 +3535,8 @@
     "name": "Cancel file upload mid-process progression checks - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00028136299999914627,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003409850000082315,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3545,8 +3545,8 @@
     "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003111709999927825,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003415569999987156,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3555,8 +3555,8 @@
     "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00036355700000001434,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003906470000032414,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3565,8 +3565,8 @@
     "name": "Block invalid extension formats documents checks - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003110599999729402,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003463860000039176,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3575,8 +3575,8 @@
     "name": "Cancel file upload mid-process progression checks - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0002948489999994308,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003288529999849743,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3585,8 +3585,8 @@
     "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00031994600000473383,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034129700001983565,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3595,8 +3595,8 @@
     "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00027597400000445305,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003258079999994834,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3605,8 +3605,8 @@
     "name": "Block invalid extension formats documents checks - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003284120000017765,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003287239999991698,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3615,8 +3615,8 @@
     "name": "Cancel file upload mid-process progression checks - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003508730000021387,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003600720000065394,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3625,8 +3625,8 @@
     "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003293039999903158,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003272400000042808,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3635,8 +3635,8 @@
     "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003369479999975056,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003264190000038525,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3645,8 +3645,8 @@
     "name": "Block invalid extension formats documents checks - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003570070000051828,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000344742000010001,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3655,8 +3655,8 @@
     "name": "Cancel file upload mid-process progression checks - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033255900001449845,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034889900000223406,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3665,8 +3665,8 @@
     "name": "WAI-ARIA elements tags inspection checking",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00032920399998204175,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000327100000006908,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3675,8 +3675,8 @@
     "name": "Keyboards focus tab-navigation sequences checks",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003402149999942594,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033413299998130697,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3685,8 +3685,8 @@
     "name": "Color contrasts WCAG 2.1 compliance check",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00034138699999175515,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003554119999762406,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3695,8 +3695,8 @@
     "name": "Screen zoom layouts readability check bounds",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003510030000200004,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033108700000639146,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3705,8 +3705,8 @@
     "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003305369999964114,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032591800001569027,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3715,8 +3715,8 @@
     "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003663340000059634,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003298339999844302,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3725,8 +3725,8 @@
     "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00037829500000441385,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034583599999393755,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3735,8 +3735,8 @@
     "name": "Screen zoom layouts readability check bounds - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003320890000111376,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034266900000545775,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3745,8 +3745,8 @@
     "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003342219999922236,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032700799999929586,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3755,8 +3755,8 @@
     "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00036675400001229264,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003525069999881225,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3765,8 +3765,8 @@
     "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003383209999867631,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034778700000970275,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3775,8 +3775,8 @@
     "name": "Screen zoom layouts readability check bounds - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033060700000930865,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003247649999877922,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3785,8 +3785,8 @@
     "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00035266899999442103,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032720000000097116,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3795,8 +3795,8 @@
     "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00039239199999485663,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037748399999770754,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3805,8 +3805,8 @@
     "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003815410000100883,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037539000001629574,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3815,8 +3815,8 @@
     "name": "Screen zoom layouts readability check bounds - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033424299999751383,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035554099999046684,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3825,8 +3825,8 @@
     "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003336030000014034,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003517260000052147,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3835,8 +3835,8 @@
     "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00037825400001167964,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00038308299998845996,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3845,8 +3845,8 @@
     "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033238000000324064,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034033500000418826,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3855,8 +3855,8 @@
     "name": "Screen zoom layouts readability check bounds - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033170899999390713,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033332200000302237,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3865,8 +3865,8 @@
     "name": "Landscape view column layout scaling checks",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00033311999999341424,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003366080000120064,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3875,8 +3875,8 @@
     "name": "Portrait views menu collapse toggle controls",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003458449999982349,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036253399998997793,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3885,8 +3885,8 @@
     "name": "Soft keyboard overlaps handling on mobile view",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003448019999865437,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035584399998356275,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3895,8 +3895,8 @@
     "name": "Safe area spacing notches compliance bounds",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.000327430000012896,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000327271000003293,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3905,8 +3905,8 @@
     "name": "Landscape view column layout scaling checks - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003513949999955912,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003508339999882537,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3915,8 +3915,8 @@
     "name": "Portrait views menu collapse toggle controls - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00033440299999654144,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003509350000001632,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3925,8 +3925,8 @@
     "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033065700000634024,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033260899998310833,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3935,8 +3935,8 @@
     "name": "Safe area spacing notches compliance bounds - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00033051599999112113,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033132799998725204,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3945,8 +3945,8 @@
     "name": "Landscape view column layout scaling checks - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.000343450999992001,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035249699999440054,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3955,8 +3955,8 @@
     "name": "Portrait views menu collapse toggle controls - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003543499999807409,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003427380000005087,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3965,8 +3965,8 @@
     "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0011448150000177293,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.001190008000008902,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3975,8 +3975,8 @@
     "name": "Safe area spacing notches compliance bounds - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00034538399999917146,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036377799999343097,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3985,8 +3985,8 @@
     "name": "Landscape view column layout scaling checks - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00037230300000601346,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003541790000127776,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -3995,8 +3995,8 @@
     "name": "Portrait views menu collapse toggle controls - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003484799999853294,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033659700000043813,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4005,8 +4005,8 @@
     "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000342820000000188,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00031340499999998883,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4015,8 +4015,8 @@
     "name": "Safe area spacing notches compliance bounds - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00035311800000670246,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036919900000498274,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4025,8 +4025,8 @@
     "name": "Landscape view column layout scaling checks - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003585689999852093,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033057599999608556,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4035,8 +4035,8 @@
     "name": "Portrait views menu collapse toggle controls - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00033314100001291536,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003294230000250309,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4045,8 +4045,8 @@
     "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.000366784999997094,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003558829999832369,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4055,8 +4055,8 @@
     "name": "Safe area spacing notches compliance bounds - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003988930000105029,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003487820000032116,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4065,8 +4065,8 @@
     "name": "First Contentful Paint speed limits tests",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003806089999898177,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003442109999838294,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4075,8 +4075,8 @@
     "name": "Memory leaks scroll loops checks under profile",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00036560199998803,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003294139999923118,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4085,8 +4085,8 @@
     "name": "CPU load thresholds chat advisor responses checking",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00033887200000037865,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035713600001940904,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4095,8 +4095,8 @@
     "name": "Images lazy loading rendering speed verification",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003615440000004355,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003331810000020141,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4105,8 +4105,8 @@
     "name": "First Contentful Paint speed limits tests - Scenario Variant 1",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003385309999970332,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032933399998569257,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4115,8 +4115,8 @@
     "name": "Memory leaks scroll loops checks under profile - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003288729999866291,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033738899999491423,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4125,8 +4125,8 @@
     "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 1",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00032954299999232717,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034867999998766663,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4135,8 +4135,8 @@
     "name": "Images lazy loading rendering speed verification - Scenario Variant 1",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00037352600000417624,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003317289999813511,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4145,8 +4145,8 @@
     "name": "First Contentful Paint speed limits tests - Scenario Variant 2",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003342249999889191,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032941499999594726,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4155,8 +4155,8 @@
     "name": "Memory leaks scroll loops checks under profile - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00033023700001422185,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035654600000611936,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4165,8 +4165,8 @@
     "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 2",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00035971100001574996,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003223399999967569,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4175,8 +4175,8 @@
     "name": "Images lazy loading rendering speed verification - Scenario Variant 2",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.000343619999995326,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003248860000013565,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4185,8 +4185,8 @@
     "name": "First Contentful Paint speed limits tests - Scenario Variant 3",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.0003344840000067961,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003328210000006493,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4195,8 +4195,8 @@
     "name": "Memory leaks scroll loops checks under profile - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.00034426099999507187,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003712110000009261,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4205,8 +4205,8 @@
     "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 3",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003993249999894033,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032800000001032004,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4215,8 +4215,8 @@
     "name": "Images lazy loading rendering speed verification - Scenario Variant 3",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.00036159400001167796,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003285429999948519,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4225,8 +4225,8 @@
     "name": "First Contentful Paint speed limits tests - Scenario Variant 4",
     "priority": "High",
     "status": "PASSED",
-    "execution_time": 0.00033969399999023153,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003578070000145317,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4235,8 +4235,8 @@
     "name": "Memory leaks scroll loops checks under profile - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003741959999814526,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003488190000098257,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4245,8 +4245,8 @@
     "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 4",
     "priority": "Medium",
     "status": "PASSED",
-    "execution_time": 0.0003546820000082107,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033060500000203774,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4255,8 +4255,8 @@
     "name": "Images lazy loading rendering speed verification - Scenario Variant 4",
     "priority": "Low",
     "status": "PASSED",
-    "execution_time": 0.0003327699999857714,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033782899998868743,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4265,8 +4265,8 @@
     "name": "Critical end-to-end user lifecycle flow check",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003393740000063872,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033770999998239404,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4275,8 +4275,8 @@
     "name": "Direct pages access navigation authentication guards",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003681769999985818,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036985900000274796,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4285,8 +4285,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 1",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034873999999263106,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003311180000054037,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4295,8 +4295,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 1",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034265000002164925,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00033665799999482715,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4305,8 +4305,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 2",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003561039999908644,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036971999999479976,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4315,8 +4315,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 2",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00035684500001309516,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034233799999583425,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4325,8 +4325,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 3",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003876119999972616,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003399849999965454,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4335,8 +4335,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 3",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034233799999583425,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00036845699999332737,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4345,8 +4345,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 4",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003515949999979284,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003458449999982349,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4355,8 +4355,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 4",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00037991800000725107,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034422200000960856,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4365,8 +4365,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 5",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00033862200000100984,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000342580000008752,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4375,8 +4375,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 5",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00033954300000971216,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00035510200001453995,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4385,8 +4385,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 6",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00037020000000609343,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003584790000132898,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4395,8 +4395,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 6",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003417179999871678,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000342436999986262,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4405,8 +4405,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 7",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003958900000071708,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00040991400000223166,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4415,8 +4415,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 7",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034202699998786557,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000375049999988164,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4425,8 +4425,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 8",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00039531699998462955,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000336646000022256,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4435,8 +4435,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 8",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.000357855999993717,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000341797999993787,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4445,8 +4445,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 9",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.000335015000004546,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003602400000062289,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4455,8 +4455,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 9",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003460660000058624,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003523959999967019,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4465,8 +4465,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 10",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003943250000020271,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034027499999922384,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4475,8 +4475,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 10",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003466750000029606,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003519560000029287,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4485,8 +4485,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 11",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003404650000078391,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003465669999940246,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4495,8 +4495,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 11",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003637789999970664,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00037629000000549695,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4505,8 +4505,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 12",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034586499999988973,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003544189999900027,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4515,8 +4515,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 12",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034518399999683425,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003912809999917499,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4525,8 +4525,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 13",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003435610000082079,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003161389999917219,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4535,8 +4535,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 13",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003486800000018775,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002858140000085996,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4545,8 +4545,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 14",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00039697000001126526,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002792909999982385,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4555,8 +4555,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 14",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003413960000102634,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00029635200000655004,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4565,8 +4565,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 15",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034797900001137805,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00029258600001469404,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4575,8 +4575,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 15",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00035945999999853484,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003170610000040597,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4585,8 +4585,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 16",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003620749999839745,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00031048800001087784,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4595,8 +4595,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 16",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003461860000015804,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002951909999922009,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4605,8 +4605,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 17",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00036187500002426987,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00032720900000526854,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4615,8 +4615,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 17",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00036811600000419276,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002965230000029351,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4625,8 +4625,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 18",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00035285900000303627,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.000300741000003768,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4635,8 +4635,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 18",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00033887299998980325,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003083759999924496,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4645,8 +4645,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 19",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00037989800000559626,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002901699999995344,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4655,8 +4655,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 19",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00035712599999726535,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00029020000000912205,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4665,8 +4665,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 20",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034334100000421586,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00029172300000368523,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4675,8 +4675,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 20",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.000338421000009248,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002991580000042404,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4685,8 +4685,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 21",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00037600999998232965,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002980860000150187,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4695,8 +4695,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 21",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00033710800001074404,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003031050000004143,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4705,8 +4705,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 22",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003489900000062107,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00029744199999015564,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4715,8 +4715,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 22",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00036096300000565407,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.00034098499999402065,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4725,8 +4725,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 23",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00034086499999830266,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002939079999890737,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4735,8 +4735,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 23",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.00033507499999529955,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0002995590000125503,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4745,8 +4745,8 @@
     "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 24",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.0003535199999902261,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0003122420000067905,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   },
   {
@@ -4755,8 +4755,8 @@
     "name": "Direct pages access navigation authentication guards - Scenario Variant 24",
     "priority": "Critical",
     "status": "PASSED",
-    "execution_time": 0.06578973000000587,
-    "timestamp": "2026-12-11 14:15:54",
+    "execution_time": 0.0666285610000159,
+    "timestamp": "2026-12-11 14:31:22",
     "error": ""
   }
 ]
