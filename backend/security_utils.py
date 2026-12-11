@@ -26,11 +26,10 @@ logger = logging.getLogger(__name__)
 
 # ── Known SHA-256 digests for model files ──────────────────────────────────
 # Populate these after your first trusted build by running:
-#   python -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" models/farming_domain_classifier.pkl
+#   python -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" models/crop_recommendation_model.pkl
 #
 # Leave a value as "" to run in warn-only mode for that file.
 KNOWN_MODEL_HASHES: dict[str, str] = {
-    "farming_domain_classifier.pkl": "b37c27dd024bdb94c682e429e91c5710415628e72d2afe228d61af141a77511a",
     "crop_recommendation_model.pkl": "12ddc2eea2f41ed101aaf5753a8a4604c4019b49e09a30453ea17a387b4483ff",
     "crop_recommendation_preprocessors.pkl": "36ce952582ca52883e271b6f24e0fbaa7e45f8e899c71cb754fa268d24b750a0",
     "crop_suitability_preprocessors.pkl": "78cf54a45ac38ff251e102e6be70cacaf44f1c449cd936659aba242f90b1782b",

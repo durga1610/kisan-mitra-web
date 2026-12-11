@@ -649,56 +649,6 @@ def execute_gemini_call(
 # SECTION H — Structured Local Fallbacks
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _local_advisory_fallback(message: str, farm_context: dict) -> dict:
-    """Return a crop-specific advisory from local knowledge when Gemini is unavailable."""
-    crop = ""
-    if farm_context:
-        crop = (farm_context.get("crop") or farm_context.get("plantedCrops", [""])[0]
-                if farm_context.get("plantedCrops") else farm_context.get("crop", ""))
-    crop = (crop or "").lower().strip()
-
-    msg_lower = (message or "").lower()
-
-    # Keyword-based response selection
-    if any(k in msg_lower for k in ["fertilizer", "fertiliser", "khad", "manure"]):
-        advice = (
-            f"For {'your crop' if not crop else crop.title()}, apply balanced NPK (19:19:19) at 2-3 kg/acre "
-            "during the vegetative stage. Switch to phosphorus-rich DAP at flowering, and potash (MOP) "
-            "at fruiting stage. Always apply organic compost (5 tonnes/acre) before sowing."
-        )
-    elif any(k in msg_lower for k in ["pest", "insect", "kida", "bug"]):
-        advice = (
-            f"For {'your crop' if not crop else crop.title()} pest control: spray neem oil (3-5 ml/litre) "
-            "as a preventive. For severe infestation use Imidacloprid (0.3 ml/litre) or Chlorpyrifos. "
-            "Use yellow sticky traps to monitor whitefly populations."
-        )
-    elif any(k in msg_lower for k in ["disease", "blight", "spot", "rot", "wilt"]):
-        advice = (
-            f"For disease management in {'your crop' if not crop else crop.title()}: spray Mancozeb 75% WP "
-            "(2.5 g/litre) or Copper Oxychloride every 10-14 days during humid conditions. "
-            "Remove and destroy infected plant material. Ensure good field drainage."
-        )
-    elif any(k in msg_lower for k in ["water", "irrigation", "rain"]):
-        advice = (
-            "Ensure consistent moisture by scheduling irrigation every 5-7 days in dry weather. "
-            "Use drip irrigation to conserve water. Avoid waterlogging — ensure proper field drainage."
-        )
-    elif any(k in msg_lower for k in ["harvest", "ready", "maturity"]):
-        advice = (
-            f"{'Your crop' if not crop else crop.title()} is typically ready for harvest when the leaves "
-            "start to yellow and dry. Test a sample before full harvest. Harvest in the morning "
-            "to reduce post-harvest moisture loss."
-        )
-    else:
-        advice = (
-            f"For {'your crop' if not crop else crop.title()}: maintain regular field scouting for pest and "
-            "disease symptoms. Apply balanced NPK fertilizer at each growth stage. Ensure adequate water "
-            "supply and use integrated pest management (IPM) practices for sustainable farming."
-        )
-
-    return {"text": advice, "source": "LOCAL_FALLBACK", "warning": "Gemini AI unavailable — local advisory used."}
-
-
 def _local_fertilizer_fallback(crop: str, stage: str) -> dict:
     """Return fertilizer advice from local FERTILIZER_SCHEDULES."""
     from fertilizer_engine import FERTILIZER_SCHEDULES, CATEGORY_FERTILIZER_SCHEDULES, guess_crop_category
@@ -745,22 +695,6 @@ def _local_fertilizer_fallback(crop: str, stage: str) -> dict:
     }
 
 
-def _local_disease_fallback(crop_hint: str) -> dict:
-    """Return disease info from DISEASE_DB based on crop hint."""
-    return {
-        "disease_name": "AI diagnosis unavailable",
-        "confidence": 30.0,
-        "severity": "Medium",
-        "symptoms": "AI diagnosis unavailable. Please ensure your internet connection is active and check API limits.",
-        "treatment": "N/A",
-        "prevention": "N/A",
-        "organic_solution": "N/A",
-        "chemical_solution": "N/A",
-        "source": "LOCAL_FALLBACK",
-        "warning": "Gemini Vision unavailable — local disease database used.",
-    }
-
-
 def _local_crop_recommendations_fallback(state: str, soil: str, water: str) -> list:
     """Return state/soil-appropriate crop recommendations from local profiles."""
     from fertilizer_engine import load_crop_profiles
@@ -800,69 +734,6 @@ def _local_crop_recommendations_fallback(state: str, soil: str, water: str) -> l
 # ─────────────────────────────────────────────────────────────────────────────
 # SECTION I — Public API Functions
 # ─────────────────────────────────────────────────────────────────────────────
-
-def generate_advisory(message: str, farm_context: dict, weather_context: dict,
-                      trigger_reason: str, user_uid: str) -> dict:
-    """
-    AI Advisor Gemini Fallback.
-    Returns structured advisory — NEVER returns None.
-    Priority: Cache → Gemini (with key rotation) → Local Fallback
-    """
-    # 1. Normalized cache lookup
-    cache_key = _make_normalized_cache_key("advisory", message)
-    cached = get_cached_response(cache_key)
-    if cached:
-        return cached
-
-    crop = ""
-    if farm_context:
-        if farm_context.get("plantedCrops"):
-            planted = farm_context["plantedCrops"]
-            crop = (planted[0] if isinstance(planted[0], str) else planted[0].get("cropName", "")) if planted else ""
-        crop = crop or farm_context.get("crop", "")
-
-    # 2. Rate / daily limit check
-    if not check_rate_limit() or not check_and_increment_daily_limit(user_uid):
-        log_fallback_call("advisory", user_uid, crop, "limit_exceeded", message, "LOCAL_FALLBACK", 0, False)
-        return _local_advisory_fallback(message, farm_context)
-
-    # 3. Build prompt
-    prompt = f"""You are an agricultural expert for Indian farmers.
-Farm Details: {json.dumps(farm_context)}
-Current Weather: {json.dumps(weather_context)}
-User Query: {message}
-
-Rules:
-1. Give actionable, practical guidance in 2-4 sentences.
-2. Speak directly to the farmer.
-3. Do not recommend risky chemical dosages. Suggest organic alternatives when unsure.
-4. Do not say "Unsupported crop" or "N/A" or "Data unavailable". Always help.
-
-Response:"""
-
-    start_time = time.time()
-    try:
-        text = execute_gemini_call(prompt, is_vision=False, _module="advisory", _crop=crop)
-        result = {"text": text, "source": "GEMINI_FALLBACK"}
-        latency = int((time.time() - start_time) * 1000)
-        set_cached_response(cache_key, result, query=message, source="GEMINI_FALLBACK")
-        log_fallback_call("advisory", user_uid, crop, trigger_reason, prompt, "GEMINI_FALLBACK", latency, True)
-        return result
-
-    except AllKeysExhaustedException:
-        latency = int((time.time() - start_time) * 1000)
-        logger.warning("[advisory] All Gemini keys exhausted — returning local fallback.")
-        log_fallback_call("advisory", user_uid, crop, "all_keys_exhausted", message, "LOCAL_FALLBACK", latency, False)
-        fb = _local_advisory_fallback(message, farm_context)
-        set_cached_response(cache_key, fb, query=message, source="LOCAL_FALLBACK")
-        return fb
-
-    except Exception as exc:
-        latency = int((time.time() - start_time) * 1000)
-        logger.error("[advisory] Gemini call failed: %s", exc)
-        log_fallback_call("advisory", user_uid, crop, f"error:{exc}", message, "LOCAL_FALLBACK", latency, False)
-        return _local_advisory_fallback(message, farm_context)
-
 
 def generate_fertilizer_advice(crop: str, age: int, stage: str, soil: str, weather: str,
                                 trigger_reason: str, user_uid: str) -> dict:
@@ -938,73 +809,6 @@ Return STRICT JSON only (no markdown wrapper):
         return _local_fertilizer_fallback(crop, stage)
 
 
-def analyze_disease_vision(image_bytes: bytes, crop_hint: str, weather_context: dict,
-                            farm_context: dict, user_uid: str) -> dict:
-    """
-    Disease Detection Gemini Vision Fallback.
-    Returns structured disease info — NEVER returns None.
-    Priority: Cache → Gemini Vision (with key rotation) → Local DISEASE_DB
-    """
-    # 1. Image hash cache
-    image_hash = hashlib.sha256(image_bytes).hexdigest()
-    cache_key = generate_cache_key("disease_vision", image_hash, crop_hint)
-    cached = get_cached_response(cache_key)
-    if cached:
-        return cached
-
-    # 2. Rate / daily limit
-    if not check_rate_limit() or not check_and_increment_daily_limit(user_uid):
-        log_fallback_call("disease", user_uid, crop_hint, "limit_exceeded", f"vision-{crop_hint}", "LOCAL_FALLBACK", 0, False)
-        res = _local_disease_fallback(crop_hint)
-        res["source"] = "LOCAL_FALLBACK"
-        return res
-
-    # 3. Build prompt
-    prompt = f"""Analyze this crop leaf image as an expert plant pathologist.
-Crop hint: {crop_hint}
-Farm details: {json.dumps(farm_context)}
-Current weather: {json.dumps(weather_context)}
-
-Return STRICT JSON only (no markdown wrapper):
-{{
-    "disease_name": "Name of disease or 'Healthy'",
-    "confidence": 85,
-    "severity": "Low" | "Medium" | "High",
-    "symptoms": "Description of observed symptoms",
-    "treatment": "Generic treatment steps",
-    "prevention": "Prevention strategy",
-    "organic_solution": "Organic management solution",
-    "chemical_solution": "Generic chemical category solution"
-}}"""
-
-    start_time = time.time()
-    try:
-        text = execute_gemini_call(prompt, is_vision=True, image_bytes=image_bytes,
-                                   _module="disease_vision", _crop=crop_hint)
-        parsed = json.loads(_clean_json_text(text))
-        parsed["source"] = "GEMINI_SUCCESS"
-        latency = int((time.time() - start_time) * 1000)
-        set_cached_response(cache_key, parsed, query=f"disease vision {crop_hint}", source="GEMINI_SUCCESS")
-        log_fallback_call("disease", user_uid, crop_hint, "vision_fallback", prompt, "GEMINI_SUCCESS", latency, True)
-        return parsed
-
-    except AllKeysExhaustedException:
-        latency = int((time.time() - start_time) * 1000)
-        logger.warning("[disease_vision] All keys exhausted — local DISEASE_DB for crop=%s", crop_hint)
-        log_fallback_call("disease", user_uid, crop_hint, "all_keys_exhausted", f"vision-{crop_hint}", "GEMINI_QUOTA_EXCEEDED", latency, False)
-        res = _local_disease_fallback(crop_hint)
-        res["source"] = "GEMINI_QUOTA_EXCEEDED"
-        return res
-
-    except Exception as exc:
-        latency = int((time.time() - start_time) * 1000)
-        logger.error("[disease_vision] Failed: %s", exc)
-        log_fallback_call("disease", user_uid, crop_hint, f"error:{exc}", f"vision-{crop_hint}", "LOCAL_FALLBACK", latency, False)
-        res = _local_disease_fallback(crop_hint)
-        res["source"] = "LOCAL_FALLBACK"
-        return res
-
-
 def generate_crop_recommendations(state: str, district: str, weather: dict, soil: str,
                                    water: str, land_area: float, market_data: list,
                                    user_uid: str) -> list:
@@ -1074,74 +878,6 @@ Recommend exactly 5 crops. Do NOT output empty list."""
         log_fallback_call("crop_recommendation", user_uid, "Multiple", f"error:{exc}",
                           f"recs-{state}-{district}", "LOCAL_FALLBACK", latency, False)
         return _local_crop_recommendations_fallback(state, soil, water)
-
-
-def verify_leaf_presence(image_bytes: bytes, user_uid: str = "anonymous") -> dict:
-    """
-    Leaf Presence Verification — Gemini Vision.
-    Returns verification result — NEVER blocks CNN pipeline.
-    Priority: Cache → Gemini Vision (with key rotation) → Pass-through (let CNN decide)
-    """
-    image_hash = hashlib.sha256(image_bytes).hexdigest()
-    cache_key = generate_cache_key("leaf_verification", image_hash)
-    cached = get_cached_response(cache_key)
-    if cached:
-        return cached
-
-    # Passthrough default (fail-open: let CNN attempt diagnosis)
-    _passthrough = {
-        "contains_leaf": True,
-        "leaf_confidence": 60.0,
-        "suitable_for_diagnosis": True,
-        "reason": "Gemini verification unavailable — passed to CNN model.",
-        "source": "LOCAL_FALLBACK",
-    }
-
-    if not check_rate_limit():
-        return _passthrough
-
-    if not check_and_increment_daily_limit(user_uid):
-        return _passthrough
-
-    prompt = """Analyze this image and determine:
-"Does this image contain a plant leaf suitable for disease diagnosis?"
-
-Reject: humans, faces, documents, screenshots, buildings, vehicles, animals.
-Accept: plant leaf, crop canopy, plant disease symptoms.
-
-Return STRICT JSON only (no markdown wrapper):
-{
-    "suitable_for_diagnosis": true | false,
-    "contains_leaf": true | false,
-    "leaf_confidence": 0-100,
-    "reason": "Short explanation"
-}"""
-
-    start_time = time.time()
-    try:
-        text = execute_gemini_call(prompt, is_vision=True, image_bytes=image_bytes,
-                                   _module="leaf_verification")
-        cleaned = _clean_json_text(text)
-        parsed = json.loads(cleaned)
-        result = {
-            "contains_leaf": bool(parsed.get("contains_leaf", False)),
-            "leaf_confidence": float(parsed.get("leaf_confidence", 0.0)),
-            "suitable_for_diagnosis": bool(parsed.get("suitable_for_diagnosis", False)),
-            "reason": str(parsed.get("reason", "")),
-            "source": "GEMINI_FALLBACK",
-        }
-        latency = int((time.time() - start_time) * 1000)
-        set_cached_response(cache_key, result, query="leaf verification", source="GEMINI_FALLBACK")
-        log_fallback_call("leaf_verification", user_uid, "Verification", "image_check", prompt, "GEMINI_FALLBACK", latency, True)
-        return result
-
-    except AllKeysExhaustedException:
-        logger.warning("[leaf_verification] All keys exhausted — pass-through to CNN.")
-        return _passthrough
-
-    except Exception as exc:
-        logger.error("[leaf_verification] Failed: %s", exc)
-        return _passthrough
 
 
 def analyze_market_prices(crop: str, state: str, recent_prices: list,
@@ -1228,89 +964,3 @@ def get_key_manager_stats() -> dict:
 def reset_exhausted_keys():
     """Force reset of exhausted key set (e.g., on daily cron or admin trigger)."""
     _KEY_MANAGER.reset_daily()
-
-
-def verify_disease_with_gemini(
-    image_bytes: bytes,
-    crop_cnn: str,
-    disease_cnn: str,
-    weather_context: dict,
-    farm_context: dict,
-    user_uid: str
-) -> dict:
-    """
-    Validates a CNN prediction using Gemini Vision.
-    Returns a dict with:
-      verified_crop: str
-      verified_disease: str
-      agree_with_cnn: bool
-      confidence: float
-      reason: str
-      severity: str
-      symptoms: str
-      treatment: str
-      prevention: str
-      organic_solution: str
-      chemical_solution: str
-      source: str
-    If Gemini is unavailable, returns a dict with {"source": "LOCAL_FALLBACK"} or {"source": "GEMINI_QUOTA_EXCEEDED"}.
-    """
-    import hashlib
-    import time
-
-    # 1. Cache
-    image_hash = hashlib.sha256(image_bytes).hexdigest()
-    cache_key = f"verify_disease:{image_hash}:{crop_cnn}:{disease_cnn}"
-    cached = get_cached_response(cache_key)
-    if cached:
-        return cached
-
-    # 2. Rate Limit & Daily Limit checks
-    if not check_rate_limit() or not check_and_increment_daily_limit(user_uid):
-        log_fallback_call("disease_verify", user_uid, crop_cnn, "limit_exceeded", f"verify-{crop_cnn}", "LOCAL_FALLBACK", 0, False)
-        return {"source": "LOCAL_FALLBACK"}
-
-    # 3. Prompt building
-    prompt = f"""Analyze this crop leaf image as an expert plant pathologist.
-The local CNN model predicted:
-Crop: {crop_cnn}
-Disease: {disease_cnn}
-
-Please independently identify the crop and disease, and evaluate the CNN prediction.
-Return STRICT JSON only (no markdown wrapper, no other text):
-{{
-    "verified_crop": "Name of the crop (e.g., Rice, Tomato, Cotton, Banana, Sugarcane, Maize, or other crop)",
-    "verified_disease": "Name of the disease (e.g., Blast, Early Blight, Late Blight, or 'Healthy' if no disease)",
-    "agree_with_cnn": true | false,
-    "confidence": 85.0,
-    "reason": "Brief explanation of your diagnosis",
-    "severity": "Low" | "Medium" | "High",
-    "symptoms": "Description of observed symptoms",
-    "treatment": "Generic treatment steps",
-    "prevention": "Prevention strategy",
-    "organic_solution": "Organic management solution",
-    "chemical_solution": "Generic chemical category solution"
-}}"""
-
-    start_time = time.time()
-    try:
-        text = execute_gemini_call(prompt, is_vision=True, image_bytes=image_bytes,
-                                   _module="disease_verify", _crop=crop_cnn)
-        parsed = json.loads(_clean_json_text(text))
-        parsed["source"] = "GEMINI_SUCCESS"
-        latency = int((time.time() - start_time) * 1000)
-        set_cached_response(cache_key, parsed, query=f"disease verify {crop_cnn} {disease_cnn}", source="GEMINI_SUCCESS")
-        log_fallback_call("disease_verify", user_uid, crop_cnn, "verify_success", prompt, "GEMINI_SUCCESS", latency, True)
-        return parsed
-
-    except AllKeysExhaustedException:
-        latency = int((time.time() - start_time) * 1000)
-        logger.warning("[disease_verify] All keys exhausted for verification of crop=%s", crop_cnn)
-        log_fallback_call("disease_verify", user_uid, crop_cnn, "all_keys_exhausted", f"verify-{crop_cnn}", "GEMINI_QUOTA_EXCEEDED", latency, False)
-        return {"source": "GEMINI_QUOTA_EXCEEDED"}
-
-    except Exception as exc:
-        latency = int((time.time() - start_time) * 1000)
-        logger.error("[disease_verify] Verification failed: %s", exc)
-        log_fallback_call("disease_verify", user_uid, crop_cnn, f"error:{exc}", f"verify-{crop_cnn}", "LOCAL_FALLBACK", latency, False)
-        return {"source": "LOCAL_FALLBACK"}

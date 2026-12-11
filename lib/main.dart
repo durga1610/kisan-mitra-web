@@ -108,9 +108,17 @@ class _KisanMitraAppState extends State<KisanMitraApp> with WidgetsBindingObserv
         ChangeNotifierProxyProvider<FarmProvider, MarketProvider>(
           create: (_) => MarketProvider(),
           update: (_, farm, market) {
-            final crops = farm.selectedFarm?.plantedCrops.map((c) => c.cropName).toList() ?? [];
-            final state = farm.selectedFarm?.state ?? '';
-            return market!..updateFarmContext(crops, state);
+            final selected = farm.selectedFarm;
+            final crops = selected?.plantedCrops.map((c) => c.cropName).toList() ?? [];
+            final state = selected?.state ?? '';
+            final district = selected?.district ?? '';
+            return market!..updateFarmContext(
+              crops,
+              state,
+              farmDistrict: district,
+              lat: selected?.latitude,
+              lon: selected?.longitude,
+            );
           },
         ),
       ],

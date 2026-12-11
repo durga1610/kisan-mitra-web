@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../data/models/market_price.dart';
 import '../../../../core/repositories/market_repository.dart';
@@ -19,12 +18,15 @@ class MarketProvider extends ChangeNotifier {
   DateTime? _lastUpdated;
   String _searchQuery = '';
   String _selectedCategory = 'All';
-  MarketSortBy _sortBy = MarketSortBy.priceHigh;
+  MarketSortBy _sortBy = MarketSortBy.distance;
   
   List<String> _plantedCrops = [];
   String _farmState = '';
+  String _farmDistrict = '';
+  double? _farmLat;
+  double? _farmLon;
+  bool _hasFarmContext = false;
   Timer? _refreshTimer;
-  final Random _random = Random();
 
   List<MarketPrice> get myCropPrices => _myCropPrices;
   List<MarketPrice> get otherPrices => _otherPrices;
@@ -38,9 +40,9 @@ class MarketProvider extends ChangeNotifier {
   bool get hasPlantedCrops => _plantedCrops.isNotEmpty;
   List<String> get plantedCrops => _plantedCrops;
   String get farmState => _farmState;
+  String get farmDistrict => _farmDistrict;
 
   MarketProvider() {
-    fetchPrices();
     _startPeriodicRefresh();
   }
 
@@ -50,12 +52,28 @@ class MarketProvider extends ChangeNotifier {
     super.dispose();
   }
 
-  void updateFarmContext(List<String> plantedCrops, String farmState) {
-    debugPrint('Farm Context Updated! Crops: $plantedCrops, State: "$farmState"');
-    if (_plantedCrops.join(',') != plantedCrops.join(',') || _farmState != farmState) {
+  void updateFarmContext(
+    List<String> plantedCrops,
+    String farmState, {
+    String farmDistrict = '',
+    double? lat,
+    double? lon,
+  }) {
+    debugPrint('Farm Context Updated! Crops: $plantedCrops, State: "$farmState", District: "$farmDistrict"');
+    final changed = !_hasFarmContext ||
+        _plantedCrops.join(',') != plantedCrops.join(',') ||
+        _farmState != farmState ||
+        _farmDistrict != farmDistrict ||
+        _farmLat != lat ||
+        _farmLon != lon;
+    if (changed) {
+      _hasFarmContext = true;
       _plantedCrops = plantedCrops;
       _farmState = farmState;
-      fetchPrices();
+      _farmDistrict = farmDistrict;
+      _farmLat = lat;
+      _farmLon = lon;
+      fetchPrices(forceRefresh: true);
     } else {
       _applyFilters();
       notifyListeners();
@@ -70,77 +88,23 @@ class MarketProvider extends ChangeNotifier {
 
   int _activeFetchId = 0;
 
-  Future<void> fetchPrices({bool forceRefresh = false}) async {
+  Future<void> fetchPrices({bool forceRefresh = true}) async {
     final currentFetchId = ++_activeFetchId;
     _isLoading = true;
     notifyListeners();
 
     try {
       final newPrices = await _service.getMarketPrices(
-        preferredCrops: _plantedCrops, 
-        preferredState: _farmState, 
-        forceRefresh: forceRefresh,
-        onBackgroundFetchComplete: () async {
-          if (currentFetchId == _activeFetchId) {
-            final updatedPrices = await _service.getMarketPrices(
-              preferredCrops: _plantedCrops, 
-              preferredState: _farmState, 
-              forceRefresh: false,
-            );
-            if (updatedPrices != null && currentFetchId == _activeFetchId) {
-              _isServerDown = false;
-              _isFallbackActive = _service.isFallbackActive;
-              _lastUpdated = _service.lastUpdated;
-              _allPrices = updatedPrices;
-              _applyFilters();
-              notifyListeners();
-            }
-          }
-        },
+        preferredCrops: _plantedCrops,
+        preferredState: _farmState,
+        preferredDistrict: _farmDistrict,
+        lat: _farmLat,
+        lon: _farmLon,
+        forceRefresh: true,
       );
-      
-      // Prevent race condition: only apply if this is the most recent fetch
+
       if (currentFetchId == _activeFetchId) {
-        if (newPrices == null) {
-          // Attempt to load from cache
-          if (_allPrices.isEmpty) {
-            try {
-              final cached = await _service.getMarketPrices(preferredCrops: _plantedCrops, preferredState: _farmState, forceRefresh: false);
-              if (cached != null && cached.isNotEmpty) {
-                _isServerDown = false;
-                _isFallbackActive = true;
-                _lastUpdated = _service.lastUpdated ?? DateTime.now();
-                _allPrices = cached;
-                _applyFilters();
-                return;
-              }
-            } catch (e) {
-              debugPrint('Error loading cached prices on API failure: $e');
-            }
-            _isServerDown = true;
-            _isFallbackActive = false;
-            _allPrices = [];
-            _myCropPrices = [];
-            _otherPrices = [];
-          } else {
-            // Keep existing prices but mark fallback/offline banner active
-            _isServerDown = false;
-            _isFallbackActive = true;
-            _lastUpdated = _service.lastUpdated ?? DateTime.now();
-            _applyFilters();
-          }
-        } else {
-          _isServerDown = false;
-          _isFallbackActive = _service.isFallbackActive;
-          _lastUpdated = _service.lastUpdated;
-          _allPrices = newPrices;
-          _applyFilters();
-        }
-      }
-    } catch (e) {
-      debugPrint('Error fetching market prices: $e');
-      if (currentFetchId == _activeFetchId) {
-        if (_allPrices.isEmpty) {
+        if (newPrices == null || newPrices.isEmpty) {
           _isServerDown = true;
           _isFallbackActive = false;
           _allPrices = [];
@@ -148,10 +112,20 @@ class MarketProvider extends ChangeNotifier {
           _otherPrices = [];
         } else {
           _isServerDown = false;
-          _isFallbackActive = true;
+          _isFallbackActive = false;
           _lastUpdated = _service.lastUpdated ?? DateTime.now();
+          _allPrices = newPrices;
           _applyFilters();
         }
+      }
+    } catch (e) {
+      debugPrint('Error fetching live market prices: $e');
+      if (currentFetchId == _activeFetchId) {
+        _isServerDown = true;
+        _isFallbackActive = false;
+        _allPrices = [];
+        _myCropPrices = [];
+        _otherPrices = [];
       }
     } finally {
       if (currentFetchId == _activeFetchId) {
@@ -199,7 +173,19 @@ class MarketProvider extends ChangeNotifier {
         filtered.sort((a, b) => a.modalPrice.compareTo(b.modalPrice));
         break;
       case MarketSortBy.distance:
-        filtered.sort((a, b) => a.distance.compareTo(b.distance));
+        filtered.sort((a, b) {
+          final aInDist = _farmDistrict.isNotEmpty && a.location.toLowerCase().contains(_farmDistrict.toLowerCase());
+          final bInDist = _farmDistrict.isNotEmpty && b.location.toLowerCase().contains(_farmDistrict.toLowerCase());
+          if (aInDist && !bInDist) return -1;
+          if (!aInDist && bInDist) return 1;
+          final aInState = _farmState.isNotEmpty && a.location.toLowerCase().contains(_farmState.toLowerCase());
+          final bInState = _farmState.isNotEmpty && b.location.toLowerCase().contains(_farmState.toLowerCase());
+          if (aInState && !bInState) return -1;
+          if (!aInState && bInState) return 1;
+          final aDist = a.distance > 0 ? a.distance : 9999.0;
+          final bDist = b.distance > 0 ? b.distance : 9999.0;
+          return aDist.compareTo(bDist);
+        });
         break;
       case MarketSortBy.trend:
         filtered.sort((a, b) => b.trendPercentage.compareTo(a.trendPercentage));

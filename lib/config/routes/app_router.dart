@@ -5,11 +5,9 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/crops/presentation/screens/crops_screen.dart';
 import '../../features/market/presentation/screens/market_screen.dart';
-import '../../features/advisory/presentation/screens/advisory_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/profile_setup/presentation/screens/profile_setup_screen.dart';
 import '../../features/crop_recommendation/presentation/screens/crop_recommendation_screen.dart';
-import '../../features/ai_assistant/presentation/screens/ai_assistant_screen.dart';
 import '../../features/weather/presentation/screens/weather_screen.dart';
 import '../../features/weather/presentation/screens/weekly_forecast_screen.dart';
 import '../../features/weather/data/models/weather_model.dart';
@@ -17,8 +15,6 @@ import '../../features/profit_analyzer/presentation/screens/profit_analyzer_scre
 
 import '../../core/providers/auth_provider.dart';
 import 'package:provider/provider.dart';
-
-import '../../features/advisory/presentation/screens/ai_advisory_screen.dart';
 
 import '../../features/advisory/presentation/screens/fertilizer_screen.dart';
 
@@ -30,12 +26,9 @@ class AppRouter {
   static const String home = '/home';
   static const String crops = '/crops';
   static const String market = '/market';
-  static const String advisory = '/advisory';
-  static const String aiAdvisory = '/ai-advisory';
   static const String profile = '/profile';
   static const String profileSetup = '/profile-setup';
   static const String cropRecommendation = '/crop-recommendation';
-  static const String aiAssistant = '/ai-assistant';
   static const String weatherDashboard = '/weather-dashboard';
   static const String weeklyForecast = '/weekly-forecast';
   static const String profitAnalyzer = '/profit-analyzer';
@@ -110,11 +103,6 @@ class AppRouter {
             builder: (context, state) => const MarketScreen(),
           ),
           GoRoute(
-            path: advisory,
-            name: 'advisory',
-            builder: (context, state) => const AIAdvisoryScreen(),
-          ),
-          GoRoute(
             path: profileSetup,
             name: 'profileSetup',
             builder: (context, state) => const ProfileSetupScreen(),
@@ -123,16 +111,6 @@ class AppRouter {
             path: cropRecommendation,
             name: 'cropRecommendation',
             builder: (context, state) => const CropRecommendationScreen(),
-          ),
-          GoRoute(
-            path: aiAssistant,
-            name: 'aiAssistant',
-            builder: (context, state) => const AIAssistantScreen(),
-          ),
-          GoRoute(
-            path: aiAdvisory,
-            name: 'aiAdvisory',
-            builder: (context, state) => const AIAdvisoryScreen(),
           ),
           GoRoute(
             path: weatherDashboard,

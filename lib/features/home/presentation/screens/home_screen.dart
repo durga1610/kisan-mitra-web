@@ -44,11 +44,15 @@ class _HomeScreenState extends State<HomeScreen> {
 
   bool _isLoading = true;
   String? _error;
+  String? _weatherError;
   WeatherModel? _weatherData;
   String _currentLocationName = 'Detecting location...';
   String? _lastFetchedFarmId;
   double? _lastFetchedLat;
   double? _lastFetchedLon;
+  bool _isFetchingWeather = false;
+  bool _hasAttemptedWeatherFetch = false;
+  bool _weatherFetchScheduled = false;
   Timer? _refreshTimer;
 
   @override
@@ -78,6 +82,10 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _isLoading = true;
       _error = null;
+      _hasAttemptedWeatherFetch = false;
+      _lastFetchedFarmId = null;
+      _lastFetchedLat = null;
+      _lastFetchedLon = null;
     });
 
     try {
@@ -97,20 +105,29 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _fetchWeatherForFarm(FarmModel? farm) async {
-    if (farm == null) return;
+    if (farm == null || _isFetchingWeather) return;
+
+    _isFetchingWeather = true;
+    // Record attempt before awaiting so failed requests are not retriggered by build().
+    _hasAttemptedWeatherFetch = true;
     _lastFetchedFarmId = farm.id;
     _lastFetchedLat = farm.latitude;
     _lastFetchedLon = farm.longitude;
-    
-    try {
-      final district = farm.district;
-      final state = farm.state;
-      final village = farm.village;
-      
-      setState(() {
-        _currentLocationName = '$village, $district';
-      });
 
+    final district = farm.district;
+    final state = farm.state;
+    final village = farm.village;
+    final locationLabel = (village.isNotEmpty && district.isNotEmpty)
+        ? '$village, $district'
+        : (district.isNotEmpty ? district : state);
+
+    if (mounted) {
+      setState(() {
+        _currentLocationName = locationLabel;
+      });
+    }
+
+    try {
       final lang = context.read<LanguageProvider>().currentLanguage;
       WeatherModel weather;
       if (farm.latitude != null && farm.longitude != null) {
@@ -120,44 +137,59 @@ class _HomeScreenState extends State<HomeScreen> {
         debugPrint('[Weather] Coordinates missing for ${farm.name}, using location query fallback');
         weather = await _weatherService.getWeatherForLocation(village, district, state, lang: lang, farmName: farm.name);
       }
-      
-      if (mounted) {
-        setState(() {
-          _weatherData = weather;
-          _error = null;
-        });
+
+      if (!mounted) return;
+      final activeFarm = context.read<FarmProvider>().selectedFarm;
+      if (activeFarm?.id != farm.id ||
+          activeFarm?.latitude != farm.latitude ||
+          activeFarm?.longitude != farm.longitude) {
+        return;
       }
+
+      setState(() {
+        _weatherData = weather;
+        _weatherError = null;
+      });
     } catch (e) {
       debugPrint('Weather fetch error: $e');
+      if (!mounted) return;
+      final activeFarm = context.read<FarmProvider>().selectedFarm;
+      if (activeFarm?.id != farm.id ||
+          activeFarm?.latitude != farm.latitude ||
+          activeFarm?.longitude != farm.longitude) {
+        return;
+      }
+
+      setState(() {
+        _weatherData = null;
+        _weatherError = 'Live weather service unavailable';
+      });
+    } finally {
+      _isFetchingWeather = false;
       if (mounted) {
-        setState(() {
-          _weatherData = null;
-          _error = 'Live weather service unavailable';
-        });
+        setState(() {});
       }
     }
+  }
+
+  void _retryWeatherFetch(FarmModel? farm) {
+    if (farm == null || _isFetchingWeather) return;
+    _hasAttemptedWeatherFetch = false;
+    _lastFetchedFarmId = null;
+    _lastFetchedLat = null;
+    _lastFetchedLon = null;
+    _fetchWeatherForFarm(farm);
   }
 
   void _onFarmSelected(BuildContext context, int index) {
     final farmProvider = Provider.of<FarmProvider>(context, listen: false);
-    farmProvider.selectFarmIndex(index);
-  }
-
-  void _onNavTap(int index) {
-    switch (index) {
-      case 1:
-        context.push(AppRouter.crops);
-        break;
-      case 2:
-        context.push(AppRouter.market);
-        break;
-      case 3:
-        context.push(AppRouter.advisory);
-        break;
-      case 4:
-        context.push(AppRouter.profile);
-        break;
+    if (index != farmProvider.selectedFarmIndex) {
+      setState(() {
+        _weatherData = null;
+        _weatherError = null;
+      });
     }
+    farmProvider.selectFarmIndex(index);
   }
 
   Future<void> _handleLogout() async {
@@ -195,12 +227,17 @@ class _HomeScreenState extends State<HomeScreen> {
     final userModel = userProvider.userModel;
     
     if (selectedFarm != null &&
-        (_lastFetchedFarmId != selectedFarm.id ||
+        !_isFetchingWeather &&
+        !_weatherFetchScheduled &&
+        (!_hasAttemptedWeatherFetch ||
+         _lastFetchedFarmId != selectedFarm.id ||
          _lastFetchedLat != selectedFarm.latitude ||
-         _lastFetchedLon != selectedFarm.longitude ||
-         _weatherData == null)) {
+         _lastFetchedLon != selectedFarm.longitude)) {
+      _weatherFetchScheduled = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _fetchWeatherForFarm(selectedFarm);
+        _weatherFetchScheduled = false;
+        if (!mounted) return;
+        _fetchWeatherForFarm(context.read<FarmProvider>().selectedFarm);
       });
     }
 
@@ -273,6 +310,53 @@ class _HomeScreenState extends State<HomeScreen> {
                           rainChance: _weatherData != null ? '${_weatherData!.rainChance.toInt()}%' : '--%',
                         ),
                       ),
+                      if (_weatherData == null && _weatherError != null) ...[
+                        const SizedBox(height: 10),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: AppColors.error.withValues(alpha: 0.08),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: AppColors.error.withValues(alpha: 0.25)),
+                          ),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.cloud_off_rounded, color: AppColors.error, size: 20),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  _weatherError!.tr(context),
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.error,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              TextButton.icon(
+                                onPressed: _isFetchingWeather
+                                    ? null
+                                    : () => _retryWeatherFetch(selectedFarm),
+                                icon: _isFetchingWeather
+                                    ? const SizedBox(
+                                        width: 14,
+                                        height: 14,
+                                        child: CircularProgressIndicator(strokeWidth: 2),
+                                      )
+                                    : const Icon(Icons.refresh_rounded, size: 16),
+                                label: Text(
+                                  'Retry'.tr(context),
+                                  style: GoogleFonts.poppins(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                       const SizedBox(height: 20),
 
                       // Farm Summary Row

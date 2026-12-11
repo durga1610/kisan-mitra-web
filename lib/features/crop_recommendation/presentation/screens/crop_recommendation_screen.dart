@@ -6,7 +6,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/constants/app_dimensions.dart';
 import '../../../../core/services/firestore_service.dart';
@@ -19,6 +18,7 @@ import '../../../../features/weather/data/models/weather_model.dart';
 import '../../data/recommendation_data.dart';
 import '../../../../core/models/user_model.dart';
 import '../../../../core/models/farm_model.dart';
+import '../../../../core/widgets/plant_crop_dialog.dart';
 
 class CropRecommendationScreen extends StatefulWidget {
   const CropRecommendationScreen({super.key});
@@ -89,7 +89,11 @@ class _CropRecommendationScreenState extends State<CropRecommendationScreen> {
 
     try {
       final lang = Provider.of<LanguageProvider>(context, listen: false).currentLanguage;
-      _weather = await _weatherRepository.getWeatherForLocation(farm.village, farm.district, farm.state, lang: lang);
+      if (farm.latitude != null && farm.longitude != null) {
+        _weather = await _weatherRepository.getWeather(farm.latitude!, farm.longitude!, lang: lang, farmName: farm.name);
+      } else {
+        _weather = await _weatherRepository.getWeatherForLocation(farm.village, farm.district, farm.state, lang: lang, farmName: farm.name);
+      }
       _recommendations = await _recommendationRepository.getRecommendations(farm: farm, weather: _weather!, languageCode: lang);
     } catch (e) {
       debugPrint('Recommendation error: $e');
@@ -118,7 +122,23 @@ class _CropRecommendationScreenState extends State<CropRecommendationScreen> {
 
     if (isPageLoading) {
       return Scaffold(
-        body: Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.onSurface)),
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const CircularProgressIndicator(color: AppColors.primary),
+              const SizedBox(height: 16),
+              Text(
+                'Analyzing soil, weather & ML crop fit...',
+                style: GoogleFonts.poppins(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.75),
+                ),
+              ),
+            ],
+          ),
+        ),
       );
     }
 
@@ -327,6 +347,60 @@ class _CropRecommendationScreenState extends State<CropRecommendationScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 18),
+          const Divider(height: 1),
+          const SizedBox(height: 14),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'Field Area Usage',
+                style: GoogleFonts.poppins(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                decoration: BoxDecoration(
+                  color: farm.isLandFull
+                      ? Colors.orange.withValues(alpha: 0.14)
+                      : AppColors.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  farm.isLandFull
+                      ? 'Field Full'
+                      : '${FarmModel.formatArea(farm.remainingLandArea)} Ac Free',
+                  style: GoogleFonts.poppins(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: farm.isLandFull ? Colors.orange[800] : AppColors.primary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          LinearPercentIndicator(
+            lineHeight: 8.0,
+            percent: farm.landArea > FarmModel.areaEpsilon
+                ? (farm.usedLandArea / farm.landArea).clamp(0.0, 1.0)
+                : 0.0,
+            backgroundColor: AppColors.surfaceVariant,
+            progressColor: farm.isLandFull ? Colors.orange : AppColors.primary,
+            barRadius: const Radius.circular(8),
+            padding: EdgeInsets.zero,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '${FarmModel.formatArea(farm.usedLandArea)} / ${FarmModel.formatArea(farm.landArea)} Acres allocated across ${farm.plantedCrops.length} crop(s)',
+            style: GoogleFonts.poppins(
+              fontSize: 11.5,
+              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),
+            ),
+          ),
         ],
       ),
     );
@@ -371,34 +445,11 @@ class _CropRecommendationCard extends StatelessWidget {
   const _CropRecommendationCard({required this.recommendation, required this.farm});
 
   Future<void> _plantCrop(BuildContext context) async {
-    final cropName = recommendation.cropName;
-    if (farm.preferredCrops.contains(cropName)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$cropName is already planted in your field!'), backgroundColor: Colors.orange),
-      );
-      return;
-    }
-
-    try {
-      final newCrops = List<String>.from(farm.preferredCrops)..add(cropName);
-      final newPlantedCrops = List<PlantedCropModel>.from(farm.plantedCrops)
-        ..add(PlantedCropModel(cropName: cropName, plantedDate: DateTime.now()));
-      await FirebaseFirestore.instance.collection('farms').doc(farm.id).update({
-        'preferredCrops': newCrops,
-        'plantedCrops': newPlantedCrops.map((c) => c.toMap()).toList(),
-      });
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('✅ $cropName added to your field!'), backgroundColor: AppColors.success),
-        );
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to add crop.'.tr(context)), backgroundColor: AppColors.error),
-        );
-      }
-    }
+    await plantCropWithAreaPrompt(
+      context,
+      farm: farm,
+      cropName: recommendation.cropName,
+    );
   }
 
   @override
@@ -497,21 +548,22 @@ class _CropRecommendationCard extends StatelessWidget {
                             ],
                           ),
                           if (recommendation.isLocallyCultivated) ...[
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 6),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(4),
+                                color: AppColors.primary.withValues(alpha: 0.1),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: AppColors.primary.withValues(alpha: 0.25)),
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.location_on, size: 12, color: Theme.of(context).colorScheme.onSurface),
+                                  const Icon(Icons.location_on_rounded, size: 12, color: AppColors.primary),
                                   const SizedBox(width: 4),
                                   Text(
-                                    'Popular in your Region',
-                                    style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
+                                    'Active in Regional Markets',
+                                    style: GoogleFonts.poppins(fontSize: 10.5, fontWeight: FontWeight.w600, color: AppColors.primary),
                                   ),
                                 ],
                               ),
@@ -579,23 +631,50 @@ class _CropRecommendationCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton.icon(
-                    onPressed: () => _plantCrop(context),
-                    icon: const Icon(Icons.add_circle_outline, size: 18),
-                    label: Text(
-                      'Plant this Crop',
-                      style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                      elevation: 0,
-                    ),
-                  ),
+                Builder(
+                  builder: (context) {
+                    final isAlreadyPlanted = farm.hasPlantedCrop(recommendation.cropName);
+                    final existingCrop = farm.getPlantedCrop(recommendation.cropName);
+                    final isFieldFull = !isAlreadyPlanted && farm.isLandFull;
+
+                    final String buttonLabel;
+                    final IconData buttonIcon;
+                    final Color buttonBg;
+                    if (isAlreadyPlanted) {
+                      buttonIcon = Icons.check_circle_outline_rounded;
+                      buttonLabel = existingCrop?.landArea != null
+                          ? 'Planted (${FarmModel.formatArea(existingCrop!.landArea!)} Acres)'
+                          : 'Already Planted';
+                      buttonBg = AppColors.success;
+                    } else if (isFieldFull) {
+                      buttonIcon = Icons.lock_outline_rounded;
+                      buttonLabel = 'Field Full — No Area Left';
+                      buttonBg = Colors.grey.shade600;
+                    } else {
+                      buttonIcon = Icons.add_circle_outline;
+                      buttonLabel = 'Plant this Crop';
+                      buttonBg = AppColors.primary;
+                    }
+
+                    return SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        onPressed: () => _plantCrop(context),
+                        icon: Icon(buttonIcon, size: 18),
+                        label: Text(
+                          buttonLabel,
+                          style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: buttonBg,
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                          elevation: 0,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -689,35 +768,14 @@ class _CustomCropAnalyzerSheetState extends State<_CustomCropAnalyzerSheet> {
 
   Future<void> _plantCustomCrop() async {
     if (_analysis == null) return;
-    
-    final cropName = _analysis!.cropName;
-    if (widget.farm.preferredCrops.contains(cropName)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$cropName is already planted in your field!'), backgroundColor: Colors.orange),
-      );
-      return;
-    }
-
-    try {
-      final newCrops = List<String>.from(widget.farm.preferredCrops)..add(cropName);
-      final newPlantedCrops = List<PlantedCropModel>.from(widget.farm.plantedCrops)
-        ..add(PlantedCropModel(cropName: cropName, plantedDate: DateTime.now()));
-      await FirebaseFirestore.instance.collection('farms').doc(widget.farm.id).update({
-        'preferredCrops': newCrops,
-        'plantedCrops': newPlantedCrops.map((c) => c.toMap()).toList(),
-      });
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('✅ $cropName added to your field!'), backgroundColor: AppColors.success),
-        );
-        Navigator.pop(context); // close bottom sheet
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to add crop.'.tr(context)), backgroundColor: AppColors.error),
-        );
-      }
+    final liveFarm = Provider.of<FarmProvider>(context, listen: false).selectedFarm ?? widget.farm;
+    final planted = await plantCropWithAreaPrompt(
+      context,
+      farm: liveFarm,
+      cropName: _analysis!.cropName,
+    );
+    if (planted && mounted) {
+      Navigator.pop(context); // close bottom sheet after planting
     }
   }
 
@@ -903,23 +961,49 @@ class _CustomCropAnalyzerSheetState extends State<_CustomCropAnalyzerSheet> {
                         )),
                       ],
                       const SizedBox(height: 16),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton.icon(
-                          onPressed: _plantCustomCrop,
-                          icon: const Icon(Icons.add_circle_outline, size: 18),
-                          label: Text(
-                            'Plant this Crop Anyway',
-                            style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                            foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 14),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                            elevation: 0,
-                          ),
-                        ),
+                      Builder(
+                        builder: (context) {
+                          final liveFarm = context.watch<FarmProvider>().selectedFarm ?? widget.farm;
+                          final cropName = _analysis!.cropName;
+                          final isAlreadyPlanted = liveFarm.hasPlantedCrop(cropName);
+                          final isFieldFull = !isAlreadyPlanted && liveFarm.isLandFull;
+
+                          final String label;
+                          final Color bgColor;
+                          final IconData icon;
+                          if (isAlreadyPlanted) {
+                            label = 'Already Planted';
+                            bgColor = AppColors.success;
+                            icon = Icons.check_circle_outline_rounded;
+                          } else if (isFieldFull) {
+                            label = 'Field Full — No Area Left';
+                            bgColor = Colors.grey.shade600;
+                            icon = Icons.lock_outline_rounded;
+                          } else {
+                            label = _analysis!.score >= 40 ? 'Plant this Crop' : 'Plant this Crop Anyway';
+                            bgColor = AppColors.primary;
+                            icon = Icons.add_circle_outline;
+                          }
+
+                          return SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: _plantCustomCrop,
+                              icon: Icon(icon, size: 18),
+                              label: Text(
+                                label,
+                                style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: bgColor,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(vertical: 14),
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                                elevation: 0,
+                              ),
+                            ),
+                          );
+                        },
                       ),
                       const SizedBox(height: 24),
                     ],

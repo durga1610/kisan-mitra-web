@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 class PlantedCropModel {
   final String cropName;
   final DateTime plantedDate;
@@ -58,6 +60,96 @@ class FarmModel {
     this.latitude,
     this.longitude,
   });
+
+  static const double areaEpsilon = 1e-6;
+
+  /// Formats an acre value cleanly up to 2 decimal places without trailing zeros.
+  static String formatArea(double value) {
+    final safe = value.abs() <= areaEpsilon ? 0.0 : value;
+    if ((safe - safe.roundToDouble()).abs() <= areaEpsilon) {
+      return safe.round().toString();
+    }
+    return double.parse(safe.toStringAsFixed(2)).toString();
+  }
+
+  /// Total field area currently allocated across planted crops.
+  double get usedLandArea =>
+      plantedCrops.fold<double>(0.0, (sum, c) => sum + (c.landArea ?? 0.0));
+
+  /// Remaining unallocated field area (clamped at 0).
+  double get remainingLandArea => remainingAreaFor();
+
+  /// Whether the entire field area has been allocated (or field area is unset).
+  bool get isLandFull =>
+      landArea <= areaEpsilon || remainingLandArea <= areaEpsilon;
+
+  PlantedCropModel? getPlantedCrop(String cropName) {
+    final normalized = cropName.trim().toLowerCase();
+    for (final c in plantedCrops) {
+      if (c.cropName.trim().toLowerCase() == normalized) {
+        return c;
+      }
+    }
+    return null;
+  }
+
+  bool hasPlantedCrop(String cropName) {
+    final normalized = cropName.trim().toLowerCase();
+    if (normalized.isEmpty) return false;
+    return plantedCrops.any((c) => c.cropName.trim().toLowerCase() == normalized) ||
+        preferredCrops.any((p) => p.trim().toLowerCase() == normalized);
+  }
+
+  /// Remaining area when optionally excluding an existing crop (e.g. when editing its area).
+  double remainingAreaFor({String? excludingCropName}) {
+    final normalizedExcluded = excludingCropName?.trim().toLowerCase();
+    double usedByOthers = 0.0;
+    for (final c in plantedCrops) {
+      if (normalizedExcluded != null &&
+          c.cropName.trim().toLowerCase() == normalizedExcluded) {
+        continue;
+      }
+      usedByOthers += (c.landArea ?? 0.0);
+    }
+    final remaining = landArea - usedByOthers;
+    return remaining <= areaEpsilon ? 0.0 : math.max(0.0, remaining);
+  }
+
+  /// Validates user-entered crop area against total and remaining field area.
+  /// Returns an error message if invalid, or null when valid.
+  String? validateCropAreaInput(String rawInput, {String? excludingCropName}) {
+    if (landArea <= areaEpsilon) {
+      return 'Field area is not configured. Please update field area first.';
+    }
+
+    final available = remainingAreaFor(excludingCropName: excludingCropName);
+    if (available <= areaEpsilon) {
+      return 'No field area remaining (${formatArea(usedLandArea)} / ${formatArea(landArea)} Acres used). No other crops are allowed.';
+    }
+
+    final trimmed = rawInput.trim();
+    if (trimmed.isEmpty) {
+      return 'Please enter land area in Acres.';
+    }
+
+    final parsed = double.tryParse(trimmed);
+    if (parsed == null || parsed.isNaN || parsed.isInfinite || parsed <= 0) {
+      return 'Please enter a valid area greater than 0 Acres.';
+    }
+
+    if (parsed > landArea + areaEpsilon) {
+      return 'Invalid area: ${formatArea(parsed)} Acres exceeds field area (${formatArea(landArea)} Acres).';
+    }
+
+    if (parsed > available + areaEpsilon) {
+      final usedDisplay = excludingCropName != null
+          ? formatArea(math.max(0.0, landArea - available))
+          : formatArea(usedLandArea);
+      return 'Invalid area: only ${formatArea(available)} Acres available out of ${formatArea(landArea)} Acres ($usedDisplay Acres used).';
+    }
+
+    return null;
+  }
 
   Map<String, dynamic> toMap() {
     return {

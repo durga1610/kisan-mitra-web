@@ -82,12 +82,18 @@ class RecommendationRepository {
       }
     }
 
-    // Check local market prices non-blockingly (bypasses after 800ms if live API fetch is slow)
+    // Check local market prices non-blockingly (bypasses after 2500ms if live API fetch is slow)
     List<String> uniqueMarketCrops = [];
     try {
       final marketPrices = await MarketRepository()
-          .getMarketPrices(preferredState: farm.state)
-          .timeout(const Duration(milliseconds: 800), onTimeout: () => null);
+          .getMarketPrices(
+            preferredCrops: farm.plantedCrops.map((c) => c.cropName).toList(),
+            preferredState: farm.state,
+            preferredDistrict: farm.district,
+            lat: farm.latitude,
+            lon: farm.longitude,
+          )
+          .timeout(const Duration(milliseconds: 2500), onTimeout: () => null);
       if (marketPrices != null) {
         uniqueMarketCrops = marketPrices.map((p) => p.cropName).toSet().toList();
       }
@@ -107,6 +113,8 @@ class RecommendationRepository {
             'ownerId': farm.ownerId,
             'name': farm.name,
             'location': '${farm.village}, ${farm.district}, ${farm.state}',
+            'district': farm.district,
+            'state': farm.state,
             'soilType': farm.soilType,
             'waterAvailability': farm.waterAvailability,
             'landArea': farm.landArea,
@@ -267,8 +275,20 @@ class RecommendationRepository {
         Uri.parse('${ApiConfig.customAiBackendUrl}/api/v1/crops/regional-suitability'),
         headers: await _getHeaders(),
         body: jsonEncode({
-          'farmId': farm.id,
+          'farmId': farm.id ?? 'default',
           'cropName': cropName,
+          'farm': {
+            'id': farm.id,
+            'ownerId': farm.ownerId,
+            'name': farm.name,
+            'location': '${farm.village}, ${farm.district}, ${farm.state}',
+            'district': farm.district,
+            'state': farm.state,
+            'soilType': farm.soilType,
+            'waterAvailability': farm.waterAvailability,
+            'landArea': farm.landArea,
+            'plantedCrops': farm.plantedCrops.map((c) => c.cropName).toList(),
+          },
         }),
       ).timeout(const Duration(seconds: 45));
       

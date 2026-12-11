@@ -35,7 +35,7 @@ def test_knowledge_importer_suite():
 
     # Setup temporary directory for test output
     temp_dir = tempfile.mkdtemp(prefix="kisan_importer_test_")
-    importer = KnowledgeImporter()
+    importer = KnowledgeImporter(target_dir=temp_dir)
 
     try:
         # 1. Test HTML Guide Import

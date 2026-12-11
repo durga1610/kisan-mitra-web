@@ -15,10 +15,6 @@ from fastapi.testclient import TestClient
 
 # Import the app and the real dependency function we want to override
 import os
-# Enable filename bypass so tests that rely on filename-based disease
-# matching (e.g. apple_scab.jpg) continue to work (F-09 gate is off
-# by default in production; tests run in development mode).
-os.environ.setdefault("KISAN_ALLOW_FILENAME_BYPASS", "1")
 os.environ.setdefault("APP_ENV", "development")
 os.environ.setdefault("TESTING", "1")
 

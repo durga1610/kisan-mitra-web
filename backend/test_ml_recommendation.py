@@ -74,25 +74,6 @@ def test_endpoints():
         assert "suitabilityScore" in r
         assert isinstance(r["suitabilityScore"], float)
 
-    print("\nTesting chatbot recommendation query...")
-    chat_payload = {
-        "message": "what crop can I plan for next season in my farm",
-        "language": "en",
-        "farm": {
-            "id": "farm_1",
-            "name": "Green Acres"
-        }
-    }
-    response = client.post("/api/v1/advisory/chat", json=chat_payload)
-    print("Chat Status:", response.status_code)
-    print("Chat response:")
-    print(response.json()["text"])
-    assert response.status_code == 200
-    text = response.json()["text"].lower()
-    assert "recommended crops" in text
-    assert "best choice" in text
-    assert "reason" in text
-
     print("\nAll tests passed successfully!")
 
 if __name__ == "__main__":

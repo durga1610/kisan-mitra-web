@@ -62,22 +62,7 @@ def test_scenarios():
     assert len(res5["warnings"]) > 0
     assert any("Heavy rainfall expected" in w for w in res5["warnings"])
 
-    # Scenario 6: Disease Positive Scenario (High Severity)
-    # The default farm in SQLite has a mock Cotton Leaf Curl Virus with High severity
-    print("\nScenario 6: Disease Positive (High Severity Curl Virus on Cotton)")
-    f_ctx_db = {
-        "soilType": "Black Soil",
-        "waterAvailability": "High",
-        "plantedCrops": [{"cropName": "Cotton", "plantedDate": (now - timedelta(days=70)).isoformat()}]
-    }
-    res6 = get_fertilizer_recommendation("default", "Cotton", f_ctx_db, w_ctx)
-    print(json.dumps(res6, indent=2))
-    # Warnings must contain disease stress warning
-    assert any("Disease stress detected" in w for w in res6["warnings"])
-    # Cotton Flowering recommendation contains Urea (Nitrogen), so dosage should be halved/reduced
-    assert "Reduced due to disease stress" in res6["dosage"] or "Reduce by 50%" in res6["dosage"]
-
-    print("\nAll 6 verification scenarios passed successfully!")
+    print("\nAll 5 verification scenarios passed successfully!")
 
 if __name__ == "__main__":
     test_scenarios()

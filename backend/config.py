@@ -14,26 +14,11 @@ if not DB_PATH:
     else:
         DB_PATH = os.path.join(_BASE, "app_data.db")
 
-# Phase 2: Dataset Path configs
-DATASET_V2_DIR = os.getenv("KISAN_DATASET_V2_PATH")
-if not DATASET_V2_DIR:
-    if os.path.isdir("/var/data"):
-        DATASET_V2_DIR = "/var/data/dataset_v2"
-    else:
-        DATASET_V2_DIR = os.path.join(_BASE, "dataset_v2")
-
-HARD_CASES_DIR = os.getenv("KISAN_HARD_CASES_PATH")
-if not HARD_CASES_DIR:
-    if os.path.isdir("/var/data"):
-        HARD_CASES_DIR = "/var/data/hard_cases"
-    else:
-        HARD_CASES_DIR = os.path.join(_BASE, "hard_cases")
-
-# Auto-create directory structure on import
-for directory in [os.path.dirname(DB_PATH), DATASET_V2_DIR, HARD_CASES_DIR]:
-    if directory:
-        try:
-            os.makedirs(directory, exist_ok=True)
-        except Exception:
-            # Squelch permissions errors during early import/startup if directories aren't immediately writable
-            pass
+# Auto-create database parent directory on import
+_db_dir = os.path.dirname(DB_PATH)
+if _db_dir:
+    try:
+        os.makedirs(_db_dir, exist_ok=True)
+    except Exception:
+        # Squelch permissions errors during early import/startup if directory isn't immediately writable
+        pass

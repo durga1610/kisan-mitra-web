@@ -175,6 +175,11 @@ class _LoginScreenState extends State<LoginScreen>
       if (userCreds != null && mounted) {
         await _proceedToHome();
       }
+    } on FirebaseAuthException catch (e) {
+      if (mounted) {
+        final msg = e.message ?? e.code;
+        AppUtils.showSnackBar(context, 'Google Sign-In failed: $msg', isError: true);
+      }
     } catch (e) {
       if (mounted) AppUtils.showSnackBar(context, 'Google Sign-In failed: $e', isError: true);
     } finally {

@@ -26,14 +26,6 @@ class QuickActionsGrid extends StatelessWidget {
 
   static const _actions = [
     _QuickAction(
-      label: 'AI Assistant',
-      icon: Icons.auto_awesome_outlined,
-      color: Color(0xFF2E7D32),
-      bgColor: Color(0xFFE8F5E9),
-      route: AppRouter.aiAssistant,
-    ),
-
-    _QuickAction(
       label: 'Fertilizer',
       icon: Icons.grass_rounded,
       color: AppColors.secondary,
@@ -55,13 +47,6 @@ class QuickActionsGrid extends StatelessWidget {
       route: AppRouter.market,
     ),
     _QuickAction(
-      label: 'AI Advisory',
-      icon: Icons.support_agent_rounded,
-      color: Color(0xFF1976D2),
-      bgColor: Color(0xFFE3F2FD),
-      route: AppRouter.aiAdvisory,
-    ),
-    _QuickAction(
       label: 'Profit',
       icon: Icons.account_balance_wallet_outlined,
       color: Color(0xFFE65100),
@@ -73,8 +58,8 @@ class QuickActionsGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
-    final crossAxisCount = width > 900 ? 6 : (width > 600 ? 4 : 3);
-    final childAspectRatio = width > 900 ? 2.2 : (width > 600 ? 1.8 : 1.75);
+    final crossAxisCount = width > 600 ? 4 : 2;
+    final childAspectRatio = width > 900 ? 2.4 : (width > 600 ? 1.8 : 2.1);
 
     return GridView.builder(
       shrinkWrap: true,

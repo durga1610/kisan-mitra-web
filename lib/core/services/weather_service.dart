@@ -7,6 +7,7 @@ import '../../features/weather/data/models/weather_model.dart';
 import 'firestore_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'location_service.dart';
+import '../repositories/weather_repository.dart';
 
 class _CachedWeatherEntry {
   final WeatherModel weather;
@@ -91,32 +92,8 @@ class WeatherService {
       debugPrint('[Weather] API request started');
       final apiKey = await _getApiKey();
       if (apiKey == 'YOUR_OPENWEATHER_API_KEY' || apiKey.trim().isEmpty) {
-        debugPrint('[Weather] Placeholder API Key detected. Returning mock weather data.');
-        String cityName = farmName ?? 'Chembarambakam, Tiruvallur';
-        if (farmName == null || farmName.isEmpty) {
-          try {
-            final url = Uri.parse('https://nominatim.openstreetmap.org/reverse?format=json&lat=$lat&lon=$lon&zoom=18&addressdetails=1');
-            final response = await http.get(url, headers: {
-              'User-Agent': 'KisanMitraApp/1.0',
-            }).timeout(const Duration(seconds: 3));
-            if (response.statusCode == 200) {
-              final data = json.decode(response.body);
-              final address = data['address'] as Map<String, dynamic>?;
-              if (address != null) {
-                final village = address['village'] ?? address['suburb'] ?? address['town'] ?? address['city'] ?? '';
-                final district = address['state_district'] ?? address['county'] ?? address['city_district'] ?? '';
-                if (village.isNotEmpty && district.isNotEmpty) {
-                  cityName = '$village, $district';
-                } else if (district.isNotEmpty) {
-                  cityName = district;
-                }
-              }
-            }
-          } catch (e) {
-            debugPrint('[Weather] Reverse geocoding failed: $e');
-          }
-        }
-        final weather = WeatherModel.mock(cityName: cityName);
+        debugPrint('[Weather] Placeholder OpenWeather API key; delegating to live WeatherRepository (backend / Open-Meteo).');
+        final weather = await WeatherRepository().getWeather(lat, lon, lang: lang, farmName: farmName);
         _inMemoryCache[memKey] = _CachedWeatherEntry(weather, DateTime.now());
         return weather;
       }

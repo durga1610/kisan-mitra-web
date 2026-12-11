@@ -107,6 +107,7 @@ class UserProvider extends ChangeNotifier {
           name: firestoreName,
           phone: firebaseUser.phoneNumber ?? '+91 18001234567',
           email: firebaseUser.email ?? 'farmer@example.com',
+          profileImageUrl: firebaseUser.photoURL,
           location: 'Local Farm',
           updatedAt: DateTime.now(),
         );

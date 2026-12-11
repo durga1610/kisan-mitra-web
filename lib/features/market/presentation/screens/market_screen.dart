@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../core/providers/farm_provider.dart';
 import '../providers/market_provider.dart';
 import '../widgets/market_card.dart';
 
@@ -57,42 +55,14 @@ class _MarketScreenContentState extends State<_MarketScreenContent> with SingleT
               style: GoogleFonts.poppins(fontWeight: FontWeight.w700, fontSize: 18, color: Colors.white),
             ),
             const SizedBox(width: 8),
-            if (!provider.isFallbackActive)
-              FadeTransition(
-                opacity: _pulseController,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: Colors.red.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.red.withValues(alpha: 0.5)),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 6,
-                        height: 6,
-                        decoration: const BoxDecoration(
-                          color: Colors.red,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 4),
-                      Text(
-                        'LIVE',
-                        style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.red),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            if (provider.isFallbackActive)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            FadeTransition(
+              opacity: _pulseController,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: Colors.amber.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: Colors.amber.withValues(alpha: 0.5)),
+                  color: Colors.greenAccent.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: Colors.lightGreenAccent.withValues(alpha: 0.7)),
                 ),
                 child: Row(
                   children: [
@@ -100,18 +70,19 @@ class _MarketScreenContentState extends State<_MarketScreenContent> with SingleT
                       width: 6,
                       height: 6,
                       decoration: const BoxDecoration(
-                        color: Colors.amber,
+                        color: Colors.lightGreenAccent,
                         shape: BoxShape.circle,
                       ),
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'CACHED',
-                      style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.amber.shade800),
+                      'LIVE',
+                      style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                   ],
                 ),
               ),
+            ),
           ],
         ),
         actions: [
@@ -124,7 +95,6 @@ class _MarketScreenContentState extends State<_MarketScreenContent> with SingleT
       body: Column(
         children: [
           _buildSearchAndFilter(context, provider),
-          if (provider.isFallbackActive) _buildFallbackBanner(context, provider),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () => provider.fetchPrices(forceRefresh: true),
@@ -139,11 +109,41 @@ class _MarketScreenContentState extends State<_MarketScreenContent> with SingleT
   }
 
   Widget _buildSearchAndFilter(BuildContext context, MarketProvider provider) {
+    final locLabel = [
+      if (provider.farmDistrict.isNotEmpty) provider.farmDistrict,
+      if (provider.farmState.isNotEmpty) provider.farmState,
+    ].join(', ');
     return Container(
-      color: Colors.white,
+      color: Theme.of(context).cardColor,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       child: Column(
         children: [
+          if (locLabel.isNotEmpty) ...[
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: AppColors.primary.withValues(alpha: 0.2)),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.location_on_rounded, size: 16, color: AppColors.primary),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      'Markets sorted for your farm: $locLabel',
+                      style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           // Search Bar
           TextField(
             onChanged: provider.setSearchQuery,
@@ -222,7 +222,7 @@ class _MarketScreenContentState extends State<_MarketScreenContent> with SingleT
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Text(
-              provider.isFallbackActive ? 'Market Prices for Your Crops' : 'Live Prices for Your Crops',
+              'Live Prices for Your Crops',
               style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface),
             ),
           ),
@@ -330,7 +330,7 @@ class _MarketScreenContentState extends State<_MarketScreenContent> with SingleT
             ),
             const SizedBox(height: 8),
             Text(
-              'Market data could not be loaded. This may be a temporary connectivity issue. Please tap Retry.',
+              'Live AGMARKNET market prices could not be loaded right now. Please tap Retry.',
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 14,
@@ -355,10 +355,6 @@ class _MarketScreenContentState extends State<_MarketScreenContent> with SingleT
         ),
       ),
     );
-  }
-
-  Widget _buildFallbackBanner(BuildContext context, MarketProvider provider) {
-    return const SizedBox.shrink();
   }
 
   void _showSortBottomSheet(BuildContext context, MarketProvider provider) {

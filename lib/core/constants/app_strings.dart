@@ -38,7 +38,6 @@ class AppStrings {
   static const String farmer = 'Farmer';
   static const String myFarm = 'My Farm';
   static const String todayWeather = "Today's Weather";
-  static const String cropHealth = 'Crop Health';
   static const String marketPrice = 'Market Price';
   static const String alerts = 'Alerts';
   static const String quickActions = 'Quick Actions';
@@ -49,12 +48,10 @@ class AppStrings {
   static const String home = 'Home';
   static const String crops = 'Crops';
   static const String market = 'Market';
-  static const String advisory = 'Advisory';
   static const String profile = 'Profile';
 
   // Quick Actions
   static const String addCrop = 'Add Crop';
-  static const String scanDisease = 'Scan Disease';
   static const String soilTest = 'Soil Test';
   static const String weather = 'Weather';
   static const String irrigation = 'Irrigation';

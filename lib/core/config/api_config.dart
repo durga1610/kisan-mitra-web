@@ -15,10 +15,13 @@ class ApiConfig {
   static const String geminiVisionModel = 'gemini-2.5-flash';
 
   // Custom AI Backend URL
-  // Default to Render production URL for Web/Release, or 10.0.2.2:8000 for Android emulator
+  // Uses CUSTOM_AI_BACKEND_URL if set; local FastAPI in Web debug mode, Render in Release, or 10.0.2.2:8000 for Android emulator
   static String get customAiBackendUrl {
     const customUrl = String.fromEnvironment('CUSTOM_AI_BACKEND_URL');
     if (customUrl.isNotEmpty) return customUrl;
+    if (kIsWeb && !kReleaseMode) {
+      return 'http://127.0.0.1:8000';
+    }
     if (kIsWeb || kReleaseMode) {
       return 'https://kisan-mitra-backend-v2.onrender.com';
     }
@@ -31,12 +34,4 @@ class ApiConfig {
 
   // Toggle to completely disable Firebase Storage upload/download attempts
   static const bool enableFirebaseStorage = bool.fromEnvironment('ENABLE_FIREBASE_STORAGE', defaultValue: false);
-
-  // AI Assistant System Prompt
-  static const String assistantSystemPrompt = '''
-You are "Kisan Mitra AI", a highly professional agricultural assistant for Indian farmers.
-Your goal is to provide concise, direct, and context-aware answers to the farmer's questions.
-
-CRITICAL: Keep your response short and answer the question directly. Do NOT include any unwanted sections, templates (like Farm Analysis, Risk Assessment, Weather Impact, Confidence Score), boilerplate introduction, or unrelated information unless the user explicitly asks for a full report or analysis. For example, if a user asks a simple question (e.g., "best crop for red soil"), answer with the recommended crops and a brief explanation in 1-2 sentences.
-''';
 }

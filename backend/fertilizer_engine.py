@@ -5,7 +5,6 @@ from datetime import datetime
 from typing import Dict, List, Optional, Any
 
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "app_data.db")
-DOCS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "documents")
 
 STAGE_THRESHOLDS = {
     "tomato": {"vegetative": 30, "flowering": 60},
@@ -506,51 +505,8 @@ def parse_fertilizer_file(crop_name: str) -> dict:
     }
     
     c = crop_name.lower()
-    
-    # 1. Check if a crop-specific fertilizer text file exists first
-    if "paddy" in c or "rice" in c:
-        filename = "rice_fertilizer.txt"
-    elif "corn" in c or "maize" in c:
-        filename = "maize_fertilizer.txt"
-    elif "tomato" in c:
-        filename = "tomato_fertilizer.txt"
-    elif "cotton" in c:
-        filename = "cotton_fertilizer.txt"
-    elif "wheat" in c:
-        filename = "wheat_fertilizer.txt"
-    elif "potato" in c:
-        filename = "potato_fertilizer.txt"
-    else:
-        filename = f"{c.replace(' ', '_')}_fertilizer.txt"
-        
-    filepath = os.path.join(DOCS_DIR, filename)
-    if os.path.exists(filepath):
-        try:
-            with open(filepath, "r", encoding="utf-8") as f:
-                content = f.read()
-            lines = content.split("\n")
-            for line in lines:
-                if ":" in line:
-                    key, val = line.split(":", 1)
-                    key_clean = key.strip().lower()
-                    val_clean = val.strip()
-                    if "vegetative" in key_clean:
-                        data["Vegetative"] = val_clean
-                    elif "flowering" in key_clean:
-                        data["Flowering"] = val_clean
-                    elif "fruiting" in key_clean or "maturity" in key_clean:
-                        data["Fruiting"] = val_clean
-                    elif "dosage" in key_clean:
-                        data["Dosage"] = val_clean
-                    elif "method" in key_clean:
-                        data["Method"] = val_clean
-                    elif "precautions" in key_clean:
-                        data["Precautions"] = val_clean
-            return data
-        except Exception as e:
-            print(f"[FertilizerEngine] Error parsing file '{filename}': {e}")
-            
-    # 2. Check crop_profiles second if no specific text file exists
+
+    # Check crop_profiles for structured fertilizer schedule
     profiles = load_crop_profiles()
     if c in profiles and "fertilizer_schedule" in profiles[c]:
         prof = profiles[c]
@@ -632,33 +588,8 @@ def get_fertilizer_recommendation(
     # 2. Get Weather, Soil contexts
     weather_ctx = get_weather_context(farm_id, weather_context)
     soil_ctx = get_soil_context(farm_id, farm_context)
-    
-    # 3. Retrieve Latest Disease history for the crop
-    latest_disease = None
-    disease_severity = "None"
-    if os.path.exists(DB_PATH):
-        try:
-            conn = sqlite3.connect(DB_PATH)
-            conn.row_factory = sqlite3.Row
-            cursor = conn.cursor()
-            cursor.execute(
-                "SELECT crop_name, disease_name, severity FROM disease_history WHERE farm_id = ? ORDER BY timestamp DESC",
-                (farm_id,)
-            )
-            rows = cursor.fetchall()
-            conn.close()
-            
-            for row in rows:
-                db_crop = row["crop_name"].lower()
-                target_crop = crop_name.lower()
-                if db_crop in target_crop or target_crop in db_crop or (target_crop == "rice" and "paddy" in db_crop) or (target_crop == "paddy" and "rice" in db_crop):
-                    latest_disease = row["disease_name"]
-                    disease_severity = row["severity"]
-                    break
-        except Exception as e:
-            print(f"[FertilizerEngine] SQLite error querying disease: {e}")
-            
-    # 4. Parse Base Recommendations
+
+    # 3. Parse Base Recommendations
     crop_key = crop_name.lower().strip()
     if "paddy" in crop_key or "rice" in crop_key:
         crop_key = "rice"
@@ -806,22 +737,7 @@ def get_fertilizer_recommendation(
     rain_fc = weather_ctx["rainfall_forecast"].lower()
     if "heavy" in rain_fc or "rain" in rain_fc:
         warnings.append("Heavy rainfall expected within 24 hours. Delay fertilizer application to avoid nutrient loss.")
-        
-    # Disease based adjustments
-    # If high severity disease, halve Nitrogen dosage and trigger warning
-    is_nitrogen = any(n in fertilizer_name.lower() for n in ["urea", "npk", "ammonium"]) or "nitrogen" in base_recommendation.lower()
-    if latest_disease and disease_severity.lower() == "high":
-        warnings.append("Disease stress detected. Focus on disease control before applying additional nitrogen.")
-        if is_nitrogen:
-            # try to parse numeric dosage and cut in half
-            # e.g. "25 kg/acre" -> "12.5 kg/acre (Reduced due to disease stress)"
-            try:
-                parts = dosage.split(" ")
-                num_val = float(parts[0])
-                dosage = f"{num_val / 2.0} {parts[1]} (Reduced due to disease stress)"
-            except Exception:
-                dosage = f"{dosage} (Reduce by 50% due to disease stress)"
-                
+
     # Flatten the complete fertilizer schedule across all stages
     schedule = []
     for stg, entries in schedule_source.items():

@@ -164,7 +164,9 @@ class _MarketCardState extends State<MarketCard> with SingleTickerProviderStateM
                                 const SizedBox(width: 3),
                                 Expanded(
                                   child: Text(
-                                    '${widget.price.location} • ${widget.price.distance} km',
+                                    widget.price.distance > 0
+                                        ? '${widget.price.location} • ${widget.price.distance.toStringAsFixed(1)} km'
+                                        : widget.price.location,
                                     style: GoogleFonts.poppins(fontSize: 10, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
                                     overflow: TextOverflow.ellipsis,
                                   ),

@@ -1,12 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:http_parser/http_parser.dart';
 import 'package:http/http.dart' as http;
 import 'package:firebase_auth/firebase_auth.dart';
 import '../config/api_config.dart';
 import '../models/farm_model.dart';
 import '../../features/weather/data/models/weather_model.dart';
-import '../repositories/advisory_repository.dart';
 import '../repositories/recommendation_repository.dart';
 
 class GeminiService {
@@ -22,34 +20,6 @@ class GeminiService {
       'Content-Type': 'application/json',
       if (token != null) 'Authorization': 'Bearer $token',
     };
-  }
-
-  Future<void> _initModel() async {
-    // Dummy initialization method for compatibility
-  }
-
-  Future<Map<String, String>> getResponse(String message) async {
-    return AdvisoryRepository().getResponse(
-      message: message,
-      languageCode: languageCode,
-      selectedFarm: selectedFarm,
-      weather: weather,
-    );
-  }
-
-  Future<String> generateAdvisory({
-    required String crop,
-    required String soil,
-    required String location,
-    required String weather,
-  }) async {
-    return AdvisoryRepository().generateAdvisory(
-      crop: crop,
-      soil: soil,
-      location: location,
-      weather: weather,
-      languageCode: languageCode,
-    );
   }
 
   Future<String> generateRecommendationReasoning({
@@ -90,37 +60,6 @@ class GeminiService {
     return jsonEncode(jsonList);
   }
 
-  Future<String> generateDailyGuidance({
-    required String cropName,
-    required int cropAgeDays,
-    required String state,
-    required String soilType,
-    String? plantingDate,
-    double? farmSize,
-    String? waterAvailability,
-    String? weatherCondition,
-    double? temperature,
-    double? humidity,
-    double? rainfallForecast,
-    double? windSpeed,
-  }) async {
-    return AdvisoryRepository().generateDailyGuidance(
-      cropName: cropName,
-      cropAgeDays: cropAgeDays,
-      state: state,
-      soilType: soilType,
-      languageCode: languageCode,
-      plantingDate: plantingDate,
-      farmSize: farmSize,
-      waterAvailability: waterAvailability,
-      weatherCondition: weatherCondition,
-      temperature: temperature,
-      humidity: humidity,
-      rainfallForecast: rainfallForecast,
-      windSpeed: windSpeed,
-    );
-  }
-
   static Future<String?> checkCropSuitability(String cropName, FarmModel farm) async {
     try {
       final response = await http.post(
@@ -154,7 +93,7 @@ class GeminiService {
     return null;
   }
 
-  static Future<Map<String, dynamic>?> validateCropSuitability(String cropName, String farmId) async {
+  static Future<Map<String, dynamic>?> validateCropSuitability(String cropName, String farmId, {FarmModel? farm}) async {
     try {
       final response = await http.post(
         Uri.parse('${ApiConfig.customAiBackendUrl}/api/v1/crops/validate-before-planting'),
@@ -162,6 +101,19 @@ class GeminiService {
         body: jsonEncode({
           'farmId': farmId,
           'cropName': cropName,
+          if (farm != null)
+            'farm': {
+              'id': farm.id,
+              'ownerId': farm.ownerId,
+              'name': farm.name,
+              'location': '${farm.village}, ${farm.district}, ${farm.state}',
+              'district': farm.district,
+              'state': farm.state,
+              'soilType': farm.soilType,
+              'waterAvailability': farm.waterAvailability,
+              'landArea': farm.landArea,
+              'plantedCrops': farm.plantedCrops.map((c) => c.cropName).toList(),
+            },
         }),
       ).timeout(const Duration(seconds: 60));
 

@@ -164,18 +164,17 @@ class _FertilizerScreenState extends State<FertilizerScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Apply balanced NPK fertilizer (19:19:19) at 2.5 kg/acre. '
-                          'Supplement with organic farmyard manure for soil health.',
-                          style: GoogleFonts.poppins(fontSize: 13, color: Colors.grey[700]),
+                          'Unable to fetch fertilizer schedule from the backend right now.',
+                          style: GoogleFonts.poppins(fontSize: 13, color: Colors.red[700]),
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Tap refresh to load personalized advice.',
-                          style: GoogleFonts.poppins(
-                            fontSize: 12,
-                            color: Theme.of(context).colorScheme.primary,
-                            fontStyle: FontStyle.italic,
-                          ),
+                        const SizedBox(height: 8),
+                        TextButton.icon(
+                          onPressed: () {
+                            setState(() => _isLoading = true);
+                            _loadRecommendations();
+                          },
+                          icon: const Icon(Icons.refresh_rounded, size: 18),
+                          label: const Text('Retry'),
                         ),
                       ],
                     ),

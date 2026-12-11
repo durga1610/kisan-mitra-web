@@ -52,24 +52,24 @@ class MarketPricesCard extends StatelessWidget {
         }).toList();
 
         if (matches.isNotEmpty) {
-          // Prioritize matches that are in the user's state
+          // Prioritize matches in user's district first, then state, then nearest distance
           matches.sort((a, b) {
-             bool aInState = provider.farmState.isNotEmpty && a.location.toLowerCase().contains(provider.farmState.toLowerCase());
-             bool bInState = provider.farmState.isNotEmpty && b.location.toLowerCase().contains(provider.farmState.toLowerCase());
-             if (aInState && !bInState) return -1;
-             if (!aInState && bInState) return 1;
-             return 0;
+            final aDistMatch = provider.farmDistrict.isNotEmpty && a.location.toLowerCase().contains(provider.farmDistrict.toLowerCase());
+            final bDistMatch = provider.farmDistrict.isNotEmpty && b.location.toLowerCase().contains(provider.farmDistrict.toLowerCase());
+            if (aDistMatch && !bDistMatch) return -1;
+            if (!aDistMatch && bDistMatch) return 1;
+            final aInState = provider.farmState.isNotEmpty && a.location.toLowerCase().contains(provider.farmState.toLowerCase());
+            final bInState = provider.farmState.isNotEmpty && b.location.toLowerCase().contains(provider.farmState.toLowerCase());
+            if (aInState && !bInState) return -1;
+            if (!aInState && bInState) return 1;
+            final aKm = a.distance > 0 ? a.distance : 9999.0;
+            final bKm = b.distance > 0 ? b.distance : 9999.0;
+            return aKm.compareTo(bKm);
           });
 
           final bestMatch = matches.first;
-          bool isOutOfState = provider.farmState.isNotEmpty && !bestMatch.location.toLowerCase().contains(provider.farmState.toLowerCase());
-
-          if (isOutOfState) {
-            myCropTiles.add(_EmptyMarketTile(cropName: cropName, farmState: provider.farmState));
-          } else {
-            if (uniqueMyCrops.add(bestMatch.cropName)) {
-              myCropTiles.add(_MarketTile(item: bestMatch));
-            }
+          if (uniqueMyCrops.add(bestMatch.cropName)) {
+            myCropTiles.add(_MarketTile(item: bestMatch));
           }
         } else {
           myCropTiles.add(_EmptyMarketTile(cropName: cropName, farmState: provider.farmState));
@@ -168,7 +168,9 @@ class _MarketTile extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  item.marketName.tr(context),
+                  item.distance > 0
+                      ? '${item.marketName} • ${item.location} (${item.distance.toStringAsFixed(0)} km)'
+                      : '${item.marketName} • ${item.location}',
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7),

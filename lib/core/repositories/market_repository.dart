@@ -1,9 +1,6 @@
-import 'dart:math';
-import 'package:flutter/widgets.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../config/api_config.dart';
 import '../../features/market/data/models/market_price.dart';
@@ -13,51 +10,8 @@ class MarketRepository {
   factory MarketRepository() => _instance;
   MarketRepository._internal();
 
-  final Random _random = Random();
   bool isFallbackActive = false;
   DateTime? lastUpdated;
-  bool _isFetchingBackground = false;
-
-  List<double> _generateHistoricalPrices(double basePrice, int days) {
-    List<double> prices = [];
-    double currentPrice = basePrice;
-    for (int i = 0; i < days; i++) {
-      // Fluctuate by -5% to +5%
-      currentPrice = currentPrice * (1 + ((_random.nextDouble() * 10) - 5) / 100);
-      prices.insert(0, currentPrice);
-    }
-    return prices;
-  }
-
-  String _capitalize(String text) {
-    if (text.isEmpty) return text;
-    return text.split(' ').map((word) {
-      if (word.isEmpty) return word;
-      return word.substring(0, 1).toUpperCase() + word.substring(1).toLowerCase();
-    }).join(' ');
-  }
-
-  String _normalizeState(String state) {
-    String s = state.toLowerCase().replaceAll(' ', '').replaceAll('_', '');
-    if (s.contains('andhra')) return 'Andhra Pradesh';
-    if (s.contains('tamil')) return 'Tamil Nadu';
-    if (s.contains('uttarp')) return 'Uttar Pradesh';
-    if (s.contains('madhyap')) return 'Madhya Pradesh';
-    if (s.contains('bengal')) return 'West Bengal';
-    if (s.contains('himachal')) return 'Himachal Pradesh';
-    if (s.contains('arunachal')) return 'Arunachal Pradesh';
-    if (s.contains('maharashtra')) return 'Maharashtra';
-    if (s.contains('karnataka')) return 'Karnataka';
-    if (s.contains('kerala')) return 'Kerala';
-    if (s.contains('gujarat')) return 'Gujarat';
-    if (s.contains('telangana')) return 'Telangana';
-    if (s.contains('punjab')) return 'Punjab';
-    if (s.contains('haryana')) return 'Haryana';
-    if (s.contains('rajasthan')) return 'Rajasthan';
-    if (s.contains('bihar')) return 'Bihar';
-    if (s.contains('odisha') || s.contains('orissa')) return 'Odisha';
-    return _capitalize(state.trim());
-  }
 
   static String normalizeCrop(String crop) {
     String c = crop.toLowerCase().trim();
@@ -74,80 +28,25 @@ class MarketRepository {
     return crop.substring(0, 1).toUpperCase() + crop.substring(1).toLowerCase();
   }
 
-  Future<List<MarketPrice>?> _getLocalCache() async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final cachedData = prefs.getString('market_prices_cache');
-    
-      if (cachedData != null && cachedData.isNotEmpty) {
-        if (kDebugMode) {
-          print('Loaded prices INSTANTLY from local SharedPreferences cache.');
-        }
-        isFallbackActive = prefs.getString('market_prices_cache_is_fallback') == 'true';
-        final lastUpdatedStr = prefs.getString('market_prices_cache_last_updated');
-        if (lastUpdatedStr != null && lastUpdatedStr.isNotEmpty) {
-          lastUpdated = DateTime.tryParse(lastUpdatedStr);
-        } else {
-          lastUpdated = DateTime.now();
-        }
-        final List<dynamic> decodedList = jsonDecode(cachedData);
-        final List<MarketPrice> cachedPrices = decodedList.map((data) => MarketPrice.fromJson(data, data['id'] ?? UniqueKey().toString())).toList();
-        return _processBestPrices(cachedPrices);
-      }
-    } catch (e) {
-      if (kDebugMode) print('Local cache read error: $e');
-    }
-    return null;
-  }
-
   Future<List<MarketPrice>?> getMarketPrices({
-    List<String>? preferredCrops, 
-    String? preferredState, 
+    List<String>? preferredCrops,
+    String? preferredState,
+    String? preferredDistrict,
+    double? lat,
+    double? lon,
     bool forceRefresh = false,
     VoidCallback? onBackgroundFetchComplete,
   }) async {
-    try {
-      if (!forceRefresh) {
-        final cached = await _getLocalCache();
-        if (cached != null) {
-          if (!_isFetchingBackground) {
-            _isFetchingBackground = true;
-            _fetchLiveApiAndUpdateCache(preferredCrops, preferredState).then((_) {
-               _isFetchingBackground = false;
-               if (onBackgroundFetchComplete != null) {
-                 onBackgroundFetchComplete();
-               }
-            }).catchError((e) {
-               _isFetchingBackground = false;
-               if (kDebugMode) print('Background API fetch failed: $e');
-            });
-          }
-          return cached;
-        }
-      }
-
-      if (kDebugMode) print('Cache empty or failed, performing blocking Live API fetch...');
-      final livePrices = await _fetchLiveApiAndUpdateCache(preferredCrops, preferredState);
-      if (livePrices != null) {
-        return livePrices;
-      }
-      
-      final cached = await _getLocalCache();
-      if (cached != null) {
-        debugPrint('[MarketRepository] Live fetch failed, fell back to local cache.');
-        return cached;
-      }
-      return null;
-    } catch (e) {
-      if (kDebugMode) {
-        print('Error fetching market prices: $e');
-      }
-      final cached = await _getLocalCache();
-      return cached;
-    }
+    return _fetchLiveApiPrices(preferredCrops, preferredState, preferredDistrict, lat, lon);
   }
 
-  Future<List<MarketPrice>?> _fetchLiveApiAndUpdateCache(List<String>? preferredCrops, String? preferredState) async {
+  Future<List<MarketPrice>?> _fetchLiveApiPrices(
+    List<String>? preferredCrops,
+    String? preferredState,
+    String? preferredDistrict,
+    double? lat,
+    double? lon,
+  ) async {
     final msw = Stopwatch()..start();
     try {
       final token = await FirebaseAuth.instance.currentUser?.getIdToken(false);
@@ -162,18 +61,32 @@ class MarketRepository {
       if (preferredState != null && preferredState.trim().isNotEmpty) {
         queryParams['state'] = preferredState.trim();
       }
+      if (preferredDistrict != null && preferredDistrict.trim().isNotEmpty) {
+        queryParams['district'] = preferredDistrict.trim();
+      }
+      if (preferredCrops != null && preferredCrops.isNotEmpty) {
+        final cleaned = preferredCrops.map((c) => c.trim()).where((c) => c.isNotEmpty).toList();
+        if (cleaned.isNotEmpty) {
+          queryParams['crops'] = cleaned.join(',');
+        }
+      }
+      if (lat != null && lon != null) {
+        queryParams['lat'] = lat.toString();
+        queryParams['lon'] = lon.toString();
+      }
 
       final uri = Uri.parse('${ApiConfig.customAiBackendUrl}/api/v1/market/prices').replace(queryParameters: queryParams);
-      debugPrint('[PERF] [MarketRepository] Before http.get(/api/v1/market/prices) | t=${msw.elapsedMilliseconds} ms');
-      final response = await http.get(uri, headers: headers).timeout(const Duration(seconds: 45));
-      debugPrint('[PERF] [MarketRepository] After http.get(/api/v1/market/prices) | t=${msw.elapsedMilliseconds} ms | Status: ${response.statusCode}');
+      debugPrint('[PERF] [MarketRepository] Before live http.get(/api/v1/market/prices) | t=${msw.elapsedMilliseconds} ms');
+      final response = await http.get(uri, headers: headers).timeout(const Duration(seconds: 35));
+      debugPrint('[PERF] [MarketRepository] After live http.get(/api/v1/market/prices) | t=${msw.elapsedMilliseconds} ms | Status: ${response.statusCode}');
 
       if (response.statusCode == 200) {
-        debugPrint('[PERF] [MarketRepository] Before jsonDecode | t=${msw.elapsedMilliseconds} ms');
         final data = jsonDecode(response.body);
-        debugPrint('[PERF] [MarketRepository] After jsonDecode | t=${msw.elapsedMilliseconds} ms');
-        isFallbackActive = data['isFallback'] ?? false;
-        
+        if (data['isFallback'] == true || data['source'] == 'LOCAL_CACHE') {
+          return null;
+        }
+        isFallbackActive = false;
+
         final lastUpdatedStr = data['lastUpdated'];
         if (lastUpdatedStr != null) {
           lastUpdated = DateTime.tryParse(lastUpdatedStr);
@@ -182,11 +95,19 @@ class MarketRepository {
         }
 
         final List<dynamic> records = data['records'] ?? [];
+        if (records.isEmpty) {
+          return null;
+        }
         final List<MarketPrice> fetchedPrices = records.map<MarketPrice>((record) {
           double modalPrice = double.tryParse(record['modal_price'].toString()) ?? 0.0;
           double minPrice = double.tryParse(record['min_price'].toString()) ?? 0.0;
           double maxPrice = double.tryParse(record['max_price'].toString()) ?? 0.0;
-          
+
+          final rawHistory = record['historical_prices'];
+          final List<double> parsedHistory = rawHistory is List
+              ? rawHistory.map((e) => double.tryParse(e.toString()) ?? modalPrice).toList()
+              : const [];
+
           return MarketPrice(
             id: record['id']?.toString() ?? UniqueKey().toString(),
             marketName: record['market']?.toString() ?? 'Unknown Market',
@@ -196,30 +117,17 @@ class MarketRepository {
             minPrice: minPrice,
             maxPrice: maxPrice,
             trendPercentage: (modalPrice - minPrice) / (minPrice == 0 ? 1 : minPrice) * 10,
-            distance: _random.nextDouble() * 300,
-            updatedTime: DateTime.tryParse(record['arrival_date']?.toString() ?? '') ?? DateTime.now(),
+            distance: double.tryParse((record['distance'] ?? record['distance_km'] ?? 0).toString()) ?? 0.0,
+            updatedTime: _parseArrivalDate(record['arrival_date']?.toString()) ?? DateTime.now(),
             category: _inferCategory(record['commodity']?.toString() ?? ''),
             cropIcon: _inferIcon(record['commodity']?.toString() ?? ''),
-            aiAdvice: record['ai_advice']?.toString() ?? 'Market trends are currently stable based on API data.',
+            aiAdvice: record['ai_advice']?.toString() ?? 'Live AGMARKNET mandi pricing near your farm location.',
             bestTimeToSell: 'Consult Local APMC',
             weatherImpact: 'Neutral',
-            historicalPrices: _generateHistoricalPrices(modalPrice, 7),
-            isAiEstimate: record['is_ai_estimate'] ?? false,
+            historicalPrices: parsedHistory,
+            isAiEstimate: false,
           );
         }).toList();
-
-        if (fetchedPrices.isNotEmpty) {
-          try {
-            final prefs = await SharedPreferences.getInstance();
-            final itemsToCache = fetchedPrices.take(50).toList();
-            final List<Map<String, dynamic>> serializedList = itemsToCache.map((p) => p.toJson()).toList();
-            await prefs.setString('market_prices_cache', jsonEncode(serializedList));
-            await prefs.setString('market_prices_cache_is_fallback', isFallbackActive.toString());
-            await prefs.setString('market_prices_cache_last_updated', lastUpdated?.toIso8601String() ?? '');
-          } catch(e) {
-            if (kDebugMode) print('Error saving to local cache: $e');
-          }
-        }
 
         return _processBestPrices(fetchedPrices);
       } else {
@@ -233,25 +141,57 @@ class MarketRepository {
     }
   }
 
+  DateTime? _parseArrivalDate(String? raw) {
+    if (raw == null || raw.trim().isEmpty) return null;
+    final iso = DateTime.tryParse(raw.trim());
+    if (iso != null) return iso;
+    final parts = raw.trim().split('/');
+    if (parts.length == 3) {
+      final d = int.tryParse(parts[0]);
+      final m = int.tryParse(parts[1]);
+      final y = int.tryParse(parts[2]);
+      if (d != null && m != null && y != null) {
+        return DateTime(y, m, d);
+      }
+    }
+    return null;
+  }
+
   String _inferCategory(String cropName) {
-    cropName = cropName.toLowerCase();
-    if (['wheat', 'rice', 'jowar', 'bajra', 'maize'].contains(cropName)) return 'Grains';
-    if (['onion', 'tomato', 'potato', 'cabbage', 'brinjal'].contains(cropName)) return 'Vegetables';
-    if (['cotton', 'sugarcane', 'soybean', 'turmeric'].contains(cropName)) return 'Cash Crops';
-    if (['apple', 'banana', 'mango', 'orange', 'grapes'].contains(cropName)) return 'Fruits';
-    return 'Other';
+    final c = cropName.toLowerCase();
+    if (c.contains('wheat') || c.contains('rice') || c.contains('paddy') || c.contains('jowar') || c.contains('bajra') || c.contains('maize') || c.contains('corn') || c.contains('ragi') || c.contains('millet')) {
+      return 'Grains';
+    }
+    if (c.contains('onion') || c.contains('tomato') || c.contains('potato') || c.contains('cabbage') || c.contains('brinjal') || c.contains('chilli') || c.contains('chili') || c.contains('beans') || c.contains('gourd') || c.contains('bhindi') || c.contains('carrot') || c.contains('peas') || c.contains('cauliflower')) {
+      return 'Vegetables';
+    }
+    if (c.contains('cotton') || c.contains('sugarcane') || c.contains('soya') || c.contains('turmeric') || c.contains('groundnut') || c.contains('mustard') || c.contains('sesame')) {
+      return 'Cash Crops';
+    }
+    if (c.contains('apple') || c.contains('banana') || c.contains('mango') || c.contains('orange') || c.contains('grape') || c.contains('papaya') || c.contains('guava') || c.contains('pomegranate')) {
+      return 'Fruits';
+    }
+    return 'Vegetables';
   }
 
   String _inferIcon(String cropName) {
-    cropName = cropName.toLowerCase();
-    if (cropName.contains('wheat')) return '🌾';
-    if (cropName.contains('rice') || cropName.contains('paddy')) return '🍚';
-    if (cropName.contains('onion')) return '🧅';
-    if (cropName.contains('tomato')) return '🍅';
-    if (cropName.contains('potato')) return '🥔';
-    if (cropName.contains('cotton')) return '☁️';
-    if (cropName.contains('apple')) return '🍎';
-    if (cropName.contains('mango')) return '🥭';
+    final c = cropName.toLowerCase();
+    if (c.contains('wheat')) return '🌾';
+    if (c.contains('rice') || c.contains('paddy')) return '🍚';
+    if (c.contains('onion')) return '🧅';
+    if (c.contains('tomato')) return '🍅';
+    if (c.contains('potato')) return '🥔';
+    if (c.contains('cotton')) return '☁️';
+    if (c.contains('apple')) return '🍎';
+    if (c.contains('mango')) return '🥭';
+    if (c.contains('banana')) return '🍌';
+    if (c.contains('papaya')) return '🍈';
+    if (c.contains('guava')) return '🍏';
+    if (c.contains('chilli') || c.contains('chili')) return '🌶️';
+    if (c.contains('brinjal')) return '🍆';
+    if (c.contains('groundnut') || c.contains('peanut')) return '🥜';
+    if (c.contains('maize') || c.contains('corn')) return '🌽';
+    if (c.contains('sugarcane')) return '🎋';
     return '🌱';
   }
 

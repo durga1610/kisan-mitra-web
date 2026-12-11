@@ -11,6 +11,7 @@ import '../../../../core/models/farm_model.dart';
 import '../../../../core/localization/app_translations.dart';
 import '../../../../core/services/firestore_service.dart';
 import '../../../../core/services/gemini_service.dart';
+import '../../../../core/widgets/plant_crop_dialog.dart';
 import '../../../../features/profile_setup/presentation/screens/profile_setup_screen.dart';
 
 class CropsScreen extends StatelessWidget {
@@ -38,10 +39,8 @@ class CropsScreen extends StatelessWidget {
 
     final totalLand = farm.landArea;
     final cropsCount = farm.plantedCrops.length;
-    double usedLand = 0.0;
-    for (var c in farm.plantedCrops) {
-      usedLand += (c.landArea ?? 0.0);
-    }
+    final usedLand = farm.usedLandArea;
+    final remainingLand = farm.remainingLandArea;
 
     return Scaffold(
       
@@ -63,7 +62,7 @@ class CropsScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildLandSummary(context, totalLand, usedLand),
+            _buildLandSummary(context, totalLand, usedLand, remainingLand, farm.isLandFull),
             const SizedBox(height: 32),
             _buildSectionTitle(context, 'Active Cultivations'.tr(context)),
             const SizedBox(height: 16),
@@ -83,31 +82,49 @@ class CropsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildLandSummary(BuildContext context, double totalLand, double usedLand) {
+  Widget _buildLandSummary(
+    BuildContext context,
+    double totalLand,
+    double usedLand,
+    double remainingLand,
+    bool isLandFull,
+  ) {
     return Row(
       children: [
         Expanded(
-          child: _buildSummaryItem(context,
+          child: _buildSummaryItem(
+            context,
             'Total Land'.tr(context),
-            '$totalLand ${'Acres'.tr(context)}',
+            '${FarmModel.formatArea(totalLand)} ${'Acres'.tr(context)}',
             Icons.landscape_rounded,
             AppColors.earth,
           ),
         ),
         const SizedBox(width: 16),
         Expanded(
-          child: _buildSummaryItem(context,
+          child: _buildSummaryItem(
+            context,
             'Used Land'.tr(context),
-            '$usedLand ${'Acres'.tr(context)}',
+            '${FarmModel.formatArea(usedLand)} ${'Acres'.tr(context)}',
             Icons.pie_chart_rounded,
-            AppColors.primary,
+            isLandFull ? Colors.orange : AppColors.primary,
+            subtitle: isLandFull
+                ? 'Field Full (0 Ac free)'
+                : '${FarmModel.formatArea(remainingLand)} Ac free',
           ),
         ),
       ],
     );
   }
 
-  Widget _buildSummaryItem(BuildContext context, String label, String value, IconData icon, Color color) {
+  Widget _buildSummaryItem(
+    BuildContext context,
+    String label,
+    String value,
+    IconData icon,
+    Color color, {
+    String? subtitle,
+  }) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -128,6 +145,17 @@ class CropsScreen extends StatelessWidget {
           const SizedBox(height: 16),
           Text(label, style: GoogleFonts.poppins(fontSize: 12, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7))),
           Text(value, style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface)),
+          if (subtitle != null) ...[
+            const SizedBox(height: 2),
+            Text(
+              subtitle,
+              style: GoogleFonts.poppins(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+            ),
+          ],
         ],
       ),
     );
@@ -140,22 +168,42 @@ class CropsScreen extends StatelessWidget {
     );
   }
 
+  int _cycleDaysForCrop(String cropName) {
+    final c = cropName.toLowerCase();
+    if (c.contains('tomato')) return 90;
+    if (c.contains('rice') || c.contains('paddy')) return 130;
+    if (c.contains('cotton')) return 165;
+    if (c.contains('wheat')) return 125;
+    if (c.contains('maize') || c.contains('corn')) return 100;
+    if (c.contains('potato')) return 100;
+    if (c.contains('sugarcane')) return 330;
+    if (c.contains('mustard')) return 110;
+    if (c.contains('soy')) return 100;
+    if (c.contains('banana')) return 320;
+    if (c.contains('mango')) return 150;
+    if (c.contains('grape')) return 140;
+    return 120;
+  }
+
   Widget _buildCropProgressCard(BuildContext context, PlantedCropModel crop, double totalLand, int cropsCount, FarmModel farm) {
     final landArea = crop.landArea ?? (cropsCount > 0 ? totalLand / cropsCount : 0.0);
 
     final now = DateTime.now();
     final daysSincePlanted = now.difference(crop.plantedDate).inDays;
-    
-    // Calculate simple mock progress assuming 120 days cycle
-    final cycleDays = 120;
+
+    final cycleDays = _cycleDaysForCrop(crop.cropName);
     double progress = daysSincePlanted / cycleDays;
     if (progress > 1.0) progress = 1.0;
     if (progress < 0.0) progress = 0.0;
 
     String stage = 'Seedling'.tr(context);
-    if (progress > 0.8) stage = 'Harvesting'.tr(context);
-    else if (progress > 0.5) stage = 'Fruiting'.tr(context);
-    else if (progress > 0.2) stage = 'Vegetative'.tr(context);
+    if (progress > 0.8) {
+      stage = 'Harvesting'.tr(context);
+    } else if (progress > 0.5) {
+      stage = 'Fruiting'.tr(context);
+    } else if (progress > 0.2) {
+      stage = 'Vegetative'.tr(context);
+    }
 
     final estHarvest = crop.plantedDate.add(Duration(days: cycleDays));
 
@@ -187,14 +235,14 @@ class CropsScreen extends StatelessWidget {
                       style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface),
                     ),
                     Text(
-                      '${landArea.toStringAsFixed(1)} ${'Acres'.tr(context)} • $stage',
+                      '${FarmModel.formatArea(landArea)} ${'Acres'.tr(context)} • $stage',
                       style: GoogleFonts.poppins(fontSize: 12, color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
                     ),
                   ],
                 ),
               ),
 
-              _buildHealthBadge(context, 'Good'.tr(context)),
+              _buildStageBadge(context, stage),
               IconButton(
                 icon: const Icon(Icons.edit, size: 18),
                 onPressed: () => _editLandArea(context, crop, farm),
@@ -243,15 +291,20 @@ class CropsScreen extends StatelessWidget {
     ).animate().fadeIn().slideX(begin: 0.1, end: 0);
   }
 
-  Widget _buildHealthBadge(BuildContext context, String status) {
-    final isGood = status == 'Good' || status == 'Good'.tr(context);
-    final color = isGood ? AppColors.success : Colors.orange;
+  Widget _buildStageBadge(BuildContext context, String stage) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: AppColors.success.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Text(
-        status,
-        style: GoogleFonts.poppins(fontSize: 10, fontWeight: FontWeight.w700, color: color),
+        stage,
+        style: GoogleFonts.poppins(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          color: AppColors.success,
+        ),
       ),
     );
   }
@@ -287,7 +340,7 @@ class CropsScreen extends StatelessWidget {
           const SizedBox(height: 20),
           ...farm.plantedCrops.map((crop) {
             final landArea = crop.landArea ?? (farm.plantedCrops.isNotEmpty ? farm.landArea / farm.plantedCrops.length : 0.0);
-            final percentage = farm.landArea > 0 ? landArea / farm.landArea : 0.0;
+            final percentage = (farm.landArea > 0 ? landArea / farm.landArea : 0.0).clamp(0.0, 1.0);
             return Padding(
               padding: const EdgeInsets.only(bottom: 16),
               child: Column(
@@ -297,7 +350,7 @@ class CropsScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(crop.cropName, style: GoogleFonts.poppins(fontSize: 12)),
-                      Text('${landArea.toStringAsFixed(1)} Ac (${(percentage * 100).toInt()}%)',
+                      Text('${FarmModel.formatArea(landArea)} Ac (${(percentage * 100).toInt()}%)',
                           style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600)),
                     ],
                   ),
@@ -320,67 +373,9 @@ class CropsScreen extends StatelessWidget {
   }
 
   Future<void> _editLandArea(BuildContext context, PlantedCropModel crop, FarmModel farm) async {
-    final TextEditingController _controller = TextEditingController(text: crop.landArea?.toString() ?? '');
-    
-    await showDialog(
+    await showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Edit Land Area'.tr(context)),
-        content: TextField(
-          controller: _controller,
-          keyboardType: TextInputType.number,
-          decoration: InputDecoration(
-            labelText: 'Land Area (Acres)'.tr(context),
-            border: const OutlineInputBorder(),
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text('Cancel'.tr(context)),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              final val = double.tryParse(_controller.text);
-              if (val != null && val > 0 && farm.id != null) {
-                double currentUsedLand = 0;
-                for (var c in farm.plantedCrops) {
-                  if (c.cropName.toLowerCase() != crop.cropName.toLowerCase()) {
-                    currentUsedLand += (c.landArea ?? 0.0);
-                  }
-                }
-                if (currentUsedLand + val > farm.landArea) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Not enough land! Available: ${(farm.landArea - currentUsedLand).toStringAsFixed(1)} Acres'),
-                      backgroundColor: AppColors.error,
-                    ),
-                  );
-                  return;
-                }
-                
-                // Update in Firestore
-                final index = farm.plantedCrops.indexOf(crop);
-                if (index != -1) {
-                  final newCrops = List<PlantedCropModel>.from(farm.plantedCrops);
-                  newCrops[index] = PlantedCropModel(
-                    cropName: crop.cropName,
-                    plantedDate: crop.plantedDate,
-                    landArea: val,
-                  );
-                  await FirestoreService().setData(
-                    path: 'farms/${farm.id}',
-                    data: {'plantedCrops': newCrops.map((c) => c.toMap()).toList()},
-                    merge: true,
-                  );
-                }
-              }
-              if (context.mounted) Navigator.pop(context);
-            },
-            child: Text('Save'.tr(context)),
-          ),
-        ],
-      ),
+      builder: (_) => _EditLandAreaDialog(crop: crop, farm: farm),
     );
   }
   Future<void> _deleteCrop(BuildContext context, PlantedCropModel crop, FarmModel farm) async {
@@ -421,263 +416,486 @@ class CropsScreen extends StatelessWidget {
   }
 
   Future<void> _addCustomCrop(BuildContext context, FarmModel farm) async {
-    final TextEditingController _nameController = TextEditingController();
-    final TextEditingController _areaController = TextEditingController();
-    bool _isChecking = false;
-    
-    await showDialog(
+    if (farm.landArea <= FarmModel.areaEpsilon) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Field area is not set. Please update your field area in Profile before planting.'),
+          backgroundColor: AppColors.error,
+        ),
+      );
+      return;
+    }
+
+    if (farm.isLandFull) {
+      await showFieldFullDialog(context, farm: farm);
+      return;
+    }
+
+    final submitted = await showDialog<_CustomCropValidatedInput>(
       context: context,
       barrierDismissible: false,
-      builder: (dialogContext) => StatefulBuilder(
-        builder: (context, setState) {
-          return AlertDialog(
-            title: Text('Add Custom Crop'.tr(context), style: GoogleFonts.poppins(fontWeight: FontWeight.bold)),
-            content: Column(
+      builder: (_) => _AddCustomCropDialog(farm: farm),
+    );
+    if (submitted == null || !context.mounted) return;
+
+    if (submitted.validationResult == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not validate crop suitability with backend. Please check connection and retry.'),
+          backgroundColor: AppColors.error,
+        ),
+      );
+      return;
+    }
+
+    final cropName = submitted.cropName;
+    final allocatedArea = submitted.allocatedArea;
+    final validationResult = submitted.validationResult!;
+    final bool isSuitable = validationResult['suitable'] ?? true;
+    final int score = validationResult['score'] ?? 100;
+    final List<dynamic> reasons = validationResult['reasons'] ?? [];
+    final List<dynamic> alternatives = validationResult['alternatives'] ?? [];
+
+    final proceed = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (confirmContext) {
+        final Color scoreColor = isSuitable ? AppColors.success : Colors.orange;
+        return AlertDialog(
+          title: Row(
+            children: [
+              Icon(
+                isSuitable ? Icons.check_circle_outline_rounded : Icons.warning_amber_rounded,
+                color: scoreColor,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isSuitable ? 'AI Crop Suitability: Suitable' : 'AI Crop Suitability Warning',
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 16),
+                ),
+              ),
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextField(
-                  controller: _nameController,
-                  enabled: !_isChecking,
-                  decoration: InputDecoration(
-                    labelText: 'Crop Name'.tr(context),
-                    hintText: 'e.g. Tomato, Mango'.tr(context),
-                    border: const OutlineInputBorder(),
-                    prefixIcon: const Icon(Icons.eco_rounded),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: scoreColor.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        isSuitable ? 'Suitable' : 'Not Recommended',
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.bold,
+                          color: scoreColor,
+                        ),
+                      ),
+                      Text(
+                        'Score: $score%',
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.bold,
+                          color: scoreColor,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 16),
-                TextField(
-                  controller: _areaController,
-                  keyboardType: TextInputType.number,
-                  enabled: !_isChecking,
-                  decoration: InputDecoration(
-                    labelText: 'Land Area (Acres)'.tr(context),
-                    border: const OutlineInputBorder(),
-                    prefixIcon: const Icon(Icons.landscape_rounded),
-                  ),
+                Text(
+                  'Suitability Factors:',
+                  style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 12),
                 ),
-                if (_isChecking) ...[
-                  const SizedBox(height: 20),
-                  const CircularProgressIndicator(),
-                  const SizedBox(height: 8),
-                  Text('AI is analyzing crop suitability...', style: GoogleFonts.poppins(fontSize: 12, color: AppColors.primary)),
+                const SizedBox(height: 6),
+                ...reasons.map((r) => Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('• ', style: TextStyle(fontWeight: FontWeight.bold)),
+                      Expanded(
+                        child: Text(
+                          r.toString(),
+                          style: GoogleFonts.poppins(fontSize: 12),
+                        ),
+                      ),
+                    ],
+                  ),
+                )),
+                if (!isSuitable && alternatives.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    'Recommended Alternatives:',
+                    style: GoogleFonts.poppins(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  ...alternatives.map((alt) => Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.eco_rounded, size: 14, color: Colors.green),
+                        const SizedBox(width: 6),
+                        Text(
+                          alt.toString(),
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )),
                 ]
               ],
             ),
-            actions: [
-              if (!_isChecking)
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text('Cancel'.tr(context)),
-                ),
-              if (!_isChecking)
-                ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                  ),
-                  onPressed: () async {
-                    final cropName = _nameController.text.trim();
-                    final val = double.tryParse(_areaController.text);
-                    if (cropName.isNotEmpty && farm.id != null) {
-                      double currentUsedLand = 0;
-                      for (var c in farm.plantedCrops) {
-                        currentUsedLand += (c.landArea ?? 0.0);
-                      }
-                      final requiredLand = val ?? 0.0;
-                      if (currentUsedLand + requiredLand > farm.landArea) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Not enough land! Available: ${(farm.landArea - currentUsedLand).toStringAsFixed(1)} Acres'),
-                            backgroundColor: AppColors.error,
-                          ),
-                        );
-                        return;
-                      }
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(confirmContext, false),
+              child: Text('Cancel', style: GoogleFonts.poppins()),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: isSuitable ? AppColors.success : Colors.red,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () => Navigator.pop(confirmContext, true),
+              child: Text(
+                isSuitable ? 'Plant Crop' : 'Plant Anyway',
+                style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        );
+      },
+    );
 
-                      setState(() => _isChecking = true);
-                      
-                      final validationResult = await GeminiService.validateCropSuitability(cropName, farm.id!);
-                      
-                      setState(() => _isChecking = false);
-                      
-                      if (context.mounted) {
-                        Navigator.pop(dialogContext); // Close Add Custom Crop dialog
-                      }
+    if (proceed == true && farm.id != null) {
+      final reasonsStr = reasons.join(', ');
+      await GeminiService.logSuitabilityAudit(
+        farm.id!,
+        cropName,
+        score.toDouble(),
+        reasonsStr,
+        !isSuitable,
+      );
 
-                      if (validationResult != null && context.mounted) {
-                        final bool isSuitable = validationResult['suitable'] ?? true;
-                        final int score = validationResult['score'] ?? 100;
-                        final List<dynamic> reasons = validationResult['reasons'] ?? [];
-                        final List<dynamic> alternatives = validationResult['alternatives'] ?? [];
+      final newCrops = List<PlantedCropModel>.from(farm.plantedCrops);
+      if (!farm.hasPlantedCrop(cropName)) {
+        newCrops.add(PlantedCropModel(
+          cropName: cropName,
+          plantedDate: DateTime.now(),
+          landArea: allocatedArea,
+        ));
 
-                        final proceed = await showDialog<bool>(
-                          context: context,
-                          barrierDismissible: false,
-                          builder: (context) {
-                            final Color scoreColor = isSuitable ? AppColors.success : Colors.orange;
-                            return AlertDialog(
-                              title: Row(
-                                children: [
-                                  Icon(
-                                    isSuitable ? Icons.check_circle_outline_rounded : Icons.warning_amber_rounded,
-                                    color: scoreColor,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    isSuitable ? 'AI Crop Suitability: Suitable' : 'AI Crop Suitability Warning',
-                                    style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 16),
-                                  ),
-                                ],
-                              ),
-                              content: SingleChildScrollView(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                      decoration: BoxDecoration(
-                                        color: scoreColor.withValues(alpha: 0.1),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Row(
-                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          Text(
-                                            isSuitable ? 'Suitable' : 'Not Recommended',
-                                            style: GoogleFonts.poppins(
-                                              fontWeight: FontWeight.bold,
-                                              color: scoreColor,
-                                            ),
-                                          ),
-                                          Text(
-                                            'Score: $score%',
-                                            style: GoogleFonts.poppins(
-                                              fontWeight: FontWeight.bold,
-                                              color: scoreColor,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    const SizedBox(height: 16),
-                                    Text(
-                                      'Suitability Factors:',
-                                      style: GoogleFonts.poppins(fontWeight: FontWeight.bold, fontSize: 12),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    ...reasons.map((r) => Padding(
-                                      padding: const EdgeInsets.only(bottom: 6),
-                                      child: Row(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          const Text('• ', style: TextStyle(fontWeight: FontWeight.bold)),
-                                          Expanded(
-                                            child: Text(
-                                              r.toString(),
-                                              style: GoogleFonts.poppins(fontSize: 12),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    )),
-                                    if (!isSuitable && alternatives.isNotEmpty) ...[
-                                      const SizedBox(height: 16),
-                                      Text(
-                                        'Recommended Alternatives:',
-                                        style: GoogleFonts.poppins(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 12,
-                                          color: AppColors.primary,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 6),
-                                      ...alternatives.map((alt) => Padding(
-                                        padding: const EdgeInsets.only(bottom: 4),
-                                        child: Row(
-                                          children: [
-                                            const Icon(Icons.eco_rounded, size: 14, color: Colors.green),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              alt.toString(),
-                                              style: GoogleFonts.poppins(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      )),
-                                    ]
-                                  ],
-                                ),
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context, false),
-                                  child: Text('Cancel', style: GoogleFonts.poppins()),
-                                ),
-                                ElevatedButton(
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: isSuitable ? AppColors.success : Colors.red,
-                                    foregroundColor: Colors.white,
-                                  ),
-                                  onPressed: () => Navigator.pop(context, true),
-                                  child: Text(
-                                    isSuitable ? 'Plant Crop' : 'Plant Anyway',
-                                    style: GoogleFonts.poppins(fontWeight: FontWeight.bold),
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        );
+        final newPreferred = List<String>.from(farm.preferredCrops);
+        if (!newPreferred.any((p) => p.toLowerCase() == cropName.toLowerCase())) {
+          newPreferred.add(cropName);
+        }
 
-                        if (proceed == true) {
-                          // Post Audit Log
-                          final reasonsStr = reasons.join(', ');
-                          await GeminiService.logSuitabilityAudit(
-                            farm.id!,
-                            cropName,
-                            score.toDouble(),
-                            reasonsStr,
-                            !isSuitable,
-                          );
+        await FirestoreService().setData(
+          path: 'farms/${farm.id}',
+          data: {
+            'plantedCrops': newCrops.map((c) => c.toMap()).toList(),
+            'preferredCrops': newPreferred,
+            'updatedAt': DateTime.now().toIso8601String(),
+          },
+          merge: true,
+        );
+      }
+    }
+  }
+}
 
-                          // Plant the crop
-                          final newCrops = List<PlantedCropModel>.from(farm.plantedCrops);
-                          if (!newCrops.any((c) => c.cropName.toLowerCase() == cropName.toLowerCase())) {
-                            newCrops.add(PlantedCropModel(
-                              cropName: cropName,
-                              plantedDate: DateTime.now(),
-                              landArea: val ?? 0.0,
-                            ));
-                            
-                            final newPreferred = List<String>.from(farm.preferredCrops);
-                            if (!newPreferred.any((p) => p.toLowerCase() == cropName.toLowerCase())) {
-                              newPreferred.add(cropName);
-                            }
+class _EditLandAreaDialog extends StatefulWidget {
+  final PlantedCropModel crop;
+  final FarmModel farm;
 
-                            await FirestoreService().setData(
-                              path: 'farms/${farm.id}',
-                              data: {
-                                'plantedCrops': newCrops.map((c) => c.toMap()).toList(),
-                                'preferredCrops': newPreferred,
-                              },
-                              merge: true,
-                            );
-                          }
-                        }
-                      }
-                    }
-                  },
-                  child: Text('Plant Crop'.tr(context)),
-                ),
-            ],
+  const _EditLandAreaDialog({required this.crop, required this.farm});
+
+  @override
+  State<_EditLandAreaDialog> createState() => _EditLandAreaDialogState();
+}
+
+class _EditLandAreaDialogState extends State<_EditLandAreaDialog> {
+  late final TextEditingController _controller;
+  String? _errorText;
+  bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(
+      text: widget.crop.landArea != null ? FarmModel.formatArea(widget.crop.landArea!) : '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final err = widget.farm.validateCropAreaInput(
+      _controller.text,
+      excludingCropName: widget.crop.cropName,
+    );
+    if (err != null) {
+      setState(() => _errorText = err);
+      return;
+    }
+
+    final availableForCrop = widget.farm.remainingAreaFor(excludingCropName: widget.crop.cropName);
+    final parsed = double.parse(_controller.text.trim());
+    final val = parsed > availableForCrop ? availableForCrop : parsed;
+
+    setState(() => _isSaving = true);
+    try {
+      if (widget.farm.id != null) {
+        final index = widget.farm.plantedCrops.indexWhere(
+          (c) => c.cropName.toLowerCase() == widget.crop.cropName.toLowerCase(),
+        );
+        if (index != -1) {
+          final newCrops = List<PlantedCropModel>.from(widget.farm.plantedCrops);
+          newCrops[index] = PlantedCropModel(
+            cropName: widget.crop.cropName,
+            plantedDate: widget.crop.plantedDate,
+            landArea: val,
+          );
+          await FirestoreService().setData(
+            path: 'farms/${widget.farm.id}',
+            data: {
+              'plantedCrops': newCrops.map((c) => c.toMap()).toList(),
+              'updatedAt': DateTime.now().toIso8601String(),
+            },
+            merge: true,
           );
         }
+      }
+      if (mounted) Navigator.pop(context);
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final availableForCrop = widget.farm.remainingAreaFor(excludingCropName: widget.crop.cropName);
+
+    return AlertDialog(
+      title: Text('Edit Land Area'.tr(context)),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Max available for ${widget.crop.cropName}: ${FarmModel.formatArea(availableForCrop)} Acres',
+            style: GoogleFonts.poppins(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            enabled: !_isSaving,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(
+              labelText: 'Land Area (Acres)'.tr(context),
+              errorText: _errorText,
+              errorMaxLines: 3,
+              border: const OutlineInputBorder(),
+            ),
+            onChanged: (_) {
+              if (_errorText != null) {
+                setState(() => _errorText = null);
+              }
+            },
+          ),
+        ],
       ),
+      actions: [
+        TextButton(
+          onPressed: _isSaving ? null : () => Navigator.pop(context),
+          child: Text('Cancel'.tr(context)),
+        ),
+        ElevatedButton(
+          onPressed: _isSaving ? null : _save,
+          child: Text('Save'.tr(context)),
+        ),
+      ],
+    );
+  }
+}
+
+class _CustomCropValidatedInput {
+  final String cropName;
+  final double allocatedArea;
+  final Map<String, dynamic>? validationResult;
+
+  _CustomCropValidatedInput({
+    required this.cropName,
+    required this.allocatedArea,
+    required this.validationResult,
+  });
+}
+
+class _AddCustomCropDialog extends StatefulWidget {
+  final FarmModel farm;
+
+  const _AddCustomCropDialog({required this.farm});
+
+  @override
+  State<_AddCustomCropDialog> createState() => _AddCustomCropDialogState();
+}
+
+class _AddCustomCropDialogState extends State<_AddCustomCropDialog> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _areaController = TextEditingController();
+  bool _isChecking = false;
+  String? _nameError;
+  String? _areaError;
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _areaController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final cropName = _nameController.text.trim();
+    if (cropName.isEmpty) {
+      setState(() => _nameError = 'Please enter a crop name.');
+      return;
+    }
+    if (widget.farm.hasPlantedCrop(cropName)) {
+      setState(() => _nameError = '$cropName is already planted in this field.');
+      return;
+    }
+    final validationError = widget.farm.validateCropAreaInput(_areaController.text);
+    if (validationError != null) {
+      setState(() => _areaError = validationError);
+      return;
+    }
+    if (widget.farm.id == null) return;
+
+    final parsedArea = double.parse(_areaController.text.trim());
+    final allocatedArea = parsedArea > widget.farm.remainingLandArea
+        ? widget.farm.remainingLandArea
+        : parsedArea;
+
+    setState(() => _isChecking = true);
+    final validationResult = await GeminiService.validateCropSuitability(
+      cropName,
+      widget.farm.id!,
+      farm: widget.farm,
+    );
+    if (!mounted) return;
+    Navigator.pop(
+      context,
+      _CustomCropValidatedInput(
+        cropName: cropName,
+        allocatedArea: allocatedArea,
+        validationResult: validationResult,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final availableText = FarmModel.formatArea(widget.farm.remainingLandArea);
+    final totalText = FarmModel.formatArea(widget.farm.landArea);
+
+    return AlertDialog(
+      title: Text('Add Custom Crop'.tr(context), style: GoogleFonts.poppins(fontWeight: FontWeight.bold)),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                'Available: $availableText / $totalText Acres',
+                style: GoogleFonts.poppins(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _nameController,
+              enabled: !_isChecking,
+              decoration: InputDecoration(
+                labelText: 'Crop Name'.tr(context),
+                hintText: 'e.g. Tomato, Mango'.tr(context),
+                errorText: _nameError,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.eco_rounded),
+              ),
+              onChanged: (_) {
+                if (_nameError != null) setState(() => _nameError = null);
+              },
+            ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _areaController,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              enabled: !_isChecking,
+              decoration: InputDecoration(
+                labelText: 'Land Area (Acres)'.tr(context),
+                hintText: 'Max $availableText Acres',
+                errorText: _areaError,
+                errorMaxLines: 3,
+                border: const OutlineInputBorder(),
+                prefixIcon: const Icon(Icons.landscape_rounded),
+              ),
+              onChanged: (_) {
+                if (_areaError != null) setState(() => _areaError = null);
+              },
+            ),
+            if (_isChecking) ...[
+              const SizedBox(height: 20),
+              const CircularProgressIndicator(),
+              const SizedBox(height: 8),
+              Text('AI is analyzing crop suitability...', style: GoogleFonts.poppins(fontSize: 12, color: AppColors.primary)),
+            ]
+          ],
+        ),
+      ),
+      actions: [
+        if (!_isChecking)
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Cancel'.tr(context)),
+          ),
+        if (!_isChecking)
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: _submit,
+            child: Text('Plant Crop'.tr(context)),
+          ),
+      ],
     );
   }
 }

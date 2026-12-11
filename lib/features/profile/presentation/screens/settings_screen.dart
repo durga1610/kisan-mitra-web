@@ -855,25 +855,7 @@ class _SettingsScreenState extends State<SettingsScreen> with SingleTickerProvid
                           await doc.reference.delete();
                         }
                         
-                        // 4. Delete user disease reports
-                        final reportDocs = await FirebaseFirestore.instance
-                            .collection('disease_reports')
-                            .where('uid', isEqualTo: uid)
-                            .get();
-                        for (var doc in reportDocs.docs) {
-                          await doc.reference.delete();
-                        }
-
-                        // 4.5 Delete user chat sessions
-                        final chatDocs = await FirebaseFirestore.instance
-                            .collection('chat_sessions')
-                            .where('userId', isEqualTo: uid)
-                            .get();
-                        for (var doc in chatDocs.docs) {
-                          await doc.reference.delete();
-                        }
-                        
-                        // 5. Delete user document from users collection
+                        // 4. Delete user document from users collection
                         await FirebaseFirestore.instance
                             .collection('users')
                             .doc(uid)

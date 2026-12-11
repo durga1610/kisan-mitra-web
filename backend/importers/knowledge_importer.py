@@ -118,6 +118,9 @@ class KnowledgeImporter:
     Master Agricultural Knowledge Importer supporting HTML, PDF, and TXT guides.
     """
 
+    def __init__(self, target_dir=None):
+        self.target_dir = target_dir
+
     def import_file(self, file_path_or_content, source="ICAR / TNAU Agriportal", category=None, language="en"):
         """
         Parses document, extracts metadata, formats schema record, and exports to knowledge base.
@@ -168,7 +171,7 @@ class KnowledgeImporter:
         }
 
         # Export Record to Knowledge Base (Non-destructive append)
-        success, msg = export_record_to_knowledge_base(record)
+        success, msg = export_record_to_knowledge_base(record, target_dir=self.target_dir)
 
         return {
             "success": success,

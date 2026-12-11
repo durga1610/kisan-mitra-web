@@ -88,18 +88,6 @@ def _seed_test_data(cursor: sqlite3.Cursor) -> None:
         crops_data,
     )
 
-    disease_data = [
-        ("farm_1",  "Rice",   "Rice Blast",            85.0, "Medium", d10),
-        ("farm_1",  "Tomato", "Early Blight",           92.0, "High",   d3),
-        ("default", "Cotton", "Cotton Leaf Curl Virus", 89.0, "High",   d3),
-    ]
-    cursor.executemany(
-        "INSERT INTO disease_history "
-        "(farm_id, crop_name, disease_name, confidence, severity, timestamp) "
-        "VALUES (?, ?, ?, ?, ?, ?)",
-        disease_data,
-    )
-
 
 # ---------------------------------------------------------------------------
 # Public API
@@ -147,19 +135,6 @@ def init_db() -> None:
         stage        TEXT    NOT NULL,
         progress     REAL    NOT NULL,
         health_status TEXT   NOT NULL,
-        FOREIGN KEY(farm_id) REFERENCES farms(id) ON DELETE CASCADE
-    )
-    """)
-
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS disease_history (
-        id           INTEGER PRIMARY KEY AUTOINCREMENT,
-        farm_id      TEXT    NOT NULL,
-        crop_name    TEXT    NOT NULL,
-        disease_name TEXT    NOT NULL,
-        confidence   REAL    NOT NULL,
-        severity     TEXT    NOT NULL,
-        timestamp    TEXT    NOT NULL,
         FOREIGN KEY(farm_id) REFERENCES farms(id) ON DELETE CASCADE
     )
     """)
@@ -240,42 +215,6 @@ def init_db() -> None:
         except Exception:
             pass  # column already exists
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS mandi_prices_cache (
-        id TEXT PRIMARY KEY,
-        state TEXT,
-        district TEXT,
-        market TEXT,
-        commodity TEXT,
-        min_price TEXT,
-        max_price TEXT,
-        modal_price TEXT,
-        arrival_date TEXT,
-        cached_at TEXT
-    )
-    """)
-
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS dataset_v2_entries (
-        id               INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_uid         TEXT    NOT NULL,
-        diagnosis_id     TEXT,
-        crop             TEXT    NOT NULL,
-        predicted_disease TEXT   NOT NULL,
-        confidence       REAL    NOT NULL,
-        confidence_band  TEXT    NOT NULL DEFAULT 'unknown',
-        is_correct       INTEGER,
-        collection_type  TEXT    NOT NULL,
-        image_path       TEXT,
-        state            TEXT,
-        district         TEXT,
-        weather_snapshot TEXT,
-        source           TEXT,
-        timestamp        TEXT    NOT NULL
-    )
-    """)
-
-
     # ── Seed  ─────────────────────────────────────────────────────────────
     # Only seed when the database is freshly empty (F-15 fix).
     # This prevents data loss on restart while still bootstrapping new installs.
@@ -296,8 +235,6 @@ def init_db() -> None:
             ("farm_profile", "Wheat", (datetime.now() - timedelta(days=90)).isoformat(), 10.0, "Flowering", 0.75, "Good"))
         cursor.execute("INSERT OR REPLACE INTO planted_crops (farm_id, crop_name, planted_date, land_area, stage, progress, health_status) VALUES (?, ?, ?, ?, ?, ?, ?)",
             ("farm_profile", "Mustard", (datetime.now() - timedelta(days=45)).isoformat(), 5.5, "Vegetative", 0.40, "Warning"))
-        cursor.execute("INSERT OR REPLACE INTO disease_history (farm_id, crop_name, disease_name, confidence, severity, timestamp) VALUES (?, ?, ?, ?, ?, ?)",
-            ("farm_profile", "Rice", "Rice Blast", 85.0, "Medium", (datetime.now() - timedelta(days=10)).isoformat()))
             
     cursor.execute("SELECT COUNT(*) FROM farms WHERE id = 'farm_weather'")
     if cursor.fetchone()[0] == 0:

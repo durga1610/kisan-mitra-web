@@ -172,7 +172,7 @@ def get_explainable_reasons(soil: str, season: str, temp: float, rainfall: float
             
     return reasons
 
-def evaluate_crop_suitability(farm_id: str, target_crop: str) -> dict:
+def evaluate_crop_suitability(farm_id: str, target_crop: str, farm_context: Optional[dict] = None) -> dict:
     """
     Evaluates suitability of a target crop using the trained ML model.
     """
@@ -204,6 +204,20 @@ def evaluate_crop_suitability(farm_id: str, target_crop: str) -> dict:
             conn.close()
         except Exception as e:
             logger.info(f"[SuitabilityEngine] SQLite error: {e}")
+
+    # Override with Firestore farm_context when provided
+    if farm_context:
+        soil = farm_context.get("soilType") or farm_context.get("soil_type") or soil
+        state = farm_context.get("state") or state
+        district = farm_context.get("district") or district
+        water = farm_context.get("waterAvailability") or farm_context.get("water_availability") or water
+        farm_size = farm_context.get("landArea") or farm_context.get("land_area") or farm_size
+        if farm_context.get("plantedCrops"):
+            active_crops = [
+                (c.get("cropName", "") if isinstance(c, dict) else str(c)).lower()
+                for c in farm_context["plantedCrops"]
+                if (c.get("cropName", "") if isinstance(c, dict) else str(c)).strip()
+            ]
             
     # Resolve pre-processed inputs
     soil_norm = normalize_soil(soil)
