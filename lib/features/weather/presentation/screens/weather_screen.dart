@@ -257,10 +257,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
                       const SizedBox(height: 24),
                       _buildWeeklyForecastButton(context, _weather!),
                       const SizedBox(height: 32),
-                      _buildSectionTitle('Agricultural Outlook'),
-                      const SizedBox(height: 16),
-                      _buildRecommendations(_weather!.season),
-                      const SizedBox(height: 40),
                     ] else ...[
                       Center(
                         child: Column(
@@ -437,48 +433,6 @@ class _WeatherScreenState extends State<WeatherScreen> {
         ],
       ),
     );
-  }
-
-  Widget _buildSectionTitle(String title) {
-    return Text(
-      title,
-      style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface),
-    );
-  }
-
-  Widget _buildRecommendations(String season) {
-    final tips = season == 'Kharif' 
-      ? ['Focus on rice and cotton cultivation.', 'Ensure proper drainage for heavy rains.', 'Monitor for monsoon-related pests.']
-      : season == 'Rabi'
-      ? ['Ideal for wheat and mustard.', 'Manage irrigation for dry winter weather.', 'Watch for morning frost.']
-      : ['Fast growing crops like moong and vegetables.', 'Intense irrigation required due to heat.', 'Protect soil from direct sun.'];
-
-    return Column(
-      children: tips.map((tip) {
-        return Container(
-          margin: const EdgeInsets.only(bottom: 12),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.divider),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.eco_rounded, color: AppColors.primary, size: 18),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  tip,
-                  style: GoogleFonts.poppins(fontSize: 13, color: Theme.of(context).colorScheme.onSurface, height: 1.4),
-                ),
-              ),
-            ],
-          ),
-        );
-      }).toList(),
-    ).animate().fadeIn(delay: 300.ms);
   }
 
   Widget _buildWeeklyForecastButton(BuildContext context, WeatherModel weather) {
