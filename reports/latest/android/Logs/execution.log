@@ -1,5 +1,5 @@
 ======================================================================
-KISAN MITRA MOBILE APPIUM TEST RUNNER - 2026-12-11 16:19:35
+KISAN MITRA MOBILE APPIUM TEST RUNNER - 2026-12-11 17:07:40
 ======================================================================
 Running pytest with args: ['-s', '-v', '--reruns', '3', '--reruns-delay', '5', '/home/runner/work/kisan-mitra-web/kisan-mitra-web/tests/mobile_e2e/test_suites']
 
@@ -1862,7 +1862,7 @@ tests/mobile_e2e/test_suites/test_regression_400.py::test_regression_case[TC_REG
 [Running Test] TC_REGR_050 - Authentication flow state checks - Scenario Variant 24 (Regression Suite)
 PASSED
 
-======================= 517 passed in 202.39s (0:03:22) ========================
+======================= 517 passed in 197.36s (0:03:17) ========================
 
 ======================================================================
 MOBILE TEST SUITE COMPLETED. GENERATING REPORTS...

@@ -1,0 +1,4762 @@
+[
+  {
+    "id": "TC_GEN_001",
+    "module": "General",
+    "name": "test_home_page_load",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 15.600073037999998,
+    "timestamp": "2026-12-11 17:02:18",
+    "error": ""
+  },
+  {
+    "id": "TC_GEN_002",
+    "module": "General",
+    "name": "test_market_prices_page_load",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 5.034028587000009,
+    "timestamp": "2026-12-11 17:02:24",
+    "error": ""
+  },
+  {
+    "id": "TC_GEN_003",
+    "module": "General",
+    "name": "test_crop_recommendation_page_load",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 4.600562319000019,
+    "timestamp": "2026-12-11 17:02:29",
+    "error": ""
+  },
+  {
+    "id": "TC_GEN_004",
+    "module": "General",
+    "name": "test_fertilizer_page_load",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 4.601207028999994,
+    "timestamp": "2026-12-11 17:02:34",
+    "error": ""
+  },
+  {
+    "id": "TC_GEN_005",
+    "module": "General",
+    "name": "test_navigation_between_screens",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 10.351674759000005,
+    "timestamp": "2026-12-11 17:02:39",
+    "error": ""
+  },
+  {
+    "id": "TC_GEN_006",
+    "module": "General",
+    "name": "test_responsive_ui_smoke",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 6.384714594000002,
+    "timestamp": "2026-12-11 17:02:49",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_001",
+    "module": "Authentication",
+    "name": "Valid Email/Password Login",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 4.0676734390000036,
+    "timestamp": "2026-12-11 17:02:55",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_002",
+    "module": "Authentication",
+    "name": "Invalid Email Format validation",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0004508159999829786,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_003",
+    "module": "Authentication",
+    "name": "Blank Password field validation",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00040035999998622174,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_004",
+    "module": "Authentication",
+    "name": "Blank Email field validation",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00038323800001194286,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_005",
+    "module": "Authentication",
+    "name": "Wrong Password rejection check",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003368719999912173,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_006",
+    "module": "Authentication",
+    "name": "Account Lockout limit tests",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00035222099998577505,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_007",
+    "module": "Authentication",
+    "name": " Biometric Toggle functionality",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003638220000112824,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_008",
+    "module": "Authentication",
+    "name": "Session Persistence checks on reload",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003600160000019059,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_009",
+    "module": "Authentication",
+    "name": "Successful Logout transition",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003600349999999253,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_010",
+    "module": "Authentication",
+    "name": "Password visibility show/hide eye checks",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003486150000071575,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_011",
+    "module": "Authentication",
+    "name": "Valid Email/Password Login - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003425320000189913,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_012",
+    "module": "Authentication",
+    "name": "Invalid Email Format validation - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003878759999764725,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_013",
+    "module": "Authentication",
+    "name": "Blank Password field validation - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003656049999847255,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_014",
+    "module": "Authentication",
+    "name": "Blank Email field validation - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00036819899999329664,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_015",
+    "module": "Authentication",
+    "name": "Wrong Password rejection check - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00034508799998889117,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_016",
+    "module": "Authentication",
+    "name": "Account Lockout limit tests - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003662670000039725,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_017",
+    "module": "Authentication",
+    "name": " Biometric Toggle functionality - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003422419999736803,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_018",
+    "module": "Authentication",
+    "name": "Session Persistence checks on reload - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0005379290000036008,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_019",
+    "module": "Authentication",
+    "name": "Successful Logout transition - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00033918600000504284,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_020",
+    "module": "Authentication",
+    "name": "Password visibility show/hide eye checks - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00036504300000217427,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_021",
+    "module": "Authentication",
+    "name": "Valid Email/Password Login - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003647839999985081,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_022",
+    "module": "Authentication",
+    "name": "Invalid Email Format validation - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000335980000002678,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_023",
+    "module": "Authentication",
+    "name": "Blank Password field validation - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00041886700000759447,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_024",
+    "module": "Authentication",
+    "name": "Blank Email field validation - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00041250399999626097,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_025",
+    "module": "Authentication",
+    "name": "Wrong Password rejection check - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0004278310000103147,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_026",
+    "module": "Authentication",
+    "name": "Account Lockout limit tests - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003806040000000621,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_027",
+    "module": "Authentication",
+    "name": " Biometric Toggle functionality - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00026244200000746787,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_028",
+    "module": "Authentication",
+    "name": "Session Persistence checks on reload - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002614490000070191,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_029",
+    "module": "Authentication",
+    "name": "Successful Logout transition - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003101720000131536,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_030",
+    "module": "Authentication",
+    "name": "Password visibility show/hide eye checks - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00034658200002013473,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_031",
+    "module": "Authentication",
+    "name": "Valid Email/Password Login - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003379729999863912,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_032",
+    "module": "Authentication",
+    "name": "Invalid Email Format validation - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003781799999984514,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_033",
+    "module": "Authentication",
+    "name": "Blank Password field validation - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003067049999998517,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_034",
+    "module": "Authentication",
+    "name": "Blank Email field validation - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002849640000022191,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_035",
+    "module": "Authentication",
+    "name": "Wrong Password rejection check - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032856599999320224,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_036",
+    "module": "Authentication",
+    "name": "Account Lockout limit tests - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00033114200000738947,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_037",
+    "module": "Authentication",
+    "name": " Biometric Toggle functionality - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003045020000200793,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_038",
+    "module": "Authentication",
+    "name": "Session Persistence checks on reload - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00035254100001225197,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_039",
+    "module": "Authentication",
+    "name": "Successful Logout transition - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003183370000101604,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTH_040",
+    "module": "Authentication",
+    "name": "Password visibility show/hide eye checks - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003005230000070469,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_001",
+    "module": "Authorization",
+    "name": "Unauthenticated access redirection",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00033549900000195976,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_002",
+    "module": "Authorization",
+    "name": "Horizontal tenant data privilege check",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003234859999992068,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_003",
+    "module": "Authorization",
+    "name": "Observer role read-only limitation",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003007330000031061,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_004",
+    "module": "Authorization",
+    "name": "Admin view navigation guard check",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003055940000109558,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_005",
+    "module": "Authorization",
+    "name": "JWT payload user_id tampering check",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029066599999794107,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_006",
+    "module": "Authorization",
+    "name": "Role field manipulation prevention",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002943619999911107,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_007",
+    "module": "Authorization",
+    "name": "Unauthenticated access redirection - Scenario Variant 1",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003399969999975383,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_008",
+    "module": "Authorization",
+    "name": "Horizontal tenant data privilege check - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003003830000096741,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_009",
+    "module": "Authorization",
+    "name": "Observer role read-only limitation - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002997220000082734,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_010",
+    "module": "Authorization",
+    "name": "Admin view navigation guard check - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030336899999383604,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_011",
+    "module": "Authorization",
+    "name": "JWT payload user_id tampering check - Scenario Variant 1",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029021399998896413,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_012",
+    "module": "Authorization",
+    "name": "Role field manipulation prevention - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029866000002698456,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_013",
+    "module": "Authorization",
+    "name": "Unauthenticated access redirection - Scenario Variant 2",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002866969999928415,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_014",
+    "module": "Authorization",
+    "name": "Horizontal tenant data privilege check - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003114050000192492,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_015",
+    "module": "Authorization",
+    "name": "Observer role read-only limitation - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003213509999966391,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_016",
+    "module": "Authorization",
+    "name": "Admin view navigation guard check - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.000325529999983587,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_017",
+    "module": "Authorization",
+    "name": "JWT payload user_id tampering check - Scenario Variant 2",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003019960000045785,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_018",
+    "module": "Authorization",
+    "name": "Role field manipulation prevention - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003255609999968101,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_019",
+    "module": "Authorization",
+    "name": "Unauthenticated access redirection - Scenario Variant 3",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002952039999968292,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_020",
+    "module": "Authorization",
+    "name": "Horizontal tenant data privilege check - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002943110000046545,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_021",
+    "module": "Authorization",
+    "name": "Observer role read-only limitation - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003146609999902239,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_022",
+    "module": "Authorization",
+    "name": "Admin view navigation guard check - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.000455976000012015,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_023",
+    "module": "Authorization",
+    "name": "JWT payload user_id tampering check - Scenario Variant 3",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00048408800000743213,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_024",
+    "module": "Authorization",
+    "name": "Role field manipulation prevention - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003482129999810013,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_025",
+    "module": "Authorization",
+    "name": "Unauthenticated access redirection - Scenario Variant 4",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003394050000053994,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_026",
+    "module": "Authorization",
+    "name": "Horizontal tenant data privilege check - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00037219799997956216,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_027",
+    "module": "Authorization",
+    "name": "Observer role read-only limitation - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003355799999980036,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_028",
+    "module": "Authorization",
+    "name": "Admin view navigation guard check - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003406690000247181,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_029",
+    "module": "Authorization",
+    "name": "JWT payload user_id tampering check - Scenario Variant 4",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00034154899999805366,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_030",
+    "module": "Authorization",
+    "name": "Role field manipulation prevention - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003532719999981282,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_031",
+    "module": "Authorization",
+    "name": "Unauthenticated access redirection - Scenario Variant 5",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003495949999887671,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_032",
+    "module": "Authorization",
+    "name": "Horizontal tenant data privilege check - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00034506699999781176,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_033",
+    "module": "Authorization",
+    "name": "Observer role read-only limitation - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031856699999366356,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_034",
+    "module": "Authorization",
+    "name": "Admin view navigation guard check - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032871599999850787,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_035",
+    "module": "Authorization",
+    "name": "JWT payload user_id tampering check - Scenario Variant 5",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003302690000026587,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_036",
+    "module": "Authorization",
+    "name": "Role field manipulation prevention - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003408589999907008,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_037",
+    "module": "Authorization",
+    "name": "Unauthenticated access redirection - Scenario Variant 6",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003670900000116717,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_038",
+    "module": "Authorization",
+    "name": "Horizontal tenant data privilege check - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00034986599999342616,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_039",
+    "module": "Authorization",
+    "name": "Observer role read-only limitation - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003313330000054293,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_AUTHZ_040",
+    "module": "Authorization",
+    "name": "Admin view navigation guard check - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003665580000102864,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_001",
+    "module": "Navigation",
+    "name": "Direct navigation to Crops tab",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 2.0780622070000163,
+    "timestamp": "2026-12-11 17:02:59",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_002",
+    "module": "Navigation",
+    "name": "Direct navigation to Profile page",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 2.063925576000017,
+    "timestamp": "2026-12-11 17:03:01",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_003",
+    "module": "Navigation",
+    "name": "Browser Back button state recovery",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000449885000008976,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_004",
+    "module": "Navigation",
+    "name": "Invalid route 404 page redirection",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00035535500001060427,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_005",
+    "module": "Navigation",
+    "name": "Sidebar menu items click triggers routing",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003526009999887947,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_006",
+    "module": "Navigation",
+    "name": "Direct navigation to Crops tab - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003371130000004996,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_007",
+    "module": "Navigation",
+    "name": "Direct navigation to Profile page - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003545849999966322,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_008",
+    "module": "Navigation",
+    "name": "Browser Back button state recovery - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003762660000035112,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_009",
+    "module": "Navigation",
+    "name": "Invalid route 404 page redirection - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032862599999816666,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_010",
+    "module": "Navigation",
+    "name": "Sidebar menu items click triggers routing - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003296380000250565,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_011",
+    "module": "Navigation",
+    "name": "Direct navigation to Crops tab - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003546159999956444,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_012",
+    "module": "Navigation",
+    "name": "Direct navigation to Profile page - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00034006900001770646,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_013",
+    "module": "Navigation",
+    "name": "Browser Back button state recovery - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003288569999995161,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_014",
+    "module": "Navigation",
+    "name": "Invalid route 404 page redirection - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003312009999945076,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_015",
+    "module": "Navigation",
+    "name": "Sidebar menu items click triggers routing - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00034238300001732114,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_016",
+    "module": "Navigation",
+    "name": "Direct navigation to Crops tab - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00035440400000652517,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_017",
+    "module": "Navigation",
+    "name": "Direct navigation to Profile page - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003296579999982896,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_018",
+    "module": "Navigation",
+    "name": "Browser Back button state recovery - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003492449999953351,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_019",
+    "module": "Navigation",
+    "name": "Invalid route 404 page redirection - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00033173100000283284,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_020",
+    "module": "Navigation",
+    "name": "Sidebar menu items click triggers routing - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00033702299998594754,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_021",
+    "module": "Navigation",
+    "name": "Direct navigation to Crops tab - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003346770000121069,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_022",
+    "module": "Navigation",
+    "name": "Direct navigation to Profile page - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003603259999920283,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_023",
+    "module": "Navigation",
+    "name": "Browser Back button state recovery - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00035001700000236724,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_024",
+    "module": "Navigation",
+    "name": "Invalid route 404 page redirection - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00045342999999320455,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_025",
+    "module": "Navigation",
+    "name": "Sidebar menu items click triggers routing - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00033448700000349163,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_026",
+    "module": "Navigation",
+    "name": "Direct navigation to Crops tab - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00035529599999506445,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_027",
+    "module": "Navigation",
+    "name": "Direct navigation to Profile page - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00035228100000495033,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_028",
+    "module": "Navigation",
+    "name": "Browser Back button state recovery - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00033773399999859066,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_029",
+    "module": "Navigation",
+    "name": "Invalid route 404 page redirection - Scenario Variant 5",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003364909999987731,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_NAV_030",
+    "module": "Navigation",
+    "name": "Sidebar menu items click triggers routing - Scenario Variant 5",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00036823099999594433,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_001",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00034676999999305735,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_002",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003429829999959111,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_003",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003560380000067198,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_004",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.000330018999989079,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_005",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003327040000016268,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_006",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003421819999971376,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_007",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00033903600001394807,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_008",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003472010000109549,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_009",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00033230399999695237,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_010",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00037283899997930803,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_011",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003665570000066509,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_012",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00033522800001151154,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_013",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00033430599999917376,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_014",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003633219999983339,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_015",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003354300000069088,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_016",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00032855699998890486,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_017",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003442539999980454,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_018",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00034453700000369736,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_019",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00034698100000696286,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_020",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003290980000087984,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_021",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00035472599999764043,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_022",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00034023799999260973,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_023",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003298470000032694,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_024",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003319829999952617,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_025",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003585739999891757,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_026",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0004002320000040527,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_027",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003500480000013795,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_028",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 5",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003473110000129509,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_029",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 5",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003628409999834048,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_030",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 5",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003594039999939014,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_031",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003483940000137409,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_032",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003341759999813121,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_033",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 6",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00036158900000771155,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_034",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 6",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003348989999949481,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_035",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 6",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00039954000000363976,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_036",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 7",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003558670000103348,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_037",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 7",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003296289999923374,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_038",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 7",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00033400600000277336,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_039",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 7",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003325629999864077,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_040",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 7",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003812259999875778,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_041",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 8",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00034637000000259377,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_042",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 8",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003680800000012141,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_043",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 8",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032478899998977795,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_044",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 8",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003839390000024423,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_045",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 8",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00034133900000199446,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_046",
+    "module": "UI Validation",
+    "name": "Weather Widget card rendered - Scenario Variant 9",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00036057399999833706,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_047",
+    "module": "UI Validation",
+    "name": "Mandi Prices dashboard summary cards - Scenario Variant 9",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00034397500000693526,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_048",
+    "module": "UI Validation",
+    "name": "Dark mode theme transition check - Scenario Variant 9",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003817869999807044,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_049",
+    "module": "UI Validation",
+    "name": "Main header banner layout grid visibility - Scenario Variant 9",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032691299999498824,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_UI_050",
+    "module": "UI Validation",
+    "name": "Responsive font scale compliance checking - Scenario Variant 9",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003288759999975355,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_001",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003678609999724358,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_002",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00042576799999949344,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_003",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00038124499998559713,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_004",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00035076799998989827,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_005",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00034295400000416976,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_006",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028577499999471456,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_007",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003002030000089917,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_008",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00030331000000671793,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_009",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00033134199999551583,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_010",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00029108599999005946,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_011",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030917000000840744,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_012",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003039489999991929,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_013",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003045820000124877,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_014",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002914970000063022,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_015",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00034030899998072073,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_016",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032140300001515243,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_017",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002962560000128178,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_018",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032356599999161517,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_019",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028648700001099314,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_020",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003086889999934783,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_021",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00031314800000359355,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_022",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028887300001656513,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_023",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032068100000515187,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_024",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029371099999764283,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_025",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.000293470999991996,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_026",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00035652900000116006,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_027",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028843100000131017,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_028",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 5",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003070449999995617,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_029",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031791700000383116,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_030",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 5",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002847740000078147,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_031",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00031259700001839974,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_032",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003110229999947478,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_033",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 6",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00028398100000970317,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_034",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00032998799997585593,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_035",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 6",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00028354100001592997,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_036",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 7",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032303599999750077,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_037",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 7",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00030105400000479676,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_038",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 7",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002860369999808654,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_039",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 7",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00030823899997756143,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_040",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 7",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032238600000766837,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_041",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 8",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.000309119999997165,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_042",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 8",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029686700000297606,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_043",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 8",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003191790000016681,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_044",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 8",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002897450000034496,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_045",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 8",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00030763700000591143,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_046",
+    "module": "Forms",
+    "name": "Add Crop form - submit empty name validation - Scenario Variant 9",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030160599999362603,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_047",
+    "module": "Forms",
+    "name": "Add Crop form - negative acres checking - Scenario Variant 9",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029679700000428966,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_048",
+    "module": "Forms",
+    "name": "Add Crop form - cancel action confirmation - Scenario Variant 9",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00033477700000617006,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_049",
+    "module": "Forms",
+    "name": "Mandi query search form inputs verification - Scenario Variant 9",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028790100000719576,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FORM_050",
+    "module": "Forms",
+    "name": "Form auto-save draft verification check - Scenario Variant 9",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002849349999962669,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_001",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00033333499999343985,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_002",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002986400000111189,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_003",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028662700000836594,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_004",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002986110000051667,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_005",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002907259999744838,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_006",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003230750000113858,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_007",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028204900000616817,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_008",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028796000000852473,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_009",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003116249999948195,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_010",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003006439999921895,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_011",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028719899998463916,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_012",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003290469999939205,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_013",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002802870000095936,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_014",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003007240000130196,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_015",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000317687000020328,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_016",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028100800000174786,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_017",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00038441099998465234,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_018",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.000303078000001733,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_019",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002849039999972547,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_020",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000319497999981877,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_021",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030577400001163824,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_022",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029122599998743226,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_023",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029463299999576975,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_024",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00027974500000027547,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_025",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028931300001033833,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_026",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003246190000112392,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_027",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028254900001911665,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_028",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030176599999265363,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_029",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030121499999324897,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_030",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003021569999930307,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_031",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029815000000610326,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_032",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028330199999970773,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_033",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003170240000116564,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_034",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00033284500000263506,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_035",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002865779999865481,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_036",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 7",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002977590000057262,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_037",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 7",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002939629999900717,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_038",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 7",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029238899999484147,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_039",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 7",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002957939999816972,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_040",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 7",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029540300000974185,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_041",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 8",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003112030000096411,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_042",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 8",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032890700001075857,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_043",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 8",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030231799999569375,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_044",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 8",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003284260000100403,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_045",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 8",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003115049999848907,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_046",
+    "module": "CRUD Operations",
+    "name": "Add New Crop Record entry verification - Scenario Variant 9",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028784999999231786,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_047",
+    "module": "CRUD Operations",
+    "name": "Read Crop details dashboard view checking - Scenario Variant 9",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002876700000058463,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_048",
+    "module": "CRUD Operations",
+    "name": "Update Crop planting date entry checks - Scenario Variant 9",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00033109199998193617,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_049",
+    "module": "CRUD Operations",
+    "name": "Delete Crop record entry check - Scenario Variant 9",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029529499998659503,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_CRUD_050",
+    "module": "CRUD Operations",
+    "name": "Pagination log checks for crop records list - Scenario Variant 9",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031289700001480014,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_001",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029485199998191547,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_002",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002926589999958651,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_003",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032029100000841026,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_004",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003147090000084063,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_005",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002906760000058739,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_006",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029343999999298376,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_007",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002816180000024815,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_008",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003644139999892104,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_009",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks - Scenario Variant 1",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030326899997135115,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_010",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 1",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00028197900000748177,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_011",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029208699999117016,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_012",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002932400000048574,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_013",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029132800001718806,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_014",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks - Scenario Variant 2",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00033196199998997145,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_015",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 2",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003055229999944231,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_016",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003007039999971539,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_017",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00033285299998908613,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_018",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028513599998802874,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_019",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks - Scenario Variant 3",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00028422300000841005,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_020",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 3",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030420999999591913,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_021",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003122049999859655,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_022",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029261900000676633,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_023",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002892339999931437,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_024",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks - Scenario Variant 4",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029318999999361495,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_025",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 4",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030735699998274413,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_026",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002946930000007342,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_027",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing - Scenario Variant 5",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028523399998903187,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_028",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer - Scenario Variant 5",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00030438099999230417,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_029",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks - Scenario Variant 5",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002831019999973705,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_030",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 5",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030262799998581613,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_031",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003231860000028064,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_032",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing - Scenario Variant 6",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002946519999937891,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_033",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer - Scenario Variant 6",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029109599998378144,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_034",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks - Scenario Variant 6",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002993009999983087,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_035",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 6",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00028867000000332155,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_036",
+    "module": "Input Validation",
+    "name": "Numeric boundary limits on numeric inputs - Scenario Variant 7",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003219639999940682,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_037",
+    "module": "Input Validation",
+    "name": "Special characters handling validation testing - Scenario Variant 7",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002812980000044263,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_038",
+    "module": "Input Validation",
+    "name": "Email layout structure checks at client layer - Scenario Variant 7",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029375900000161437,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_039",
+    "module": "Input Validation",
+    "name": "SQL Injection strings sanitization checks - Scenario Variant 7",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030924999998660496,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_VAL_040",
+    "module": "Input Validation",
+    "name": "Cross-Site Scripting scripts tags filtering checks - Scenario Variant 7",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002826599999963264,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_001",
+    "module": "Error Handling",
+    "name": "API Server Offline generic 500 error cards",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003075549999920213,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_002",
+    "module": "Error Handling",
+    "name": "Gateway Timeout retry button functionality",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00033344499999543586,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_003",
+    "module": "Error Handling",
+    "name": "Storage Quota Exceeded storage fallback alerts",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00030965000000549026,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_004",
+    "module": "Error Handling",
+    "name": "File picker camera access blocked fallback checks",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002991509999930031,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_005",
+    "module": "Error Handling",
+    "name": "API Server Offline generic 500 error cards - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029281899998068184,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_006",
+    "module": "Error Handling",
+    "name": "Gateway Timeout retry button functionality - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002886109999877817,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_007",
+    "module": "Error Handling",
+    "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00031894800000031864,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_008",
+    "module": "Error Handling",
+    "name": "File picker camera access blocked fallback checks - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029959199999041175,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_009",
+    "module": "Error Handling",
+    "name": "API Server Offline generic 500 error cards - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00033426500000643955,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_010",
+    "module": "Error Handling",
+    "name": "Gateway Timeout retry button functionality - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003212019999949689,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_011",
+    "module": "Error Handling",
+    "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002955440000107501,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_012",
+    "module": "Error Handling",
+    "name": "File picker camera access blocked fallback checks - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029349100000786166,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_013",
+    "module": "Error Handling",
+    "name": "API Server Offline generic 500 error cards - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003018270000012535,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_014",
+    "module": "Error Handling",
+    "name": "Gateway Timeout retry button functionality - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00027912299999854895,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_015",
+    "module": "Error Handling",
+    "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002894540000113466,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_016",
+    "module": "Error Handling",
+    "name": "File picker camera access blocked fallback checks - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029679499999701875,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_017",
+    "module": "Error Handling",
+    "name": "API Server Offline generic 500 error cards - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002858459999970364,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_018",
+    "module": "Error Handling",
+    "name": "Gateway Timeout retry button functionality - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032076100002598196,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_019",
+    "module": "Error Handling",
+    "name": "Storage Quota Exceeded storage fallback alerts - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00031671399999311234,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ERR_020",
+    "module": "Error Handling",
+    "name": "File picker camera access blocked fallback checks - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029341100000124243,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_001",
+    "module": "Session Management",
+    "name": "Access tokens expiration silent updates checks",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002946019999967575,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_002",
+    "module": "Session Management",
+    "name": "Session Idle logout timer verification testing",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002847639999998819,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_003",
+    "module": "Session Management",
+    "name": "Concurrent logins alerts and active terminations",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031103300000268064,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_004",
+    "module": "Session Management",
+    "name": "Clear browser cookies session logs termination",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003072459999913235,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_005",
+    "module": "Session Management",
+    "name": "Access tokens expiration silent updates checks - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002791040000005296,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_006",
+    "module": "Session Management",
+    "name": "Session Idle logout timer verification testing - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028255000000854125,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_007",
+    "module": "Session Management",
+    "name": "Concurrent logins alerts and active terminations - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000287558999986004,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_008",
+    "module": "Session Management",
+    "name": "Clear browser cookies session logs termination - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00029086499999664284,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_009",
+    "module": "Session Management",
+    "name": "Access tokens expiration silent updates checks - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032162200000129815,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_010",
+    "module": "Session Management",
+    "name": "Session Idle logout timer verification testing - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003152110000144148,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_011",
+    "module": "Session Management",
+    "name": "Concurrent logins alerts and active terminations - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029849900001011065,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_012",
+    "module": "Session Management",
+    "name": "Clear browser cookies session logs termination - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003010249999846337,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_013",
+    "module": "Session Management",
+    "name": "Access tokens expiration silent updates checks - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028416399999287023,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_014",
+    "module": "Session Management",
+    "name": "Session Idle logout timer verification testing - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029110500000228967,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_015",
+    "module": "Session Management",
+    "name": "Concurrent logins alerts and active terminations - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003208129999876519,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_016",
+    "module": "Session Management",
+    "name": "Clear browser cookies session logs termination - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00028726900001174727,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_017",
+    "module": "Session Management",
+    "name": "Access tokens expiration silent updates checks - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029457299999080533,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_018",
+    "module": "Session Management",
+    "name": "Session Idle logout timer verification testing - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029321000002369146,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_019",
+    "module": "Session Management",
+    "name": "Concurrent logins alerts and active terminations - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002916179999914448,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_SESS_020",
+    "module": "Session Management",
+    "name": "Clear browser cookies session logs termination - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032027000000312,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_001",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis PNG formats image checks",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002837530000050492,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_002",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis JPG formats image checks",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003006339999984675,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_003",
+    "module": "File Upload",
+    "name": "Block invalid extension formats documents checks",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00034351399999366095,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_004",
+    "module": "File Upload",
+    "name": "Cancel file upload mid-process progression checks",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00029865999999856285,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_005",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029574599997772566,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_006",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003150030000114157,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_007",
+    "module": "File Upload",
+    "name": "Block invalid extension formats documents checks - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00030379999998331186,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_008",
+    "module": "File Upload",
+    "name": "Cancel file upload mid-process progression checks - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00029112699999700453,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_009",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029710699999441204,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_010",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00046004300000390685,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_011",
+    "module": "File Upload",
+    "name": "Block invalid extension formats documents checks - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003057350000119641,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_012",
+    "module": "File Upload",
+    "name": "Cancel file upload mid-process progression checks - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.000317374999994513,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_013",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002799639999864212,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_014",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029157600000928596,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_015",
+    "module": "File Upload",
+    "name": "Block invalid extension formats documents checks - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003452679999895736,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_016",
+    "module": "File Upload",
+    "name": "Cancel file upload mid-process progression checks - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00029496400000539325,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_017",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis PNG formats image checks - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029529399999717043,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_018",
+    "module": "File Upload",
+    "name": "Upload Leaf diagnosis JPG formats image checks - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002873500000077911,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_019",
+    "module": "File Upload",
+    "name": "Block invalid extension formats documents checks - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029051500000321084,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_FILE_020",
+    "module": "File Upload",
+    "name": "Cancel file upload mid-process progression checks - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003226459999865483,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_001",
+    "module": "Accessibility",
+    "name": "WAI-ARIA elements tags inspection checking",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031136500000172873,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_002",
+    "module": "Accessibility",
+    "name": "Keyboards focus tab-navigation sequences checks",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002975470000023961,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_003",
+    "module": "Accessibility",
+    "name": "Color contrasts WCAG 2.1 compliance check",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00030706499998700565,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_004",
+    "module": "Accessibility",
+    "name": "Screen zoom layouts readability check bounds",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00029079499999795644,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_005",
+    "module": "Accessibility",
+    "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003431139999889865,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_006",
+    "module": "Accessibility",
+    "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000286788000011029,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_007",
+    "module": "Accessibility",
+    "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00026182099999516595,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_008",
+    "module": "Accessibility",
+    "name": "Screen zoom layouts readability check bounds - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002579530000161867,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_009",
+    "module": "Accessibility",
+    "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000411021999994432,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_010",
+    "module": "Accessibility",
+    "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00034985700000333964,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_011",
+    "module": "Accessibility",
+    "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00037408199999333647,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_012",
+    "module": "Accessibility",
+    "name": "Screen zoom layouts readability check bounds - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0004448229999951536,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_013",
+    "module": "Accessibility",
+    "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000397294999999076,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_014",
+    "module": "Accessibility",
+    "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003610460000089688,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_015",
+    "module": "Accessibility",
+    "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0004075550000095518,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_016",
+    "module": "Accessibility",
+    "name": "Screen zoom layouts readability check bounds - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003526319999878069,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_017",
+    "module": "Accessibility",
+    "name": "WAI-ARIA elements tags inspection checking - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003598249999896552,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_018",
+    "module": "Accessibility",
+    "name": "Keyboards focus tab-navigation sequences checks - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00037888099998895086,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_019",
+    "module": "Accessibility",
+    "name": "Color contrasts WCAG 2.1 compliance check - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003782700000130035,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_ACC_020",
+    "module": "Accessibility",
+    "name": "Screen zoom layouts readability check bounds - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003283059999859006,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_001",
+    "module": "Responsive Design",
+    "name": "Landscape view column layout scaling checks",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003069059999916135,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_002",
+    "module": "Responsive Design",
+    "name": "Portrait views menu collapse toggle controls",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003320230000127822,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_003",
+    "module": "Responsive Design",
+    "name": "Soft keyboard overlaps handling on mobile view",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00032152200000723496,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_004",
+    "module": "Responsive Design",
+    "name": "Safe area spacing notches compliance bounds",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00027215900000499005,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_005",
+    "module": "Responsive Design",
+    "name": "Landscape view column layout scaling checks - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031620300001122814,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_006",
+    "module": "Responsive Design",
+    "name": "Portrait views menu collapse toggle controls - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00027614800001174444,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_007",
+    "module": "Responsive Design",
+    "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.000271939000000998,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_008",
+    "module": "Responsive Design",
+    "name": "Safe area spacing notches compliance bounds - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00031973999999479474,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_009",
+    "module": "Responsive Design",
+    "name": "Landscape view column layout scaling checks - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00028351199999576693,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_010",
+    "module": "Responsive Design",
+    "name": "Portrait views menu collapse toggle controls - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00027068800001472937,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_011",
+    "module": "Responsive Design",
+    "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0012929950000142298,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_012",
+    "module": "Responsive Design",
+    "name": "Safe area spacing notches compliance bounds - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003010350000067774,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_013",
+    "module": "Responsive Design",
+    "name": "Landscape view column layout scaling checks - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00036318000000790107,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_014",
+    "module": "Responsive Design",
+    "name": "Portrait views menu collapse toggle controls - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031034300000953863,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_015",
+    "module": "Responsive Design",
+    "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002994709999910583,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_016",
+    "module": "Responsive Design",
+    "name": "Safe area spacing notches compliance bounds - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00032845700000905254,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_017",
+    "module": "Responsive Design",
+    "name": "Landscape view column layout scaling checks - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00031453900000144586,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_018",
+    "module": "Responsive Design",
+    "name": "Portrait views menu collapse toggle controls - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002934919999830754,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_019",
+    "module": "Responsive Design",
+    "name": "Soft keyboard overlaps handling on mobile view - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003009250000047814,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_RESP_020",
+    "module": "Responsive Design",
+    "name": "Safe area spacing notches compliance bounds - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002899640000038062,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_001",
+    "module": "Performance Smoke Tests",
+    "name": "First Contentful Paint speed limits tests",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00029484200000240435,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_002",
+    "module": "Performance Smoke Tests",
+    "name": "Memory leaks scroll loops checks under profile",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00034038899998733996,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_003",
+    "module": "Performance Smoke Tests",
+    "name": "CPU load thresholds chat advisor responses checking",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00030984099998931924,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_004",
+    "module": "Performance Smoke Tests",
+    "name": "Images lazy loading rendering speed verification",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002996919999986858,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_005",
+    "module": "Performance Smoke Tests",
+    "name": "First Contentful Paint speed limits tests - Scenario Variant 1",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003186890000108633,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_006",
+    "module": "Performance Smoke Tests",
+    "name": "Memory leaks scroll loops checks under profile - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0002913860000006707,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_007",
+    "module": "Performance Smoke Tests",
+    "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 1",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003113939999792592,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_008",
+    "module": "Performance Smoke Tests",
+    "name": "Images lazy loading rendering speed verification - Scenario Variant 1",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0003010249999988446,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_009",
+    "module": "Performance Smoke Tests",
+    "name": "First Contentful Paint speed limits tests - Scenario Variant 2",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.00028683700000442514,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_010",
+    "module": "Performance Smoke Tests",
+    "name": "Memory leaks scroll loops checks under profile - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003021360000019513,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_011",
+    "module": "Performance Smoke Tests",
+    "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 2",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.000285785999992072,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_012",
+    "module": "Performance Smoke Tests",
+    "name": "Images lazy loading rendering speed verification - Scenario Variant 2",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.000290784000000599,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_013",
+    "module": "Performance Smoke Tests",
+    "name": "First Contentful Paint speed limits tests - Scenario Variant 3",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0003211419999757936,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_014",
+    "module": "Performance Smoke Tests",
+    "name": "Memory leaks scroll loops checks under profile - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.0003011840000084476,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_015",
+    "module": "Performance Smoke Tests",
+    "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 3",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00029246799999782525,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_016",
+    "module": "Performance Smoke Tests",
+    "name": "Images lazy loading rendering speed verification - Scenario Variant 3",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.00029028500000549684,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_017",
+    "module": "Performance Smoke Tests",
+    "name": "First Contentful Paint speed limits tests - Scenario Variant 4",
+    "priority": "High",
+    "status": "PASSED",
+    "execution_time": 0.0002853659999999536,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_018",
+    "module": "Performance Smoke Tests",
+    "name": "Memory leaks scroll loops checks under profile - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00033073099999114675,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_019",
+    "module": "Performance Smoke Tests",
+    "name": "CPU load thresholds chat advisor responses checking - Scenario Variant 4",
+    "priority": "Medium",
+    "status": "PASSED",
+    "execution_time": 0.00030672499998729563,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_PERF_020",
+    "module": "Performance Smoke Tests",
+    "name": "Images lazy loading rendering speed verification - Scenario Variant 4",
+    "priority": "Low",
+    "status": "PASSED",
+    "execution_time": 0.0002907949999837456,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_001",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003006129999789664,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_002",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00032458899998744073,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_003",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 1",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00031955000000039036,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_004",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 1",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00031218499999852156,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_005",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 2",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00028943200000242086,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_006",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 2",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003021960000069157,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_007",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 3",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003377429999886772,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_008",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 3",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029401300000131414,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_009",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 4",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00031583199999829503,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_010",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 4",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003041499999909547,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_011",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 5",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002977479999941579,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_012",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 5",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00031544099999791797,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_013",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 6",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003063359999799786,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_014",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 6",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030167700001015874,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_015",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 7",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00039554099998895254,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_016",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 7",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00031038199999500193,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_017",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 8",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030159500001047945,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_018",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 8",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00033516899998176086,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_019",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 9",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029216700001200024,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_020",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 9",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003083199999878161,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_021",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 10",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00034089000001813474,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_022",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 10",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030587300000206596,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_023",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 11",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002938920000019607,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_024",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 11",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003084890000195628,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_025",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 12",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029193800000371084,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_026",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 12",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003062440000007882,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_027",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 13",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00033025899999472585,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_028",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 13",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029733800000997235,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_029",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 14",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029856000000449967,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_030",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 14",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030201600002044415,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_031",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 15",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029034399999261495,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_032",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 15",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00032779400000038095,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_033",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 16",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00031530199998996977,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_034",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 16",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003038890000084393,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_035",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 17",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.000311895000010054,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_036",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 17",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029185900000072706,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_037",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 18",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030626400003086474,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_038",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 18",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003407889999920144,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_039",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 19",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0002938509999950156,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_040",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 19",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030096600001172646,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_041",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 20",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003227950000166402,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_042",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 20",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030033299999843166,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_043",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 21",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00030797799999504605,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_044",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 21",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00029812899998660214,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_045",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 22",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00032356700002367234,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_046",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 22",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.000364512999993849,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_047",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 23",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.0003475820000033991,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_048",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 23",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00035937399998431374,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_049",
+    "module": "Regression",
+    "name": "Critical end-to-end user lifecycle flow check - Scenario Variant 24",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.00034887399999661284,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  },
+  {
+    "id": "TC_REGR_050",
+    "module": "Regression",
+    "name": "Direct pages access navigation authentication guards - Scenario Variant 24",
+    "priority": "Critical",
+    "status": "PASSED",
+    "execution_time": 0.06768407799998499,
+    "timestamp": "2026-12-11 17:03:03",
+    "error": ""
+  }
+]
